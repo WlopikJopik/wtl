@@ -9,7 +9,7 @@
     "start": "electron .",
     "web": "node server.js",
     "test": "node --test test/*.test.js",
-    "build": "electron-builder --win nsis"
+    "build": "electron-builder --win nsis --publish never"
   },
   "build": {
     "appId": "app.whatthelock",
