@@ -1,0 +1,205 @@
+'use strict';
+// Локальный HTTP-сервер. `node server.js` — работа в обычном браузере без Electron.
+const fs = require('fs');
+const path = require('path');
+const http = require('http');
+const crypto = require('crypto');
+const { net, clearCache, norm } = require('./lib/util');
+const patches = require('./lib/patches');
+const builds = require('./lib/builds');
+const mods = require('./lib/mods');
+const sys = require('./lib/system');
+const install = require('./lib/install');
+const doctor = require('./lib/doctor');
+const music = require('./lib/music');
+const game = require('./lib/game');
+const profile = require('./lib/profile');
+const fps = require('./lib/fps');
+
+const TOKEN = crypto.randomBytes(16).toString('hex'); // защита POST-запросов от чужих страниц
+const FIXED_PORT = 47321; // фиксированный порт, чтобы localStorage жил между запусками
+const PUBLIC = path.join(__dirname, 'public');
+const STATIC = {
+  '/': ['index.html', 'text/html'],
+  '/style.css': ['style.css', 'text/css'],
+  '/themes.css': ['themes.css', 'text/css'],
+  '/winter.css': ['winter.css', 'text/css'],
+  '/i18n.js': ['i18n.js', 'text/javascript'],
+  '/app.js': ['app.js', 'text/javascript'],
+  '/profile.js': ['profile.js', 'text/javascript'],
+  '/game.js': ['game.js', 'text/javascript'],
+  '/tour.js': ['tour.js', 'text/javascript'],
+  '/tldr.js': ['tldr.js', 'text/javascript'],
+  '/builds.js': ['builds.js', 'text/javascript'],
+  '/fps.js': ['fps.js', 'text/javascript'],
+  '/downloads.js': ['downloads.js', 'text/javascript'],
+  '/winter.js': ['winter.js', 'text/javascript'],
+  '/music.js': ['music.js', 'text/javascript'],
+};
+
+function send(res, code, body, type = 'application/json') {
+  const data = Buffer.from(body);
+  res.writeHead(code, { 'Content-Type': `${type}; charset=utf-8`, 'Content-Length': data.length, 'Cache-Control': 'no-store' });
+  res.end(data);
+}
+const json = (res, code, obj) => send(res, code, JSON.stringify(obj));
+const ok = { ok: true };
+
+const gameinfoPath = () => {
+  const g = sys.findGameDir();
+  return g && path.join(g, 'game', 'citadel', 'gameinfo.gi');
+};
+
+const GET = {
+  '/api/game': () => game.status(),
+  '/api/player-search': (q) => profile.search(q.get('q')),
+  '/api/player': (q) => profile.stats(Number(q.get('id'))),
+  '/api/music': (q) => music.list(q.get('theme')),
+  '/api/open-music': async () => { music.dir('winter'); await net.openPath(music.dir()); return ok; },
+  '/api/refresh': () => { clearCache(); return ok; },
+  '/api/heroes': () => patches.loadHeroes(),
+  '/api/meta': async (q, days) => patches.getMeta(days, await patches.loadHeroes()),
+  '/api/hero': async (q, days) => {
+    const heroes = await patches.loadHeroes();
+    const name = q.get('name') || '';
+    const hero = patches.resolveHero(name, heroes);
+    if (!hero) {
+      const n = norm(name);
+      const suggest = heroes.filter((h) => n && norm(h.name).includes(n.slice(0, 2))).map((h) => h.name).slice(0, 6);
+      return { status: 404, body: { error: `Герой «${name}» не найден.`, suggest } };
+    }
+    const stats = await patches.getHeroStats(hero, days).catch(() => null);
+    return { hero, stats, patch: await patches.getPatchInfo(hero, heroes) };
+  },
+  '/api/build': async (q, days) => {
+    const heroes = await patches.loadHeroes();
+    const id = parseInt(q.get('hero_id') || '0', 10);
+    const hero = heroes.find((h) => h.id === id);
+    if (!hero) return { status: 404, body: { error: 'Герой не найден' } };
+    const stat = await patches.getHeroStats(hero, days).catch(() => null);
+    return builds.getBuild(hero, days, stat);
+  },
+  '/api/builds': (q) => builds.listBuilds({
+    hero_id: parseInt(q.get('hero_id') || '0', 10) || 0, q: q.get('q') || '', sort: q.get('sort') || 'weekly_favorites',
+    page: parseInt(q.get('page') || '1', 10) || 1, per: Math.max(1, Math.min(40, parseInt(q.get('per') || '20', 10) || 20)), lang: q.get('lang') || '',
+  }),
+  '/api/downloads': () => ({ jobs: install.listJobs() }),
+  '/api/fps-status': () => fps.status(),
+  '/api/mods': (q) => mods.list({
+    page: parseInt(q.get('page') || '1', 10) || 1,
+    q: q.get('q') || '',
+    sort: q.get('sort') || 'default',
+    cat: parseInt(q.get('cat') || '0', 10) || 0,
+    nsfw: q.get('nsfw') === '1',
+    anime: q.get('anime') === '1',
+    recolor: q.get('recolor') === '1',
+    per: Math.max(1, Math.min(48, parseInt(q.get('per') || '24', 10) || 24)),
+  }),
+  '/api/mod-cats': (q) => mods.categories(parseInt(q.get('parent') || '0', 10) || 0),
+  '/api/mod': (q) => mods.detail(parseInt(q.get('id') || '0', 10)),
+  '/api/open': async (q) => { await mods.openExternal(q.get('url') || ''); return ok; },
+  '/api/gameinfo': () => {
+    const p = gameinfoPath();
+    if (!p || !fs.existsSync(p)) throw new Error('gameinfo.gi не найден — игра установлена не на этом ПК?');
+    return { path: p, content: fs.readFileSync(p, 'utf8') };
+  },
+  '/api/open-gameinfo': async () => {
+    const p = gameinfoPath();
+    if (!p || !fs.existsSync(p)) return { status: 404, body: { error: 'gameinfo.gi не найден' } };
+    await net.openPath(p);
+    return ok;
+  },
+  '/api/open-gamedir': async () => {
+    const g = sys.findGameDir();
+    if (!g) return { status: 404, body: { error: 'Папка Deadlock не найдена' } };
+    await net.openPath(g);
+    return ok;
+  },
+  '/api/doctor-scan': () => doctor.scan(),
+  '/api/addons-status': () => install.status(),
+  '/api/job': (q) => install.jobPublic(q.get('id') || ''),
+  '/api/open-addons': async () => {
+    const { addons } = install.gamePaths();
+    fs.mkdirSync(addons, { recursive: true });
+    await net.openPath(addons);
+    return ok;
+  },
+};
+
+const POST = {
+  '/api/game-start': () => game.start(),
+  '/api/game-stop': () => game.stop(),
+  '/api/doctor-fix': async (b) => ({ log: await doctor.apply(b.actions || [], Boolean(b.clean_dumps)) }),
+  '/api/mod-install': async (b) => ({ job: await install.start(Number(b.id) || 0, Number(b.file) || 0) }),
+  '/api/mod-install-choose': (b) => { install.choose(String(b.job || ''), b.variant); return ok; },
+  '/api/mod-uninstall': (b) => install.uninstall(Number(b.id) || 0),
+  '/api/downloads-clear': () => install.clearFinished(),
+  '/api/fps-apply': (b) => fps.apply(b.lines),
+  '/api/fps-remove': () => fps.remove(),
+  '/api/addons-patch': () => install.patchAddons(),
+  '/api/gameinfo-restore': () => install.restoreGameinfo(),
+};
+
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let size = 0;
+    req.on('data', (c) => {
+      size += c.length;
+      if (size > 1 << 20) { reject(new Error('слишком большой запрос')); req.destroy(); } else chunks.push(c);
+    });
+    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    req.on('error', reject);
+  });
+}
+
+async function handle(req, res) {
+  const port = req.socket.localPort;
+  const host = (req.headers.host || '').toLowerCase();
+  if (host !== `127.0.0.1:${port}` && host !== `localhost:${port}`) return json(res, 403, { error: 'forbidden' });
+  const u = new URL(req.url, `http://${host}`);
+  try {
+    if (req.method === 'GET') {
+      if (Object.hasOwn(STATIC, u.pathname)) {
+        const [file, type] = STATIC[u.pathname];
+        let body = fs.readFileSync(path.join(PUBLIC, file), 'utf8');
+        if (file === 'index.html') body = body.replace('__WTL_TOKEN__', TOKEN);
+        return send(res, 200, body, type);
+      }
+      if (u.pathname === '/music') return music.serve(req, res, u.searchParams);
+      if (!Object.hasOwn(GET, u.pathname)) return send(res, 404, 'not found', 'text/plain');
+      const days = Math.max(1, Math.min(90, parseInt(u.searchParams.get('days') || '14', 10) || 14));
+      const out = await GET[u.pathname](u.searchParams, days);
+      return out && out.status ? json(res, out.status, out.body) : json(res, 200, out);
+    }
+    if (req.method === 'POST') {
+      if (req.headers['x-wtl-token'] !== TOKEN) return json(res, 403, { error: 'forbidden' });
+      if (!Object.hasOwn(POST, u.pathname)) return send(res, 404, 'not found', 'text/plain');
+      return json(res, 200, await POST[u.pathname](JSON.parse((await readBody(req)) || '{}')));
+    }
+    return send(res, 405, 'method not allowed', 'text/plain');
+  } catch (e) {
+    if (e instanceof install.InstallError) return json(res, 400, { error: e.msg, code: e.code });
+    return json(res, 502, { error: `Ошибка при обращении к внешнему API: ${e.message}` });
+  }
+}
+
+function startServer(port = FIXED_PORT) {
+  return new Promise((resolve, reject) => {
+    const srv = http.createServer(handle);
+    srv.once('error', (e) => {
+      if (port && e.code === 'EADDRINUSE') startServer(0).then(resolve, reject);
+      else reject(e);
+    });
+    srv.listen(port, '127.0.0.1', () => resolve({ server: srv, url: `http://127.0.0.1:${srv.address().port}/` }));
+  });
+}
+
+module.exports = { startServer };
+
+if (require.main === module) {
+  startServer().then(({ url }) => {
+    console.log(`WhatTheLock: ${url}  (Ctrl+C — выход)`);
+    if (!process.env.WTL_NO_OPEN) net.openUrl(url);
+  });
+}

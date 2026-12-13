@@ -1,0 +1,103 @@
+/* ───────── белая тема ───────── */
+:root[data-theme=light]{
+  color-scheme:light;
+  --bg:#e9ecf5;--win:#f6f7fc;--line:#dadef0;--text:#1b1830;--mut:#66637f;
+  --violet:#6d3fe0;--violet2:#5a30c8;--panel:#ffffff;--panel2:#f0f2fa;--code:#eef0f8;--acc1:#8b5cf6;--acc2:#6d3fe0;
+  --up:#13994f;--down:#d6354a;--flat:#8b88a3;
+  --w1:#14123a0a;--w2:#14123a12;--w3:#14123a1c;--w4:#14123a2e;--field:#ffffffee;--segbg:#e6e9f5;
+  --txt2:#4a4764;--txt3:#5d5a78;--track:#dcdff0;--line2:#b4b9da;--dothov:#e1e4f3;--dotbg:#e9ebf6;--navc:#8e8aa6;
+  --hi:#1b1830;--hole:#f6f7fc;--sh:#3a3a7a26;
+}
+[data-theme=light] .win{background:radial-gradient(80% 50% at 80% -10%,#d8ccff66,transparent 70%),var(--win)}
+[data-theme=light] .c1{background:radial-gradient(120% 70% at 50% 110%,#c3d3ff 0,transparent 62%),linear-gradient(#fbfbff,#eceffb);border-color:var(--line)}
+[data-theme=light] .c2{background:radial-gradient(90% 55% at 50% 30%,#9d78f5 0,transparent 70%),linear-gradient(#7547de,#3d2192 80%);border-color:transparent;color:#fff;
+  --segbg:#00000038;--hi:#fff;--txt3:#e0d6ff;--w2:#ffffff22;--w3:#ffffff30}
+[data-theme=light] .c2 h1.big{color:#fff}
+[data-theme=light] .logo{background:linear-gradient(var(--acc1),var(--acc2))}
+[data-theme=light] .logo svg{stroke:#fff}
+[data-theme=light] .avt{box-shadow:0 0 0 1px var(--line)}
+[data-theme=light] .pill.pri{color:#fff}
+[data-theme=light] .pill{border-color:var(--line)}
+[data-theme=light] .panel,[data-theme=light] .mc,[data-theme=light] .mdl,[data-theme=light] .gbox,[data-theme=light] #t-card{box-shadow:0 1px 2px #2a2a5a12}
+[data-theme=light] .search,[data-theme=light] .sel{border-color:var(--line2)}
+[data-theme=light] .note{background:#efeaff;border-color:#cfc3ff;color:#43279c}
+[data-theme=light] .vac{background:#fff6dc;border-color:#ecd48a;color:#6b5210}
+[data-theme=light] .vac.red{background:#ffe9ec;border-color:#f1b3bb;color:#8a1f2c}
+[data-theme=light] .doclog{color:#0d733f}
+[data-theme=light] .mc .im{background:linear-gradient(135deg,#e6e1fb,#d6dcf5)}
+[data-theme=light] .mc.sk{background:linear-gradient(90deg,#fff,#ebedf8,#fff);background-size:200% 100%}
+[data-theme=light] .ov{background:#e8eaf5cc}
+[data-theme=light] .mc:hover{border-color:var(--line2)}
+[data-theme=light] #toast{box-shadow:0 8px 24px #2a2a5a22}
+[data-theme=light] .main{scrollbar-color:#c3c7e0 transparent}
+[data-theme=light] .sw::after{background:#a09cb8}
+[data-theme=light] .pbtn{color:var(--text)}
+[data-theme=light] .art2 svg{filter:drop-shadow(0 12px 20px #1d0b5a55)}
+
+/* ───────── стиль Deadlock (ранний Citadel): холодный графит, плоские угловатые панели, янтарь ───────── */
+:root[data-theme=deadlock]{
+  --bg:#0a0c0f;--win:#0e1115;--line:#252c35;--text:#e6e9ee;--mut:#8b95a3;
+  --violet:#f0a23a;--violet2:#ffc572;--panel:#141920;--panel2:#10141a;--code:#0b0e12;--acc1:#f6b24d;--acc2:#d9822b;
+  --up:#6fd08c;--down:#ef5b52;--flat:#6b7686;
+  --w1:#ffffff08;--w2:#ffffff12;--w3:#ffffff1e;--w4:#ffffff30;--field:#0b0e12ee;--segbg:#00000066;
+  --txt2:#c3cad4;--txt3:#a9b2bf;--track:#232a33;--line2:#3d4856;--dothov:#222a34;--dotbg:#171c23;--navc:#6f7a89;
+  --hi:#ffffff;--hole:#0e1115;--sh:#000b;--soul:#59c9d8;
+  --serif:"Barlow Condensed","Oswald","Arial Narrow",Impact,sans-serif;
+}
+[data-theme=deadlock] .win{background:radial-gradient(70% 40% at 50% -10%,#2a3a4d55,transparent 72%),var(--win)}
+[data-theme=deadlock] .top{border-bottom:1px solid var(--line)}
+[data-theme=deadlock] .crumb b{letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+[data-theme=deadlock] .logo{background:linear-gradient(var(--acc1),var(--acc2));border-radius:2px;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}
+[data-theme=deadlock] .logo svg{stroke:#1a1208}
+[data-theme=deadlock] .side.open .brand b{font:700 20px var(--serif);letter-spacing:.1em;text-transform:uppercase}
+[data-theme=deadlock] .nav.on,[data-theme=deadlock] .nav:hover{color:var(--violet2)}
+[data-theme=deadlock] .nav.on{background:linear-gradient(90deg,#f0a23a22,transparent)}
+[data-theme=deadlock] .side.open .nav.on{box-shadow:inset 3px 0 0 var(--violet)}
+
+/* заголовки: узкий прописной шрифт */
+[data-theme=deadlock] h1.big{font:700 44px/1 var(--serif);letter-spacing:.06em;text-shadow:none}
+[data-theme=deadlock] .page h2,[data-theme=deadlock] .mdl h2{font:700 30px/1.1 var(--serif);letter-spacing:.06em;text-transform:uppercase}
+[data-theme=deadlock] h3{color:var(--violet);letter-spacing:.2em}
+
+/* карточки и панели: плоские, срезанные углы, тонкая линия */
+[data-theme=deadlock] .card{border-radius:0;border:1px solid var(--line2);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+[data-theme=deadlock] .c1{background:radial-gradient(120% 60% at 50% 112%,#2f5d7a55 0,transparent 62%),linear-gradient(#151b23,#0d1117)}
+[data-theme=deadlock] .c2{background:radial-gradient(90% 55% at 50% 28%,#e8962f66 0,transparent 70%),linear-gradient(#2a2118,#0e1115 78%)}
+[data-theme=deadlock] .art2 svg{filter:hue-rotate(150deg) saturate(1.1)}
+[data-theme=deadlock] .panel,[data-theme=deadlock] .mdl,[data-theme=deadlock] .gbox,[data-theme=deadlock] #t-card{border-radius:2px;border-color:var(--line);border-top:2px solid var(--violet);background:linear-gradient(#171d25,#12171d)}
+[data-theme=deadlock] .tile,[data-theme=deadlock] .mc,[data-theme=deadlock] .player,[data-theme=deadlock] .search,[data-theme=deadlock] .sel,[data-theme=deadlock] .note,[data-theme=deadlock] .vac,[data-theme=deadlock] .doclog,[data-theme=deadlock] pre.gi,[data-theme=deadlock] .bit,[data-theme=deadlock] .tldr{border-radius:2px}
+[data-theme=deadlock] .mc:hover{border-color:var(--violet);box-shadow:0 8px 24px #000a}
+[data-theme=deadlock] .search,[data-theme=deadlock] .sel{border-color:var(--line2)}
+[data-theme=deadlock] .search:focus-within,[data-theme=deadlock] .sel:focus{border-color:var(--violet)}
+
+/* кнопки: плоские, прописные, янтарные */
+[data-theme=deadlock] .pill{border-radius:2px;border-color:var(--line2);text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:700}
+[data-theme=deadlock] .pill:hover{border-color:var(--violet);background:#f0a23a1a}
+[data-theme=deadlock] .pill.pri,[data-theme=deadlock] .cat.on{background:linear-gradient(var(--acc1),var(--acc2));color:#1a1208;border:0;box-shadow:0 4px 18px #f0a23a33;text-shadow:none}
+[data-theme=deadlock] .pill.pri:hover{filter:brightness(1.08);box-shadow:0 6px 24px #f0a23a55}
+[data-theme=deadlock] .cat{border-radius:2px;border-color:var(--line2)}
+[data-theme=deadlock] .seg,[data-theme=deadlock] .themeseg{border-radius:2px;border-color:var(--line2)}
+[data-theme=deadlock] .seg button{border-radius:1px}
+[data-theme=deadlock] .seg button.on{background:#f0a23a22;color:var(--violet2);box-shadow:inset 0 -2px 0 var(--violet)}
+[data-theme=deadlock] .avt{border-radius:2px;background:#e6e9ee}
+[data-theme=deadlock] .dot{border-radius:2px}
+[data-theme=deadlock] .bar i{background:linear-gradient(90deg,var(--acc2),var(--acc1))}
+[data-theme=deadlock] .prog i{background:linear-gradient(90deg,var(--acc2),var(--acc1))}
+[data-theme=deadlock] .sw[aria-pressed=true]{background:var(--acc2)}
+[data-theme=deadlock] .note{background:#2a2216;border-color:#6b5420;color:#ffd9a0}
+[data-theme=deadlock] .tag18{border-radius:1px}
+[data-theme=deadlock] .main{scrollbar-color:#3d4856 transparent}
+[data-theme=deadlock] .ov{background:#05070acc}
+[data-theme=deadlock] #t-spot{border-radius:2px}
+[data-theme=deadlock] #toast{border-color:var(--violet);border-radius:2px}
+[data-theme=deadlock] .tri .me{stroke:var(--violet)}
+[data-theme=deadlock] .tv.mixed{color:var(--soul)}
+
+[data-theme=deadlock] .brow,[data-theme=deadlock] .fpre,[data-theme=deadlock] .ao,[data-theme=deadlock] .dlrow{border-radius:2px}
+[data-theme=deadlock] .brow:hover,[data-theme=deadlock] .fpre:hover{border-color:var(--violet)}
+[data-theme=deadlock] .fpre.on{box-shadow:0 0 0 1px var(--violet) inset,0 0 18px #f0a23a22}
+[data-theme=deadlock] .vac.cheat{border-radius:2px}
+[data-theme=light] .vac.cheat{background:#ffe9ec;border-color:#d6354a;color:#6e1020}
+[data-theme=light] .vac.cheat b{color:#c3162f}
+[data-theme=light] .vac.cheat .ack{color:#3b0710}
+[data-theme=light] .fpre.on{background:#f1ecff}

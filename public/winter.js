@@ -1,0 +1,74 @@
+'use strict';
+// Переключатель темы и снегопад
+const Theme = (() => {
+  const root = document.documentElement;
+  const canvas = document.getElementById('snow');
+  const ctx = canvas.getContext('2d');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let flakes = [];
+  let raf = 0;
+  let last = 0;
+  const NAMES = ['normal', 'light', 'deadlock', 'winter'];
+  let current = 'normal';
+  try { const saved = localStorage.getItem('wtl_theme'); if (NAMES.includes(saved)) current = saved; } catch (e) {}
+
+  function resize() {
+    const k = devicePixelRatio || 1;
+    canvas.width = innerWidth * k;
+    canvas.height = innerHeight * k;
+    ctx.setTransform(k, 0, 0, k, 0, 0);
+    const n = Math.min(170, Math.round((innerWidth * innerHeight) / 7500));
+    flakes = Array.from({ length: n }, () => ({
+      x: Math.random() * innerWidth, y: Math.random() * innerHeight,
+      r: Math.random() ** 2 * 2.6 + 0.7, p: Math.random() * 6.28,
+    }));
+  }
+
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000 || 0);
+    last = now;
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ctx.fillStyle = '#eef8ff';
+    for (const f of flakes) {
+      f.y += (14 + f.r * 14) * dt;
+      f.p += dt * 0.9;
+      f.x += Math.sin(f.p) * 12 * dt;
+      if (f.y > innerHeight + 4) { f.y = -4; f.x = Math.random() * innerWidth; }
+      ctx.globalAlpha = 0.25 + f.r / 5;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, 6.29);
+      ctx.fill();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+
+  function snow() {
+    cancelAnimationFrame(raf);
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    if (current === 'winter' && !calm.matches && !document.hidden) raf = requestAnimationFrame(frame);
+  }
+
+  function set(name) {
+    current = NAMES.includes(name) ? name : 'normal';
+    root.dataset.theme = current;
+    try { localStorage.setItem('wtl_theme', current); } catch (e) {}
+    document.querySelectorAll('[data-theme-btn]').forEach((b) => {
+      const on = b.dataset.themeBtn === current;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on);
+    });
+    snow();
+    dispatchEvent(new Event('wtl-theme'));
+  }
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-theme-btn]');
+    if (b) set(b.dataset.themeBtn);
+  });
+  addEventListener('resize', resize);
+  document.addEventListener('visibilitychange', snow);
+  calm.addEventListener('change', snow);
+  resize();
+  set(current);
+  return { get name() { return current; }, set };
+})();

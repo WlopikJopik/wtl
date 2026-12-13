@@ -1,0 +1,62 @@
+{
+  "name": "whatthelock",
+  "productName": "WhatTheLock",
+  "version": "2.4.0",
+  "description": "Патчноуты, мета и моды для Deadlock",
+  "author": "WhatTheLock",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "web": "node server.js",
+    "test": "node --test test/*.test.js",
+    "build": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "app.whatthelock",
+    "files": [
+      "main.js",
+      "preload.js",
+      "server.js",
+      "lib/**",
+      "public/**",
+      "assets/**"
+    ],
+    "asarUnpack": [
+      "node_modules/7zip-bin/**"
+    ],
+    "win": {
+      "icon": "assets/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": true,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "WTLock",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh",
+      "artifactName": "WTL-Installer.exe"
+    }
+  },
+  "dependencies": {
+    "7zip-bin": "^5.2.0",
+    "entities": "^4.5.0",
+    "yauzl": "^3.4.0"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}
