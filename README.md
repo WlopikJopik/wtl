@@ -129,8 +129,8 @@ test/                 тесты на node:test с подменой внешни
 ```
 ## 🛡️ Безопасность
 
-- [VirusTotal: WTL-Installer.exe](ссылка) — 1/70 (Rising, ложное срабатывание)
-- [VirusTotal: WhatTheLock.exe](ссылка) — 1/70 (Rising, ложное срабатывание)
+- [VirusTotal: WTL-Installer.exe](https://www.virustotal.com/gui/file-analysis/NzQxM2RlZjFmMjM3YzBhMzEyZTk4YjQ0OTFmNWMyZWY6MTc5NzQyNjcyNg==) — 1/70 (Rising, ложное срабатывание)
+- [VirusTotal: WhatTheLock.exe](https://www.virustotal.com/gui/file/269f5982a4f8a65d1f0da37b0d3e9e97ace73b2ab3f3164e93fec51eebbc8217?nocache=1) — 1/70 (Rising, ложное срабатывание)
 
 > **Почему Rising ругается?** Файлы не подписаны цифровой подписью (это дорого для бесплатного проекта).
 > Некоторые антивирусы (Rising) помечают неподписанные Electron-приложения как «подозрительные».
