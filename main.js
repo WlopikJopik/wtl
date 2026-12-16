@@ -6,6 +6,7 @@ const { appDataDir } = require('./lib/system');
 const info = require('./lib/appinfo');
 const { startServer } = require('./server');
 const xproxy = require('./lib/xproxy');
+const gitsync = require('./lib/gitsync');
 
 const DEV = info.isDev;
 // у dev-сборки свои данные Electron: её можно запускать рядом с обычной версией
@@ -87,6 +88,14 @@ function setupDev(url) {
       default: return false;
     }
     return true;
+  });
+  // обновление репозитория (только dev-сборка): git на этом ПК и его вход в GitHub
+  ipcMain.handle('dev-repo', async (_e, op, a = {}) => {
+    try {
+      if (op === 'status') return { ok: true, ...(await gitsync.status(a.dir)) };
+      if (op === 'publish') return { ok: true, ...(await gitsync.publish(a.dir, a.message, a.tag || '')) };
+      return { ok: false, error: 'unknown' };
+    } catch (e) { return { ok: false, error: e.message, log: e.log || [] }; }
   });
   win.webContents.on('before-input-event', (e, input) => {
     if (input.type !== 'keyDown') return;

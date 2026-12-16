@@ -27,6 +27,9 @@
         <h4>Папки</h4><button data-a="open-data">Данные (%APPDATA%\\WhatTheLock)</button><button data-a="open-userdata">Данные Electron</button></div>
       <div class="dvcol"><h4>Состояние</h4>
         <button data-c="upd">Проверить обновления сейчас</button><button data-c="fakeupd">Показать окно «обновление» (тест)</button><button data-c="tour">Запустить обучение</button><button data-c="frogprev">Жабка: день назад</button><button data-c="frognext">Жабка: день вперёд</button><button data-c="frogreset">Жабка: сегодня</button><button data-c="ls">Очистить localStorage и перезагрузить</button></div>
+      <div class="dvcol"><h4>Репозиторий GitHub</h4>
+        <input id="dv-dir" placeholder="Папка репозитория, напр. C:\\Users\\Я\\wtl" autocomplete="off" spellcheck="false"><input id="dv-msg" placeholder="Сообщение коммита" maxlength="200" autocomplete="off"><input id="dv-tag" placeholder="Тег релиза (необязательно): v${I.version}" maxlength="20" autocomplete="off" spellcheck="false">
+        <button data-c="repostatus">Проверить папку</button><button data-c="repopush" class="dvpri">Обновить репозиторий</button><div id="dv-repo" class="dvout"></div></div>
       <div class="dvcol"><h4>API</h4><button data-c="ping">Проверить API</button><div id="dv-ping" class="dvout"></div><h4>Инфо</h4><div class="dvout" id="dv-info"></div></div>
     </div>
     <h4>Консоль (ошибки и предупреждения)</h4><pre id="dv-log" class="dvlog"></pre></div>`;
@@ -46,7 +49,28 @@
       out.textContent = res.join('\n');
     }
   }
+  const repoOut = (s) => { $d('#dv-repo').textContent = s; };
+  const rd = (k) => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } };
+  const wr = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+  async function repoStatus() {
+    wr('wtl_devrepo', $d('#dv-dir').value.trim());
+    repoOut('…');
+    const r = await D.repo('status', { dir: $d('#dv-dir').value.trim() });
+    repoOut(r.ok ? [`ветка: ${r.branch}`, `origin: ${r.remote || '—'}`, r.changes.length ? `изменённых файлов: ${r.changes.length}\n${r.changes.slice(0, 12).join('\n')}${r.changes.length > 12 ? '\n…' : ''}` : 'изменений нет'].join('\n') : r.error);
+    return r;
+  }
+  async function repoPush() {
+    const dir = $d('#dv-dir').value.trim(); const message = $d('#dv-msg').value.trim(); const tag = $d('#dv-tag').value.trim();
+    if (!message) return repoOut('Напиши сообщение коммита.');
+    if (!confirm(`Отправить в GitHub?\n\nПапка: ${dir}\nКоммит: ${message}${tag ? '\nТег: ' + tag + ' (запустит сборку релиза)' : ''}`)) return;
+    wr('wtl_devrepo', dir);
+    repoOut('Отправляю…');
+    const r = await D.repo('publish', { dir, message, tag });
+    repoOut(r.ok ? `Готово ✔\n\n${r.log.join('\n\n')}` : `Ошибка ✖\n${r.error}${r.log && r.log.length ? '\n\n' + r.log.join('\n\n') : ''}`);
+  }
   const CMD = {
+    repostatus: repoStatus,
+    repopush: repoPush,
     upd: () => Update.check(true).then((r) => { push('INFO', ['update', JSON.stringify({ ok: r.ok, available: r.available, latest: r.latest, err: r.error || r.message })]); paintLog(); }),
     fakeupd: () => { toggle(false); Update.offer({ current: I.version, latest: '9.9.9', notes: 'Тестовое окно обновления.\n• пункт 1\n• пункт 2', url: 'https://github.com/' + (I.repo || ''), asset: null }); },
     tour: () => { toggle(false); Tour.start && Tour.start(); },
@@ -65,5 +89,6 @@
     root.hidden = typeof force === 'boolean' ? !force : !root.hidden;
     if (!root.hidden) { paintLog(); paintInfo(); }
   }
+  $d('#dv-dir').value = rd('wtl_devrepo');
   D.onToggle(() => toggle());
 })();

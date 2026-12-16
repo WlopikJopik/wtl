@@ -211,12 +211,16 @@ async function openMod(id){
   $('#modal').hidden=false;$('#mbody').innerHTML=`<div class="meta" style="margin:30px 0">${esc(t('metaLoading'))}</div>`;
   try{
     const m=await api('/api/mod?id='+id),im=m.images;CUR=m;
+    const have=new Set();
+    try{const st=await api('/api/addons-status');if(st.found)st.installed.forEach(x=>have.add(x.id+'|'+(x.file||'')))}catch(e){}
+    const multi=m.files.filter(f=>f.url).length>1;
     $('#mbody').innerHTML=`<div class="gal">${im.length?`<img id="gmain" src="${esc(im[0].full)}" alt="">`:''}${im.length>1?`<div class="th">${im.map((x,i)=>`<img src="${esc(x.thumb)}" data-f="${esc(x.full)}" class="${i?'':'on'}" alt="">`).join('')}</div>`:''}</div>
     <h2>${esc(m.name)}</h2>${m.qol?`<div class="vac cheat" style="margin:4px 0 8px"><b>☠ ${esc(t('cheatH'))}</b>${esc(t('vacQol'))}</div>`:''}
     <div class="meta">${esc(m.author)}${m.category?' · '+esc(m.category):''}${m.version?' · v'+esc(m.version):''} · ♥ ${fmtN(m.likes)} · 👁 ${fmtN(m.views)}${m.downloads?' · ⬇ '+fmtN(m.downloads):''}<br>${esc(t('added',fmtTs(m.added)))}${m.modified?', '+esc(t('updated',fmtTs(m.modified))):''}</div>
     ${m.text?`<div class="desc">${esc(m.text)}</div>`:''}
     <h3 style="margin-top:14px">${esc(t('filesH3'))}</h3>
-    ${m.files.length?m.files.map((f,i)=>`<div class="frow"><div>${esc(f.name)}<br><small>${fmtSize(f.size)}${f.downloads?' · ⬇ '+fmtN(f.downloads):''}</small></div><div class="row" style="margin:0"><button class="pill pri" onclick="askInstall(${i})">${esc(t('installBtn'))}</button><button class="pill" data-u="${esc(f.url||m.url)}" onclick="openExt(this.dataset.u)">${esc(t('dlBrowser'))}</button></div></div>`).join(''):`<div class="meta">${esc(t('noFiles'))}</div>`}
+    ${m.files.length?m.files.map((f,i)=>`<div class="frow"><label class="fchk">${multi&&f.url?`<input type="checkbox" class="fsel" value="${i}" onchange="fileSel()">`:''}<span>${esc(f.name)}${have.has(m.id+'|'+f.name)?` <span class="ntag mine" style="color:var(--up)">${esc(t('installedTag'))}</span>`:''}<br><small>${fmtSize(f.size)}${f.downloads?' · ⬇ '+fmtN(f.downloads):''}</small></span></label><div class="row" style="margin:0"><button class="pill pri" onclick="askInstall(${i})">${esc(t('installBtn'))}</button><button class="pill" data-u="${esc(f.url||m.url)}" onclick="openExt(this.dataset.u)">${esc(t('dlBrowser'))}</button></div></div>`).join(''):`<div class="meta">${esc(t('noFiles'))}</div>`}
+    ${multi?`<div class="row" style="justify-content:flex-start;margin-top:8px"><button class="pill pri" id="inst-sel" disabled onclick="installSelected()">${esc(t('installSel'))}</button><button class="pill" onclick="installAllFiles()">${esc(t('installAll'))}</button></div><div class="meta" style="margin:4px 0 10px">${esc(t('multiHint'))}</div>`:''}
     <div class="row" style="justify-content:flex-start"><button class="pill pri" data-u="${esc(m.url)}" onclick="openExt(this.dataset.u)">${esc(t('openGB'))}</button></div>`;
     $('#mbody .th')?.addEventListener('click',e=>{const t2=e.target.closest('img');if(!t2)return;$('#gmain').src=t2.dataset.f;$('#mbody .th img.on')?.classList.remove('on');t2.classList.add('on')});
   }catch(e){$('#mbody').innerHTML=`<div class="err" style="margin:30px 0">${esc(t('modLoadErr'))}${esc(e.message)}</div>`}
@@ -287,13 +291,15 @@ let CUR=null,JOB=null;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function post(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-WTL-Token':TOKEN},body:JSON.stringify(body||{})});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.error||'Error'),{data:d});return d}
 const errText=(code,msg)=>(code&&I18N[LANG]['ierr_'+code])||msg||'Error';
-function askInstall(i){
-  const m=CUR,f=m.files[i];
+function askInstall(i){askInstallMany([i])}
+function askInstallMany(idx){
+  const m=CUR;if(!idx.length)return;
+  const fl=idx.map(i=>m.files[i]);
   const warn=m.qol?`<div class="vac cheat"><b>☠ ${esc(t('cheatH'))}</b>${esc(t('vacQol'))}<label class="ack"><input type="checkbox" id="vac-ack"> ${esc(t('vacAck'))}</label></div>`:'';
-  $('#mbody').innerHTML=`<h2>${esc(t('instH'))}</h2><div class="meta">${esc(m.name)} · ${esc(f.name)}</div>
-  <ul class="steps"><li>${esc(t('stepDl',f.name))}</li><li>${esc(t('stepExtract'))}</li><li>${esc(t('stepCopy'))}</li><li>${esc(t('stepGi'))}</li></ul>
+  $('#mbody').innerHTML=`<h2>${esc(t('instH'))}</h2><div class="meta">${esc(m.name)}</div>
+  <ul class="steps">${fl.map(f=>`<li>${esc(t('stepDl',f.name))}</li>`).join('')}<li>${esc(t('stepExtract'))}</li><li>${esc(t('stepCopy'))}</li><li>${esc(t('stepGi'))}</li></ul>
   <div class="vac">${esc(t('vacBase'))}</div>${warn}<div class="meta">${esc(t('closeGame'))}</div>
-  <div class="row" style="justify-content:flex-start"><button class="pill ${m.qol?'danger':'pri'}" id="inst-go" ${m.qol?'disabled':''} onclick="doInstall(${i})">${esc(t(m.qol?'instGoRisk':'instGo'))}</button><button class="pill" onclick="openMod(${m.id})">${esc(t('cancel'))}</button></div>`;
+  <div class="row" style="justify-content:flex-start"><button class="pill ${m.qol?'danger':'pri'}" id="inst-go" ${m.qol?'disabled':''} onclick="doInstallMany([${idx.join(',')}])">${esc(t(m.qol?'instGoRisk':'instGo'))}${idx.length>1?' ('+idx.length+')':''}</button><button class="pill" onclick="openMod(${m.id})">${esc(t('cancel'))}</button></div>`;
   if(m.qol)$('#vac-ack').addEventListener('change',e=>{$('#inst-go').disabled=!e.target.checked});
 }
 async function doInstall(i){
@@ -319,6 +325,71 @@ function renderChoose(j){
   <div class="row" style="justify-content:flex-start"><button class="pill pri" id="ch-go">${esc(t('chooseGo'))}</button></div>`;
   $('#ch-go').onclick=async()=>{const v=document.querySelector('input[name=var]:checked').value;try{await post('/api/mod-install-choose',{job:JOB,variant:+v});pollJob()}catch(e){instError(e.data&&e.data.code,e.message)}};
 }
+// ── несколько файлов одного мода (модель + звуки и т.п.): ставятся вместе, прогресс по каждому ──
+let JOBS=[],POLLN=0;
+function fileSel(){const n=document.querySelectorAll('#mbody .fsel:checked').length;const b=$('#inst-sel');if(b){b.disabled=!n;b.textContent=t('installSel')+(n?' ('+n+')':'')}}
+function installSelected(){askInstallMany([...document.querySelectorAll('#mbody .fsel:checked')].map(x=>+x.value))}
+function installAllFiles(){askInstallMany(CUR.files.map((f,i)=>i).filter(i=>CUR.files[i].url))}
+async function doInstallMany(idx){
+  JOBS=[];
+  $('#mbody').innerHTML=`<h2>${esc(CUR.name)}</h2><div class="meta">${esc(t('pQueued'))}</div>`;
+  for(const i of idx){
+    const f=CUR.files[i];
+    try{const r=await post('/api/mod-install',{id:CUR.id,file:i});JOBS.push({id:r.job,name:f.name})}
+    catch(e){JOBS.push({err:errText(e.data&&e.data.code,e.message),name:f.name})}
+  }
+  pollJobs();
+}
+async function pollJobs(){
+  const my=++POLLN;
+  for(;;){
+    if(my!==POLLN)return;
+    const js=[];
+    for(const j of JOBS){
+      if(j.err){js.push({name:j.name,stage:'error',error:j.err});continue}
+      try{js.push({...await api('/api/job?id='+j.id),name:j.name})}
+      catch(e){js.push({name:j.name,stage:'error',error:e.message,code:e.data&&e.data.code})}
+    }
+    if(my!==POLLN)return;
+    renderJobs(js);
+    if(js.every(j=>j.stage==='done'||j.stage==='error')){if($('#v-settings').classList.contains('on'))loadAddons();return}
+    await sleep(400);
+  }
+}
+function renderJobs(js){
+  let box=$('#jobs');
+  if(!box||box.children.length!==js.length){
+    $('#mbody').innerHTML=`<h2>${esc(CUR.name)}</h2><div id="jobs">${js.map((j,k)=>`<div class="jrow"><b>${esc(j.name)}</b><div class="prog"><i style="width:0%"></i></div><div class="meta jl"></div><div class="jch"></div></div>`).join('')}</div><div id="jfoot"></div>`;
+    box=$('#jobs');
+  }
+  js.forEach((j,k)=>{
+    const row=box.children[k],bar=row.querySelector('.prog i'),lab=row.querySelector('.jl'),ch=row.querySelector('.jch');
+    let pct,text,cls='meta jl';
+    if(j.stage==='error'){pct=100;text='✖ '+t('instErr')+errText(j.code,j.error);cls+=' err'}
+    else if(j.stage==='done'){pct=100;text='✔ '+t('instDone')+' · '+j.result.files.join(', ')}
+    else if(j.stage==='choose'){pct=100;text=t('chooseH')}
+    else{pct=j.total?Math.round(100*j.done/j.total):(j.stage==='downloading'?3:100);
+      text={queued:t('pQueued'),downloading:t('pDl')+(j.done?' '+fmtSize(j.done)+(j.total?' / '+fmtSize(j.total):''):''),extracting:t('pExtract'),copying:t('pCopy'),patching:t('pPatch')}[j.stage]||''}
+    bar.style.width=pct+'%';lab.className=cls;lab.textContent=text;
+    if(j.stage==='choose'&&!ch.children.length){
+      ch.innerHTML=`<div style="margin:6px 0">${j.options.map((o,i)=>`<label class="optrow"><input type="radio" name="var${k}" value="${i}" ${i?'':'checked'}> ${esc(o)}</label>`).join('')}</div><button type="button" class="pill pri" onclick="chooseJob(${k})">${esc(t('chooseGo'))}</button>`;
+    }else if(j.stage!=='choose'&&ch.children.length)ch.innerHTML='';
+  });
+  const fin=js.every(j=>j.stage==='done'||j.stage==='error');
+  const foot=$('#jfoot');
+  if(fin&&!foot.children.length){
+    const added=[...new Set(js.flatMap(j=>(j.result&&j.result.gi_added)||[]))];
+    const ok=js.some(j=>j.stage==='done');
+    foot.innerHTML=`${ok?`<div class="meta" style="margin-top:8px">${added.length?esc(t('giAdded'))+'<br>'+added.map(x=>'<code>'+esc(x)+'</code>').join('<br>'):esc(t('giAlready'))}</div><div class="meta" style="margin-top:8px">${esc(t('restartNote'))}</div>`:''}
+    <div class="row" style="justify-content:flex-start"><button class="pill pri" onclick="closeModal()">${esc(t('closeBtn'))}</button><button class="pill" onclick="fetch('/api/open-addons')">${esc(t('openAddons'))}</button><button class="pill" onclick="openMod(${CUR.id})">${esc(t('back'))}</button></div>`;
+  }
+}
+async function chooseJob(k){
+  const v=document.querySelector(`input[name=var${k}]:checked`);
+  if(!v)return;
+  try{await post('/api/mod-install-choose',{job:JOBS[k].id,variant:+v.value})}catch(e){JOBS[k]={err:errText(e.data&&e.data.code,e.message),name:JOBS[k].name}}
+}
+
 function renderDone(r){
   $('#mbody').innerHTML=`<h2>${esc(CUR.name)}</h2><div class="okc" style="font-weight:600;margin:6px 0">✔ ${esc(t('instDone'))}</div>
   <div class="meta">${esc(t('instFiles'))} ${r.files.map(esc).join(', ')}<br>${r.gi_added.length?esc(t('giAdded'))+'<br>'+r.gi_added.map(x=>'<code>'+esc(x)+'</code>').join('<br>'):esc(t('giAlready'))}</div>
@@ -332,15 +403,16 @@ async function loadAddons(){
     const d=await api('/api/addons-status');
     if(!d.found){el.innerHTML=`<span class="err">${esc(t('stNoGame'))}</span>`;$('#add-list').innerHTML='';return}
     el.innerHTML=`${esc(t('stAddons'))}: <b>${d.addons_exists?'✔':'—'}</b> · gameinfo.gi: <b style="color:var(${d.patched?'--up':'--down'})">${esc(t(d.patched?'stPatchedYes':'stPatchedNo'))}</b>${d.backup?' · '+esc(t('stBackup')):''}`;
-    $('#add-list').innerHTML=d.installed.length?`<h3 style="margin:6px 0">${esc(t('addListH'))}</h3>`+d.installed.map(m=>`<div class="inst"><div>${esc(m.name)}<small>${m.files.map(esc).join(', ')}${m.missing?' · <span class="err">'+esc(t('missingFiles'))+'</span>':''}</small></div><button class="pill" onclick="uninst(this,${m.id})">${esc(t('uninstall'))}</button></div>`).join(''):`<div class="meta">${esc(t('addNone'))}</div>`;
+    $('#add-list').innerHTML=d.installed.length?`<h3 style="margin:6px 0">${esc(t('addListH'))}</h3>`+d.installed.map(m=>`<div class="inst"><div>${esc(m.name)}${m.file?' · '+esc(m.file):''}<small>${m.files.map(esc).join(', ')}${m.missing?' · <span class="err">'+esc(t('missingFiles'))+'</span>':''}</small></div><button class="pill" data-id="${m.id}" data-f="${esc(m.file||'')}" onclick="uninst(this)">${esc(t('uninstall'))}</button></div>`).join(''):`<div class="meta">${esc(t('addNone'))}</div>`;
   }catch(e){el.innerHTML=`<span class="err">${esc(e.message)}</span>`}
 }
 function addMsg(s,bad){const m=$('#add-msg');m.textContent=s;m.className='meta'+(bad?' err':'')}
 async function addPatch(){try{const r=await post('/api/addons-patch');addMsg(r.added.length?t('patchedOk',r.added.join(' | ')):t('patchedAlready'));loadAddons()}catch(e){addMsg(errText(e.data&&e.data.code,e.message),true)}}
 async function giRestore(){try{await post('/api/gameinfo-restore');addMsg(t('restoredOk'));loadAddons()}catch(e){addMsg(errText(e.data&&e.data.code,e.message),true)}}
-async function uninst(btn,id){
+async function uninst(btn){
+  const id=+btn.dataset.id,file=btn.dataset.f||'';
   if(!btn.dataset.armed){btn.dataset.armed='1';const o=btn.textContent;btn.textContent=t('sure');setTimeout(()=>{btn.dataset.armed='';btn.textContent=o},3000);return}
-  try{await post('/api/mod-uninstall',{id});addMsg(t('uninstalledOk'));loadAddons()}catch(e){addMsg(errText(e.data&&e.data.code,e.message),true)}
+  try{await post('/api/mod-uninstall',{id,file});addMsg(t('uninstalledOk'));loadAddons()}catch(e){addMsg(errText(e.data&&e.data.code,e.message),true)}
 }
 
 

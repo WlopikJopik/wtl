@@ -25,6 +25,8 @@ Object.assign(I18N.ru, {
   newsCounts: 'Правок героев: ▲ %s · ▼ %s', newsLatestIs: 'Последний патч: %s',
   proxyLbl: 'Прокси для сайта прицелов', proxySub: 'Если сайт не открывается: http://127.0.0.1:8080 или socks5://127.0.0.1:1080. Пусто — без прокси. Нужен перезапуск вкладки «Прицелы».',
   proxySave: 'Сохранить', proxyBad: 'Неверный адрес. Пример: http://127.0.0.1:8080', proxySaved: 'Прокси сохранён', proxyOff: 'Прокси выключен', proxyNoApp: 'Работает только в приложении',
+  installSel: 'Установить выбранные', installAll: 'Установить все файлы', installedTag: '✔ установлен',
+  multiHint: 'Отметь несколько файлов (например, модель и звуки) — они поставятся вместе, ни один не затрёт другой.',
   crossViaProxy: 'Через прокси лаунчера', crossViaDirect: 'Напрямую', crossProxyFail: 'Прокси лаунчера не запустился: ',
 });
 Object.assign(I18N.en, {
@@ -52,5 +54,7 @@ Object.assign(I18N.en, {
   newsCounts: 'Hero changes: ▲ %s · ▼ %s', newsLatestIs: 'Latest patch: %s',
   proxyLbl: 'Proxy for the crosshair site', proxySub: 'If the site does not open: http://127.0.0.1:8080 or socks5://127.0.0.1:1080. Empty — no proxy. Reopen the Crosshairs tab to apply.',
   proxySave: 'Save', proxyBad: 'Invalid address. Example: http://127.0.0.1:8080', proxySaved: 'Proxy saved', proxyOff: 'Proxy off', proxyNoApp: 'Works only in the desktop app',
+  installSel: 'Install selected', installAll: 'Install all files', installedTag: '✔ installed',
+  multiHint: 'Tick several files (for example a model and sounds) — they install together and none overwrites another.',
   crossViaProxy: 'Via launcher proxy', crossViaDirect: 'Direct', crossProxyFail: 'Launcher proxy failed to start: ',
 });

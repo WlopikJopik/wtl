@@ -16,6 +16,7 @@ if (devInfo.dev) {
   contextBridge.exposeInMainWorld('wtlDev', {
     info: devInfo,
     action: (what) => ipcRenderer.invoke('dev-action', String(what)),
+    repo: (op, args) => ipcRenderer.invoke('dev-repo', String(op), args && typeof args === 'object' ? args : {}),
     onToggle: (cb) => ipcRenderer.on('dev-toggle', () => cb()),
   });
 }

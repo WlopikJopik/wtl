@@ -161,7 +161,7 @@ const POST = {
   '/api/doctor-fix': async (b) => ({ log: await doctor.apply(b.actions || [], Boolean(b.clean_dumps)) }),
   '/api/mod-install': async (b) => ({ job: await install.start(Number(b.id) || 0, Number(b.file) || 0) }),
   '/api/mod-install-choose': (b) => { install.choose(String(b.job || ''), b.variant); return ok; },
-  '/api/mod-uninstall': (b) => install.uninstall(Number(b.id) || 0),
+  '/api/mod-uninstall': (b) => install.uninstall(Number(b.id) || 0, typeof b.file === 'string' ? b.file : ''),
   '/api/downloads-clear': () => install.clearFinished(),
   '/api/fps-apply': (b) => fps.apply(b.lines),
   '/api/fps-remove': () => fps.remove(),

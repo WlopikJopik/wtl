@@ -35,3 +35,6 @@
 .hchip.buff em{color:var(--up)}.hchip.nerf em{color:var(--down)}.hchip em{font-style:normal}
 .hchip.fav{border-color:#f5c542}
 .nsum{margin-bottom:14px}
+
+.fchk{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-width:0}.fchk input{margin-top:3px;accent-color:var(--acc1)}
+.jrow{padding:8px 0;border-bottom:1px solid var(--line)}.jrow:last-child{border:0}.jrow .prog{margin:6px 0 4px}
