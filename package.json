@@ -7,11 +7,9 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "start:dev": "electron . --wtl-dev",
     "web": "node server.js",
     "test": "node --test test/*.test.js",
-    "build": "electron-builder --win nsis",
-    "build:dev": "electron-builder --win nsis -c.appId=app.whatthelock.dev \"-c.productName=WhatTheLock Dev\" \"-c.nsis.shortcutName=WTLock Dev\" -c.nsis.artifactName=WTL-Dev-Installer.exe -c.extraMetadata.wtlDev=true -c.directories.output=dist-dev"
+    "build": "electron-builder --win nsis --publish never"
   },
   "build": {
     "appId": "app.whatthelock",
