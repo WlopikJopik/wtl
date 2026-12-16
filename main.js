@@ -1,12 +1,12 @@
 'use strict';
 const path = require('path');
-const { app, BrowserWindow, Tray, Menu, ipcMain, shell, nativeImage, session, net: enet } = require('electron');
+const { app, BrowserWindow, Tray, Menu, ipcMain, shell, nativeImage, session, dialog, net: enet } = require('electron');
 const { net } = require('./lib/util');
 const { appDataDir } = require('./lib/system');
 const info = require('./lib/appinfo');
 const { startServer } = require('./server');
 const xproxy = require('./lib/xproxy');
-const gitsync = require('./lib/gitsync');
+const publish = require('./lib/publish');
 
 const DEV = info.isDev;
 // у dev-сборки свои данные Electron: её можно запускать рядом с обычной версией
@@ -89,13 +89,18 @@ function setupDev(url) {
     }
     return true;
   });
-  // обновление репозитория (только dev-сборка): git на этом ПК и его вход в GitHub
-  ipcMain.handle('dev-repo', async (_e, op, a = {}) => {
+  // «Выложить апдейт» (только dev-сборка): папка исходника → репозиторий GitHub → тег релиза
+  ipcMain.handle('dev-pick-dir', async () => {
+    const r = await dialog.showOpenDialog(win, { title: 'Папка с распакованным исходником', properties: ['openDirectory'] });
+    return r.canceled || !r.filePaths[0] ? '' : r.filePaths[0];
+  });
+  ipcMain.handle('dev-publish', async (e, op, a = {}) => {
+    const opts = { src: String(a.src || ''), release: a.release !== false, updateReadme: Boolean(a.updateReadme), message: String(a.message || ''), onLog: (l) => { try { e.sender.send('dev-publish-log', String(l)); } catch { /* окно закрыто */ } } };
     try {
-      if (op === 'status') return { ok: true, ...(await gitsync.status(a.dir)) };
-      if (op === 'publish') return { ok: true, ...(await gitsync.publish(a.dir, a.message, a.tag || '')) };
+      if (op === 'check') return { ok: true, ...(await publish.check(opts)) };
+      if (op === 'run') return { ok: true, ...(await publish.run(opts)) };
       return { ok: false, error: 'unknown' };
-    } catch (e) { return { ok: false, error: e.message, log: e.log || [] }; }
+    } catch (err) { return { ok: false, error: err.message }; }
   });
   win.webContents.on('before-input-event', (e, input) => {
     if (input.type !== 'keyDown') return;
