@@ -8,7 +8,7 @@ const Theme = (() => {
   let flakes = [];
   let raf = 0;
   let last = 0;
-  const NAMES = ['normal', 'light', 'deadlock', 'winter'];
+  const NAMES = ['normal', 'light', 'deadlock', 'winter', 'custom'];
   let current = 'normal';
   try { const saved = localStorage.getItem('wtl_theme'); if (NAMES.includes(saved)) current = saved; } catch (e) {}
 
@@ -51,6 +51,7 @@ const Theme = (() => {
   function set(name) {
     current = NAMES.includes(name) ? name : 'normal';
     root.dataset.theme = current;
+    if (current === 'custom') CustomTheme.apply(CustomTheme.load()); else CustomTheme.clear();
     try { localStorage.setItem('wtl_theme', current); } catch (e) {}
     document.querySelectorAll('[data-theme-btn]').forEach((b) => {
       const on = b.dataset.themeBtn === current;

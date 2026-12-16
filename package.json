@@ -1,18 +1,21 @@
 {
   "name": "whatthelock",
   "productName": "WhatTheLock",
-  "version": "2.4.0",
-  "description": "Патчноуты, мета и моды для Deadlock",
+  "version": "2.6.0",
+  "description": "Патчноуты, мета, новости и моды для Deadlock",
   "author": "WhatTheLock",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
+    "start:dev": "electron . --wtl-dev",
     "web": "node server.js",
     "test": "node --test test/*.test.js",
-    "build": "electron-builder --win nsis --publish never"
+    "build": "electron-builder --win nsis",
+    "build:dev": "electron-builder --win nsis -c.appId=app.whatthelock.dev \"-c.productName=WhatTheLock Dev\" \"-c.nsis.shortcutName=WTLock Dev\" -c.nsis.artifactName=WTL-Dev-Installer.exe -c.extraMetadata.wtlDev=true -c.directories.output=dist-dev"
   },
   "build": {
     "appId": "app.whatthelock",
+    "afterPack": "build/afterPack.js",
     "files": [
       "main.js",
       "preload.js",
@@ -25,7 +28,7 @@
       "node_modules/7zip-bin/**"
     ],
     "win": {
-      "icon": "assets/icon.png",
+      "icon": "assets/icon.ico",
       "target": [
         {
           "target": "nsis",
@@ -37,7 +40,7 @@
       "signAndEditExecutable": false
     },
     "nsis": {
-      "oneClick": true,
+      "oneClick": false,
       "perMachine": true,
       "allowElevation": true,
       "allowToChangeInstallationDirectory": false,
@@ -47,8 +50,27 @@
       "runAfterFinish": true,
       "deleteAppDataOnUninstall": false,
       "include": "build/installer.nsh",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/uninstallerSidebar.bmp",
+      "installerHeader": "build/installerHeader.bmp",
+      "language": "1049",
+      "displayLanguageSelector": false,
       "artifactName": "WTL-Installer.exe"
-    }
+    },
+    "extraResources": [
+      {
+        "from": "playlist",
+        "to": "playlist",
+        "filter": [
+          "**/*.opus",
+          "**/*.ogg",
+          "**/*.mp3"
+        ]
+      }
+    ]
   },
   "dependencies": {
     "7zip-bin": "^5.2.0",
@@ -57,6 +79,10 @@
   },
   "devDependencies": {
     "electron": "^45.7.0",
-    "electron-builder": "^26.18.0"
+    "electron-builder": "^26.18.0",
+    "rcedit": "^5.0.2"
+  },
+  "wtl": {
+    "repo": "WlopikJopik/wtl"
   }
 }

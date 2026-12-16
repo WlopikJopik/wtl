@@ -15,6 +15,11 @@ const music = require('./lib/music');
 const game = require('./lib/game');
 const profile = require('./lib/profile');
 const fps = require('./lib/fps');
+const updater = require('./lib/updater');
+const appinfo = require('./lib/appinfo');
+const steam = require('./lib/steam');
+const news = require('./lib/news');
+const xproxy = require('./lib/xproxy');
 
 const TOKEN = crypto.randomBytes(16).toString('hex'); // защита POST-запросов от чужих страниц
 const FIXED_PORT = 47321; // фиксированный порт, чтобы localStorage жил между запусками
@@ -35,7 +40,20 @@ const STATIC = {
   '/downloads.js': ['downloads.js', 'text/javascript'],
   '/winter.js': ['winter.js', 'text/javascript'],
   '/music.js': ['music.js', 'text/javascript'],
+  '/customtheme.js': ['customtheme.js', 'text/javascript'],
+  '/frog.js': ['frog.js', 'text/javascript'],
+  '/update.js': ['update.js', 'text/javascript'],
+  '/dev.js': ['dev.js', 'text/javascript'],
+  '/modtabs.js': ['modtabs.js', 'text/javascript'],
+  '/frogui.js': ['frogui.js', 'text/javascript'],
+  '/themeui.js': ['themeui.js', 'text/javascript'],
+  '/i18n2.js': ['i18n2.js', 'text/javascript'],
+  '/extra.css': ['extra.css', 'text/css'],
+  '/favs.js': ['favs.js', 'text/javascript'],
+  '/news.js': ['news.js', 'text/javascript'],
+  '/tldr.js.map': null,
 };
+delete STATIC['/tldr.js.map'];
 
 function send(res, code, body, type = 'application/json') {
   const data = Buffer.from(body);
@@ -52,10 +70,18 @@ const gameinfoPath = () => {
 
 const GET = {
   '/api/game': () => game.status(),
+  '/api/app-info': () => ({ version: appinfo.version, repo: appinfo.repo, dev: appinfo.isDev }),
+  '/api/update-check': (q) => updater.check({ force: q.get('force') === '1' }),
+  '/api/update-status': () => updater.status(),
   '/api/player-search': (q) => profile.search(q.get('q')),
   '/api/player': (q) => profile.stats(Number(q.get('id'))),
   '/api/music': (q) => music.list(q.get('theme')),
   '/api/open-music': async () => { music.dir('winter'); await net.openPath(music.dir()); return ok; },
+  '/api/music-bundled': () => ({ items: music.bundledList() }),
+  '/api/steam-user': () => steam.current(),
+  '/api/news': (q) => news.list({ force: q.get('force') === '1' }),
+  '/api/patch-watch': (q) => news.watch((q.get('ids') || '').split(',').filter(Boolean)),
+  '/api/cross-proxy': async () => ({ url: (await xproxy.start()).url }),
   '/api/refresh': () => { clearCache(); return ok; },
   '/api/heroes': () => patches.loadHeroes(),
   '/api/meta': async (q, days) => patches.getMeta(days, await patches.loadHeroes()),
@@ -127,6 +153,9 @@ const GET = {
 };
 
 const POST = {
+  '/api/update-download': () => updater.download(),
+  '/api/update-install': () => updater.install(),
+  '/api/music-install': (b) => music.installBundled(b.names),
   '/api/game-start': () => game.start(),
   '/api/game-stop': () => game.stop(),
   '/api/doctor-fix': async (b) => ({ log: await doctor.apply(b.actions || [], Boolean(b.clean_dumps)) }),

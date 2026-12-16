@@ -19,6 +19,10 @@ function applyLang(){
   if(typeof Profile!=='undefined')Profile.render();
   if(typeof Game!=='undefined')Game.render();
   if(typeof Tour!=='undefined')Tour.render();
+  if(typeof ThemeUI!=='undefined')ThemeUI.render();
+  if(typeof Update!=='undefined')Update.paint();
+  if(typeof Favs!=='undefined')Favs.render();
+  if(typeof News!=='undefined')News.render();
   const cur=document.querySelector('.view.on').id.slice(2);$('#crumb').textContent=t(TITLES[cur]);
   if(S.meta&&S.metaDays===S.days&&$('#v-heroes').classList.contains('on'))renderMeta();
   if(M.loaded&&$('#v-mods').classList.contains('on'))loadMods();
@@ -39,17 +43,18 @@ if(window.wtlWindow){
 function toggleMax(){if(window.wtlWindow)wtlWindow.toggleMaximize()}
 
 
-const TITLES={home:'t_home',heroes:'t_heroes',mods:'t_mods',settings:'t_settings',hero:'t_hero',profile:'t_profile',fps:'t_fps',builds:'t_builds',downloads:'t_downloads'};
+const TITLES={home:'t_home',heroes:'t_heroes',mods:'t_mods',settings:'t_settings',hero:'t_hero',profile:'t_profile',fps:'t_fps',builds:'t_builds',downloads:'t_downloads',news:'t_news'};
 function go(v,title){
+  if(v==='fps'){v='mods';if(typeof ModTabs!=='undefined')ModTabs.set('complock')}
   document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
   document.querySelectorAll('.nav').forEach(e=>e.classList.toggle('on',e.dataset.v===(v==='hero'?'home':v)));
   $('#crumb').textContent=title||t(TITLES[v]);
   if(v==='heroes')loadMeta();
-  if(v==='mods')ensureMods();
+  if(v==='mods'){if(typeof ModTabs!=='undefined')ModTabs.set(ModTabs.cur,false);else ensureMods()}
   if(v==='settings')loadAddons();
   if(v==='builds')Builds.open();
-  if(v==='fps')Fps.open();
   if(v==='downloads')Downloads.open();
+  if(v==='news'&&typeof News!=='undefined')News.open();
 }
 document.querySelectorAll('.nav').forEach(n=>n.addEventListener('click',()=>go(n.dataset.v)));
 $('#dlbtn').addEventListener('click',()=>go('downloads'));
@@ -74,6 +79,7 @@ async function loadHeroes(){
     $('#hl').innerHTML=S.heroes.map(h=>`<option value="${esc(h.name)}">`).join('');
     const pick=[...S.heroes.filter(h=>h.image),...S.heroes.filter(h=>!h.image)].slice(0,7);const rest=Math.max(0,S.heroes.length-pick.length);
     $('#avrow').innerHTML=pick.map(h=>`<div class="avt" style="cursor:pointer" title="${esc(h.name)}" data-n="${esc(h.name)}" onclick="openHero(this.dataset.n)">${h.image?`<img src="${esc(h.image)}" alt="" onerror="this.parentNode.textContent='${esc(h.name[0])}'">`:esc(h.name[0])}</div>`).join('')+(rest?`<div class="avt more">+${rest}</div>`:'');
+    if(typeof Favs!=='undefined')Favs.render();
   }catch(e){apiDot(false);$('#herr').textContent=t('connErrPrefix')+e.message}
 }
 function refreshAll(){fetch('/api/refresh').finally(()=>{S.meta=null;loadHeroes();if($('#v-heroes').classList.contains('on'))loadMeta()})}
@@ -337,16 +343,6 @@ async function uninst(btn,id){
   try{await post('/api/mod-uninstall',{id});addMsg(t('uninstalledOk'));loadAddons()}catch(e){addMsg(errText(e.data&&e.data.code,e.message),true)}
 }
 
-// Погода: Яндекс Погода на сегодня. В приложении — внутри окна, в браузере — новой вкладкой
-const WX_URL='https://yandex.ru/pogoda/';
-function openWeather(){
-  if(!window.wtlWindow){window.open(WX_URL,'_blank','noopener');return}
-  $('#modal').hidden=false;$('#modal .mdl').classList.add('wide','wx');
-  $('#mbody').innerHTML=`<div class="wxhead"><div><h2>${esc(t('weatherH'))}</h2><div class="meta" style="margin:0">${esc(t('weatherNote'))}</div></div>
-  <button class="pill" data-u="${WX_URL}" onclick="openExt(this.dataset.u)">${esc(t('weatherOpen'))}</button></div>
-  <div class="wxbox"><webview class="wxview" src="${WX_URL}" partition="persist:weather" allowpopups="false"></webview></div>`;
-}
-$('#wbtn').addEventListener('click',openWeather);
 
 Music.init(t);
 applyLang();

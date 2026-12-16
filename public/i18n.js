@@ -1,6 +1,16 @@
 'use strict';
 const I18N={
 ru:{
+frogTip:'Жабка дня',frogToday:'Жабка дня',frogPast:'Жабка из прошлых дней',frogSkin:'окрас',frogMood:'Настроение',frogFact:'Знаешь ли ты?',frogPrev:'Прошлые жабки',frogBackToday:'К сегодняшней жабке',frogNext:'Новая жабка через %s ч %s мин',
+tour_frog_h:'Жабка дня',tour_frog:'Каждый день в лаунчере новая жаба: со своим именем, настроением, редкостью и фактом про лягушек. Старые жабки смотри в самом окне.',
+tour_theme_h:'Темы — в настройках',tour_theme:'Четыре готовые темы и «Кастом тема»: выбери свои цвета, остальное подберётся само. Кодом темы можно поделиться с другом.',
+tour_gbtabs_h:'Вкладки GBMods',tour_gbtabs:'Моды, пресеты, база прицелов с deadlockit.com и CompLock — всё внутри GBMods.',
+themeSub2:'Выбери оформление лаунчера или собери своё',themeCustom:'Кастом тема',custH:'Свои цвета',custSub:'Меняются сразу и сохраняются. Остальные оттенки лаунчер подберёт сам.',custRand:'Случайная палитра',custReset:'Сбросить',custCopy:'Скопировать код',custApply:'Применить код',custCopied:'Код скопирован: отправь его другу.',custCopyHand:'Скопируй код из поля вручную.',custBadCode:'Код не подошёл: он должен выглядеть как WTL1-xxxxxx-… (5 цветов).',custApplied:'Тема применена.',cBg:'Фон окна',cPanel:'Панели',cText:'Текст',cAccent:'Акцент',cAccent2:'Акцент 2',
+mtMods:'Моды',mtPresets:'Пресеты',mtCross:'Прицелы',presetsEmpty:'Тут пока пусто. Попробуй зайти в другое время',
+crossH:'Прицелы',crossSub:'База прицелов Deadlock с сайта deadlockit.com: поиск, фильтры и копирование кода',crossBack:'Назад',crossHome:'В начало',crossReload:'Обновить',crossExt:'Открыть в браузере',crossHow:'Нажми Copy у прицела и вставь код по инструкции на сайте. Сайт независимый, к Valve и WhatTheLock отношения не имеет.',crossBrowser:'В браузерной версии сайт не встраивается — открой его кнопкой выше.',crossFail:'Не удалось загрузить сайт',
+wipTitle:'В разработке',wipText:'Эта вкладка ещё дорабатывается: часть функций может работать нестабильно.',
+updH:'Обновления',updVer:'Версия %s',updCheck:'Проверить',updNow:'Обновить',updAvail:'Вышла новая версия %s',updLatest:'Установлена последняя версия',updNoRel:'Релизов на GitHub пока нет',updNoRepo:'Репозиторий не указан (package.json → wtl.repo)',updFail:'Не удалось проверить обновления',
+updTitle:'Доступно обновление',updFromTo:'Версия %s → %s',updNotes:'Что нового',updPage:'Страница релиза',updLater:'Позже',updSkip:'Пропустить версию',updDl:'Скачиваю обновление…',updRun:'Запускаю установщик, лаунчер закроется…',updErr:'Не удалось обновиться: ',updNoAsset:'В релизе нет установщика для этой сборки — скачай его со страницы релиза.',updBrowser:'В браузерном режиме автообновление недоступно — скачай установщик со страницы релиза.',
 menuTip:'Меню',tourBtn:'Обучение',tourLbl:'Обучение по лаунчеру',tourSub:'Короткий показ всех вкладок и кнопок',tourStart:'Пройти',tourNext:'Дальше',tourBack:'Назад',tourSkip:'Пропустить',tourDone:'Готово',
 gStart:'Запуск',gStop:'Закрыть',gStarting:'Запуск…',gStopping:'Закрытие…',gStartTip:'Запустить Deadlock',gStopTip:'Закрыть Deadlock',gStartingTip:'Deadlock запускается',gStoppingTip:'Deadlock закрывается',
 gAsk:'Закрыть Deadlock?',gAskSub:'Если идёт матч, ты из него выйдешь.',gNo:'Отмена',gYes:'Закрыть игру',
@@ -13,7 +23,7 @@ tour_player_h:'Музыка',tour_player:'Громкость по умолчан
 tour_heroes_h:'Мета героев',tour_heroes:'Винрейт и пикрейт всех героев за выбранный период. Клик по строке откроет патчноуты, кнопка «Идеальный билд» покажет сборку по свежей статистике.',
 tour_mods_h:'Моды с GameBanana',tour_mods:'Поиск и установка модов прямо отсюда. Установленные можно удалить там же.',
 tour_settings_h:'Настройки',tour_settings:'Язык, тема, музыка, обновление данных, Доктор Deadlock и это обучение.',
-tour_theme_h:'Четыре темы',tour_theme:'Обычная, белая, в стиле Deadlock (графит с янтарём) или зимняя со снегом и гирляндой.',
+
 tour_profile_h:'Профиль чекер',tour_profile:'Найди себя по SteamID или нику. Новые матчи появляются не сразу: обычно через 2-3 часа, иногда через день. Цвет точки показывает связь с API.',
 tour_game_h:'Запуск Deadlock',tour_game:'Зелёный треугольник запускает игру через Steam. Пока она работает, кнопка красная и закрывает её (сначала спросит).',
 tour_done_h:'Всё готово',tour_done:'Обучение можно пройти снова: в настройках или в раскрытом меню.',
@@ -28,7 +38,7 @@ ax_fight:'Урон',ax_farm:'Фарм',ax_team:'Помощь',
 pSlNote:'Ниже официальная страница Statlocker: там их ранг, их треугольник и остальная статистика.',pSlBrowser:'Ранг Statlocker, их треугольник и остальная статистика — на странице Statlocker.',pSlOpen:'Открыть на statlocker.gg',
 pHistory:'Прошлые матчи',pResult:'Итог',pKda:'У / С / П',pSouls:'Души',pLen:'Длина',pDate:'Дата',pWin:'Победа',pLoss:'Поражение',pMore:'Показать ещё',
 folderLbl:'Свои песни',folderSub:'Положи mp3 в папку music, для зимней темы — в music\\winter',
-themeLbl:'Тема',themeSub:'Обычная, белая, в стиле Deadlock или зимняя со снегом и гирляндой',themeNormal:'Обычная',themeWinter:'❄ Зимняя',
+themeLbl:'Тема',themeNormal:'Обычная',themeWinter:'❄ Зимняя',
 volLbl:'Громкость',musicLbl:'Громкость музыки',musicSub:'По умолчанию 0 — замок танцует без звука',musicPlay:'Играть / пауза',musicFile:'Выбрать свой трек',lockTip:'Клик — играть / пауза',trackNormal:'Ночной неон',trackWinter:'Первый снег',
 helpAbout:'О приложении',setH2:'Настройки',aboutH3:'О приложении',nav_home:'Главная',nav_heroes:'Герои',nav_mods:'GBMods',nav_settings:'Настройки',
 t_home:'Главная',t_heroes:'Герои',t_mods:'GBMods',t_settings:'Настройки',t_hero:'Герой',
@@ -87,8 +97,8 @@ stBackup:'есть резервная копия',btnPatch:'Подключить
 addNone:'Через WhatTheLock пока ничего не установлено.',addListH:'Установлено через WhatTheLock',uninstall:'Удалить',sure:'Точно?',missingFiles:'файлов нет',
 patchedOk:'Готово. Добавлено: %s',patchedAlready:'Уже подключено, менять нечего.',restoredOk:'gameinfo.gi восстановлен из резервной копии.',uninstalledOk:'Мод удалён.',
 themeLight:'Белая',themeDeadlock:'Deadlock',catRecolor:'Recolor',recolorHint:'Обычные реколоры героев — без 18+ и аниме.',
-weatherTip:'Погода на сегодня (Яндекс)',weatherH:'Погода на сегодня',weatherNote:'Яндекс Погода сама определит город по вашему IP.',weatherOpen:'Открыть в браузере',weatherLoad:'Загружаю Яндекс Погоду…',
-tour_weather_h:'Погода',tour_weather:'Кнопка с облачком открывает прогноз Яндекс Погоды на сегодня. Идея от друга автора.',
+
+
 tldrBtn:'TL;DR',tldrHide:'Свернуть',tldrH:'Коротко о патче',tldrNone:'В блоке героя нет изменений — пересказывать нечего.',
 tldrBuff:'В целом усиление',tldrNerf:'В целом ослабление',tldrMixed:'Смешанный патч',
 tldrCount:'Всего правок: %s — усилений %s, ослаблений %s, прочих %s.',tldrAbil:'Больше всего правок: %s.',
@@ -128,10 +138,20 @@ dlTab:'Загрузки',dlSub:'Аддоны, которые скачивают�
 calH:'Калибровка ранга',calProg:'%s из %s матчей',calWl:'побед %s, поражений %s',calLeft:'Осталось калибровочных матчей: %s.',calWaiting:'Калибровка пройдена: ранг появится после обновления данных, это может занять несколько часов.',
 calNone:'Ранга ещё нет, калибровочных матчей не найдено. Для ранга нужно сыграть %s калибровочных матчей.',calNote:'Число матчей (%s) взято с deadlock.wiki: в API его нет. Сами матчи deadlock-api отмечает полем ranked_calibration_match.',
 tour_builds_h:'Трекер билдов',tour_builds:'Билды игроков из deadlock-api.com с порядком способностей и предметами. Есть избранное и копирование билда текстом.',
-tour_fps_h:'FPS',tour_fps:'Страница CompLock: мод на оптимизацию и пресеты для слабого и мощного ПК.',
+
 tour_downloads_h:'Загрузки',tour_downloads:'Здесь видно, какие аддоны скачиваются прямо сейчас. Цифра на значке — сколько их.'
 },
 en:{
+frogTip:'Frog of the day',frogToday:'Frog of the day',frogPast:'A frog from the past',frogSkin:'skin',frogMood:'Mood',frogFact:'Did you know?',frogPrev:'Previous frogs',frogBackToday:'Back to today’s frog',frogNext:'A new frog in %s h %s min',
+tour_frog_h:'Frog of the day',tour_frog:'A new frog every day, with its own name, mood, rarity and a frog fact. Past frogs are in the same window.',
+tour_theme_h:'Themes live in settings',tour_theme:'Four ready-made themes plus “Custom theme”: pick your colors and the rest follows. You can share a theme code with a friend.',
+tour_gbtabs_h:'GBMods tabs',tour_gbtabs:'Mods, presets, the crosshair database from deadlockit.com and CompLock — all inside GBMods.',
+themeSub2:'Pick the launcher look or build your own',themeCustom:'Custom theme',custH:'Your colors',custSub:'Changes apply instantly and are saved. The launcher picks the other shades itself.',custRand:'Random palette',custReset:'Reset',custCopy:'Copy code',custApply:'Apply code',custCopied:'Code copied: send it to a friend.',custCopyHand:'Copy the code from the field by hand.',custBadCode:'Invalid code: it should look like WTL1-xxxxxx-… (5 colors).',custApplied:'Theme applied.',cBg:'Window',cPanel:'Panels',cText:'Text',cAccent:'Accent',cAccent2:'Accent 2',
+mtMods:'Mods',mtPresets:'Presets',mtCross:'Crosshairs',presetsEmpty:'Nothing here yet. Try again later',
+crossH:'Crosshairs',crossSub:'The Deadlock crosshair database from deadlockit.com: search, filters and code copying',crossBack:'Back',crossHome:'Start',crossReload:'Reload',crossExt:'Open in browser',crossHow:'Press Copy on a crosshair and paste the code as the site explains. The site is independent and not affiliated with Valve or WhatTheLock.',crossBrowser:'The site can’t be embedded in browser mode — open it with the button above.',crossFail:'Could not load the site',
+wipTitle:'Work in progress',wipText:'This tab is still being worked on: some features may be unstable.',
+updH:'Updates',updVer:'Version %s',updCheck:'Check',updNow:'Update',updAvail:'New version %s is out',updLatest:'You have the latest version',updNoRel:'No releases on GitHub yet',updNoRepo:'No repository set (package.json → wtl.repo)',updFail:'Could not check for updates',
+updTitle:'Update available',updFromTo:'Version %s → %s',updNotes:'What’s new',updPage:'Release page',updLater:'Later',updSkip:'Skip this version',updDl:'Downloading the update…',updRun:'Starting the installer, the launcher will close…',updErr:'Update failed: ',updNoAsset:'This release has no installer for this build — get it from the release page.',updBrowser:'Auto-update isn’t available in browser mode — get the installer from the release page.',
 menuTip:'Menu',tourBtn:'Tutorial',tourLbl:'Launcher tutorial',tourSub:'A quick walk through every tab and button',tourStart:'Start',tourNext:'Next',tourBack:'Back',tourSkip:'Skip',tourDone:'Done',
 gStart:'Play',gStop:'Close',gStarting:'Starting…',gStopping:'Closing…',gStartTip:'Start Deadlock',gStopTip:'Close Deadlock',gStartingTip:'Deadlock is starting',gStoppingTip:'Deadlock is closing',
 gAsk:'Close Deadlock?',gAskSub:'If a match is running you will leave it.',gNo:'Cancel',gYes:'Close game',
@@ -144,7 +164,7 @@ tour_player_h:'Music',tour_player:'Volume is 0 by default. The note button opens
 tour_heroes_h:'Hero meta',tour_heroes:'Win rate and pick rate for every hero. Click a row for patch notes; the build button shows a loadout from fresh stats.',
 tour_mods_h:'GameBanana mods',tour_mods:'Search, install and remove mods right here.',
 tour_settings_h:'Settings',tour_settings:'Language, theme, music, data refresh, Deadlock Doctor and this tutorial.',
-tour_theme_h:'Four themes',tour_theme:'Default, light, Deadlock-style (graphite and amber) or winter with snow and lights.',
+
 tour_profile_h:'Profile checker',tour_profile:'Find yourself by SteamID or nickname. New matches take 2-3 hours, sometimes a day. The dot colour shows API status.',
 tour_game_h:'Start Deadlock',tour_game:'The green triangle starts the game via Steam. While it runs the button turns red and closes it (after asking).',
 tour_done_h:'All set',tour_done:'Replay the tutorial any time from Settings or the open menu.',
@@ -159,7 +179,7 @@ ax_fight:'Damage',ax_farm:'Farm',ax_team:'Assists',
 pSlNote:'Below is the official Statlocker page with their rank, their triangle and more.',pSlBrowser:'Statlocker rank, their triangle and more are on the Statlocker page.',pSlOpen:'Open on statlocker.gg',
 pHistory:'Past matches',pResult:'Result',pKda:'K / D / A',pSouls:'Souls',pLen:'Length',pDate:'Date',pWin:'Win',pLoss:'Loss',pMore:'Show more',
 folderLbl:'Your songs',folderSub:'Put mp3 files into the music folder, winter theme ones into music\\winter',
-themeLbl:'Theme',themeSub:'Default, light, Deadlock-style or winter with snow and lights',themeNormal:'Default',themeWinter:'❄ Winter',
+themeLbl:'Theme',themeNormal:'Default',themeWinter:'❄ Winter',
 volLbl:'Volume',musicLbl:'Music volume',musicSub:'0 by default — the lock dances silently',musicPlay:'Play / pause',musicFile:'Choose your own track',lockTip:'Click to play / pause',trackNormal:'Night neon',trackWinter:'First snow',
 setH2:'Settings',aboutH3:'About',helpAbout:'About',nav_home:'Home',nav_heroes:'Heroes',nav_mods:'GBMods',nav_settings:'Settings',
 t_home:'Home',t_heroes:'Heroes',t_mods:'GBMods',t_settings:'Settings',t_hero:'Hero',
@@ -218,8 +238,8 @@ stBackup:'backup exists',btnPatch:'Enable addons',btnRestoreGi:'Restore gameinfo
 addNone:'Nothing installed via WhatTheLock yet.',addListH:'Installed via WhatTheLock',uninstall:'Remove',sure:'Sure?',missingFiles:'files missing',
 patchedOk:'Done. Added: %s',patchedAlready:'Already enabled, nothing to change.',restoredOk:'gameinfo.gi restored from backup.',uninstalledOk:'Mod removed.',
 themeLight:'Light',themeDeadlock:'Deadlock',catRecolor:'Recolor',recolorHint:'Plain hero recolors — no 18+ and no anime.',
-weatherTip:'Today’s weather (Yandex)',weatherH:'Today’s weather',weatherNote:'Yandex Weather detects your city from your IP.',weatherOpen:'Open in browser',weatherLoad:'Loading Yandex Weather…',
-tour_weather_h:'Weather',tour_weather:'The cloud button opens today’s Yandex Weather forecast. An idea from the author’s friend.',
+
+
 tldrBtn:'TL;DR',tldrHide:'Collapse',tldrH:'The patch in short',tldrNone:'No changes in the hero block — nothing to summarize.',
 tldrBuff:'Overall a buff',tldrNerf:'Overall a nerf',tldrMixed:'Mixed patch',
 tldrCount:'Changes: %s — buffs %s, nerfs %s, other %s.',tldrAbil:'Most changes: %s.',
@@ -259,6 +279,6 @@ dlTab:'Downloads',dlSub:'Addons being downloaded and installed right now',dlNow:
 calH:'Rank calibration',calProg:'%s of %s matches',calWl:'wins %s, losses %s',calLeft:'Calibration matches left: %s.',calWaiting:'Calibration is done: your rank appears once the data updates, which can take a few hours.',
 calNone:'No rank yet and no calibration matches found. You need to play %s calibration matches to get a rank.',calNote:'The match count (%s) comes from deadlock.wiki: the API does not give it. deadlock-api marks the matches themselves with the ranked_calibration_match field.',
 tour_builds_h:'Build tracker',tour_builds:'Player builds from deadlock-api.com with ability order and items. Has favorites and copy-as-text.',
-tour_fps_h:'FPS',tour_fps:'The CompLock page: an optimization mod and presets for weak and strong PCs.',
+
 tour_downloads_h:'Downloads',tour_downloads:'Shows which addons are downloading right now. The number on the icon is how many.'
 }};

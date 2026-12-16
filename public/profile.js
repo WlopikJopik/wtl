@@ -11,9 +11,44 @@ const Profile = (() => {
   const saved = () => { try { return Number(localStorage.getItem('wtl_profile')) || 0; } catch (e) { return 0; } };
   const remember = (id) => { try { localStorage.setItem('wtl_profile', id); } catch (e) {} };
 
+  // ── коннект со Steam: авто — профиль аккаунта, в который вошли в Steam; вручную — как раньше ──
+  const mode = () => { try { return localStorage.getItem('wtl_pmode') === 'manual' ? 'manual' : 'auto'; } catch (e) { return 'auto'; } };
+  let steam = null; // { found, id, name, avatar }
+  let steamAt = 0;
+  const useSteam = () => mode() === 'auto' && steam && steam.found;
+  const target = () => (useSteam() ? steam.id : saved());
+
+  // кружок в боковой панели: аватар и ник; без Steam — как раньше
+  function paintSide(p) {
+    const dot = document.querySelector('#apidot .dot');
+    const lbl = document.querySelector('#apidot .lbl');
+    if (!dot || !lbl) return;
+    const me = p || (useSteam() ? steam : null);
+    dot.classList.toggle('av', Boolean(me && me.avatar));
+    dot.style.backgroundImage = me && me.avatar ? `url("${String(me.avatar).replace(/["\\\n]/g, '')}")` : '';
+    lbl.textContent = me && me.name ? me.name : t('pDotLbl');
+    lbl.title = lbl.textContent;
+  }
+
+  function paintMode() {
+    document.querySelectorAll('#seg-pmode [data-m]').forEach((b) => b.classList.toggle('on', b.dataset.m === mode()));
+    const line = $('#steam-line');
+    if (line) line.textContent = steam && steam.found ? t('steamAs', steam.name, steam.id) : t('steamNone');
+  }
+
+  async function initSteam(force) {
+    if (!force && Date.now() - steamAt < 60000) return;
+    steamAt = Date.now();
+    try { steam = await api('/api/steam-user'); } catch (e) { steam = null; }
+    paintMode();
+    paintSide();
+    // открытый чужой профиль не трогаем; свой — перечитываем при смене аккаунта
+    if ($('#v-profile').classList.contains('on') && !data && target()) load(target());
+  }
+
   function open() {
     go('profile');
-    if (!data && saved()) load(saved());
+    if (!data && target()) load(target());
     else $('#p-query').focus();
   }
 
@@ -42,7 +77,7 @@ const Profile = (() => {
       if (tok !== seq) return;
       data = d;
       shown = 20;
-      remember(id);
+      if (!useSteam()) remember(id);
       render();
     } catch (e) {
       if (tok === seq) out.innerHTML = `<div class="panel err">${esc(t('errPrefix'))}${esc(e.message)}</div>`;
@@ -87,11 +122,13 @@ const Profile = (() => {
   }
 
   function render() {
+    paintSide();
     const d = data;
     if (!d) return;
     const p = d.profile;
     const r = d.rank;
-    let x = `<div class="panel"><div class="hero">${avatar({ name: p.name, image: p.avatar })}<div style="flex:1"><h2>${esc(p.name)}</h2><div class="meta" style="margin:0">ID ${p.id}</div></div>
+    const mineTag = steam && steam.found && steam.id === p.id ? ` · ★ ${esc(t('steamMine'))}` : '';
+    let x = `<div class="panel"><div class="hero">${avatar({ name: p.name, image: p.avatar })}<div style="flex:1"><h2>${esc(p.name)}</h2><div class="meta" style="margin:0">ID ${p.id}${mineTag}</div></div>
       <button type="button" class="pill" data-act="other">${esc(t('pOther'))}</button><button type="button" class="pill" data-act="reload">${esc(t('refreshNow'))}</button></div></div>`;
 
     x += `<div class="panel"><h3>${esc(t('pRankDl'))}</h3><div class="rank">${r && r.image ? `<img src="${esc(r.image)}" alt="">` : ''}<b>${esc(r ? (r.tier ? r.name + (r.subrank ? ' ' + r.subrank : '') : t('pUnranked')) : t('pUnavail'))}</b></div>${calibration(d.calibration)}</div>`;
@@ -112,6 +149,7 @@ const Profile = (() => {
         ${d.matches.length > shown ? `<div class="pager"><button type="button" class="pill" data-act="more">${esc(t('pMore'))}</button></div>` : ''}</div>`;
     }
     $('#p-out').innerHTML = x;
+    paintSide();
   }
 
   $('#p-form').addEventListener('submit', (e) => {
@@ -139,6 +177,18 @@ const Profile = (() => {
     } else if (act.dataset.act === 'statlocker') openExt(statUrl(data.profile.id));
   });
   $('#apidot').addEventListener('click', open);
+  $('#seg-pmode').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-m]');
+    if (!b) return;
+    try { localStorage.setItem('wtl_pmode', b.dataset.m); } catch (err) {}
+    data = null;
+    paintMode();
+    paintSide();
+    if ($('#v-profile').classList.contains('on') && target()) load(target());
+  });
+  addEventListener('focus', () => initSteam(false)); // сменил аккаунт в Steam — лаунчер подхватит
+  paintMode();
+  initSteam(true);
 
-  return { open, render };
+  return { open, render, paintSide };
 })();

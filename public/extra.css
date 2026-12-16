@@ -1,0 +1,37 @@
+/* версия 2.6: профиль Steam, любимые герои, уведомления, песни, новости */
+.nav{position:relative}.nav .ndot{position:absolute;top:6px;right:12px;width:9px;height:9px;border-radius:50%;background:var(--down);box-shadow:0 0 0 2px var(--win)}
+#apidot .dot{background-size:cover;background-position:center;position:relative;overflow:visible}
+#apidot .dot.av{border:2px solid var(--acc1)}#apidot .dot.av i{position:absolute;right:-2px;bottom:-2px}
+#apidot .lbl{max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ov.fx{position:fixed;z-index:40}.gbox.wide{max-width:520px;width:100%}
+.gbox .sbody,.gbox .nbody{max-height:50vh;overflow:auto;margin:0 0 14px}
+.slist{display:flex;flex-direction:column;gap:2px}
+.srow2{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:9px;cursor:pointer}.srow2:hover{background:var(--w1)}
+.srow2 span{flex:1}.srow2 small{color:var(--mut)}.srow2 input{accent-color:var(--acc1)}
+.favs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.fslot{position:relative;display:flex;align-items:center;gap:10px;min-height:62px;padding:10px 12px;border-radius:14px;border:1px dashed var(--line2);background:var(--panel2);color:var(--mut);cursor:pointer;font:600 13px/1.2 Inter,"Segoe UI",system-ui,sans-serif;text-align:left}
+.fslot:hover{border-color:var(--acc1);color:var(--text)}
+.fslot.on{border-style:solid;border-color:var(--line);color:var(--text)}
+.fslot b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fslot .fx{position:absolute;top:4px;right:6px;border:0;background:none;color:var(--mut);cursor:pointer;font-size:13px;padding:2px 5px;border-radius:6px}.fslot .fx:hover{color:var(--down);background:var(--w2)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:12px;max-height:46vh;overflow:auto}
+.fhero{display:flex;align-items:center;gap:8px;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);cursor:pointer;font:600 12.5px/1.2 Inter,"Segoe UI",system-ui,sans-serif;text-align:left}
+.fhero:hover{border-color:var(--acc1);transform:translateY(-1px)}.fhero:disabled{opacity:.35;cursor:default;transform:none}
+.nhero{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);margin-bottom:8px;cursor:pointer}
+.nhero:hover{border-color:var(--acc1)}.nhero small{display:block;color:var(--mut);font-size:12px}
+.nv{font-weight:700;margin-left:4px}.nhero.buff .nv{color:var(--up)}.nhero.nerf .nv{color:var(--down)}.nhero.mixed .nv{color:var(--violet2)}
+.gbox.alert{border-color:var(--acc1);box-shadow:0 0 0 1px var(--acc1),0 18px 60px #000a;animation:nshake .5s ease both}
+.gbox.alert h3{display:flex;gap:8px;align-items:center}
+@keyframes nshake{0%{transform:scale(.94);opacity:0}60%{transform:scale(1.02)}100%{transform:none;opacity:1}}
+.ncard{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.ncard.mine{border-color:var(--acc1)}
+.ncard h3{margin:0 0 4px;font-size:16px}.ncard .nmeta{color:var(--mut);font-size:12.5px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ncard .nx{color:var(--txt2);margin:8px 0 10px}.ncard .row{justify-content:flex-start;gap:8px;margin:0}
+.ntag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.04em;background:var(--w2);color:var(--txt3)}
+.ntag.new{background:var(--acc2);color:#fff}.ntag.patch{color:var(--violet2)}.ntag.mine{color:#f5c542}
+.hchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.hchip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:99px;border:1px solid var(--line);background:var(--panel2);cursor:pointer;font-size:12.5px;font-weight:600}
+.hchip:hover{border-color:var(--acc1)}.hchip .avt{width:22px;height:22px;font-size:11px}
+.hchip.buff em{color:var(--up)}.hchip.nerf em{color:var(--down)}.hchip em{font-style:normal}
+.hchip.fav{border-color:#f5c542}
+.nsum{margin-bottom:14px}
