@@ -125,9 +125,12 @@ const Extras = (() => {
     try {
       if (file.size > 2e6) throw new Error('big');
       const p = C.parseBackup(await file.text());
+      const hadW = typeof p.data.wtl_widgets === 'string';
+      if (hadW && typeof CustomCore !== 'undefined') p.data.wtl_widgets = CustomCore.disarm(p.data.wtl_widgets);   // чужой код сам не запускается
+      else if (hadW) delete p.data.wtl_widgets;
       C.applyBackup(localStorage, p.data);
-      msg(t('xBackupDone', p.count));
-      setTimeout(() => location.reload(), 900);
+      msg(t('xBackupDone', p.count) + (hadW ? ' ' + t('xBackupWidgets') : ''));
+      setTimeout(() => location.reload(), hadW ? 2600 : 900);
     } catch (e) {
       msg(t(e.message === 'big' ? 'xBackupBig' : 'xBackupBad'), true);
     }

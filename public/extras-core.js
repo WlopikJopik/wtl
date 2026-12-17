@@ -120,13 +120,13 @@
   }
 
   // ── горячие клавиши ──
-  const VIEWS = ['home', 'heroes', 'builds', 'news', 'mods', 'settings'];
+  const VIEWS = ['home', 'heroes', 'builds', 'news', 'mods', 'settings', 'custom'];
   // e: { key, altKey, ctrlKey, metaKey, shiftKey, typing } → действие или null
   function keyAction(e) {
     if (!e || e.ctrlKey || e.metaKey) return null;
     const k = String(e.key || '');
     if (e.altKey) {
-      if (/^[1-6]$/.test(k)) return { type: 'go', view: VIEWS[Number(k) - 1] };
+      if (/^[1-7]$/.test(k)) return { type: 'go', view: VIEWS[Number(k) - 1] };
       const l = k.toLowerCase();
       if (l === 'g') return { type: 'game' };
       if (l === 'r') return { type: 'random' };

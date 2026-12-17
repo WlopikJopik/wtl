@@ -13,9 +13,9 @@ Object.assign(I18N.ru, {
   xExport: 'Сохранить', xImport: 'Загрузить',
   xBackupSaved: 'Сохранено настроек: %s', xBackupDone: 'Загружено настроек: %s. Перезапускаю окно…',
   xBackupBad: 'Это не файл резервной копии WhatTheLock', xBackupBig: 'Файл слишком большой для резервной копии',
-  xKeysLbl: 'Горячие клавиши', xKeysSub: 'Alt+1…6 — разделы, Alt+G — запуск игры, Alt+R — случайный герой, / — поиск, ? — список', xKeysList: 'Список',
+  xKeysLbl: 'Горячие клавиши', xKeysSub: 'Alt+1…7 — разделы, Alt+G — запуск игры, Alt+R — случайный герой, / — поиск, ? — список', xKeysList: 'Список',
   xKeysH: 'Горячие клавиши', xClose: 'Закрыть',
-  xkNav: 'Главная · Герои · Билды · Новости · Моды · Настройки', xkGame: 'Запустить / закрыть Deadlock', xkRandom: 'Случайный герой',
+  xkNav: 'Главная · Герои · Билды · Новости · Моды · Настройки · Конструктор', xkGame: 'Запустить / закрыть Deadlock', xkRandom: 'Случайный герой',
   xkFocus: 'Фокус на поиск в текущем разделе', xkHelp: 'Показать это окно',
 });
 Object.assign(I18N.en, {
@@ -31,8 +31,8 @@ Object.assign(I18N.en, {
   xExport: 'Save', xImport: 'Load',
   xBackupSaved: 'Settings saved: %s', xBackupDone: 'Settings loaded: %s. Reloading the window…',
   xBackupBad: 'This is not a WhatTheLock backup file', xBackupBig: 'The file is too large for a backup',
-  xKeysLbl: 'Hotkeys', xKeysSub: 'Alt+1…6 — sections, Alt+G — start the game, Alt+R — random hero, / — search, ? — list', xKeysList: 'List',
+  xKeysLbl: 'Hotkeys', xKeysSub: 'Alt+1…7 — sections, Alt+G — start the game, Alt+R — random hero, / — search, ? — list', xKeysList: 'List',
   xKeysH: 'Hotkeys', xClose: 'Close',
-  xkNav: 'Home · Heroes · Builds · News · Mods · Settings', xkGame: 'Start / close Deadlock', xkRandom: 'Random hero',
+  xkNav: 'Home · Heroes · Builds · News · Mods · Settings · Customizer', xkGame: 'Start / close Deadlock', xkRandom: 'Random hero',
   xkFocus: 'Focus the search box of the current section', xkHelp: 'Show this window',
 });

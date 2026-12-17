@@ -24,6 +24,7 @@ function applyLang(){
   if(typeof Favs!=='undefined')Favs.render();
   if(typeof News!=='undefined')News.render();
   if(typeof Extras!=='undefined')Extras.render();
+  if(typeof Custom!=='undefined')Custom.render();
   const cur=document.querySelector('.view.on').id.slice(2);$('#crumb').textContent=t(TITLES[cur]);
   if(S.meta&&S.metaDays===S.days&&$('#v-heroes').classList.contains('on'))renderMeta();
   if(M.loaded&&$('#v-mods').classList.contains('on'))loadMods();
@@ -44,7 +45,7 @@ if(window.wtlWindow){
 function toggleMax(){if(window.wtlWindow)wtlWindow.toggleMaximize()}
 
 
-const TITLES={home:'t_home',heroes:'t_heroes',mods:'t_mods',settings:'t_settings',hero:'t_hero',profile:'t_profile',fps:'t_fps',builds:'t_builds',downloads:'t_downloads',news:'t_news'};
+const TITLES={home:'t_home',heroes:'t_heroes',mods:'t_mods',settings:'t_settings',hero:'t_hero',profile:'t_profile',fps:'t_fps',builds:'t_builds',downloads:'t_downloads',news:'t_news',custom:'t_custom'};
 function go(v,title){
   if(v==='fps'){v='mods';if(typeof ModTabs!=='undefined')ModTabs.set('complock')}
   document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
@@ -56,6 +57,7 @@ function go(v,title){
   if(v==='builds')Builds.open();
   if(v==='downloads')Downloads.open();
   if(v==='news'&&typeof News!=='undefined')News.open();
+  if(v==='custom'&&typeof Custom!=='undefined')Custom.open();
 }
 document.querySelectorAll('.nav').forEach(n=>n.addEventListener('click',()=>go(n.dataset.v)));
 $('#dlbtn').addEventListener('click',()=>go('downloads'));

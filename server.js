@@ -53,6 +53,9 @@ const STATIC = {
   '/i18n3.js': ['i18n3.js', 'text/javascript'],
   '/extras-core.js': ['extras-core.js', 'text/javascript'],
   '/extras.js': ['extras.js', 'text/javascript'],
+  '/i18n4.js': ['i18n4.js', 'text/javascript'],
+  '/custom-core.js': ['custom-core.js', 'text/javascript'],
+  '/custom.js': ['custom.js', 'text/javascript'],
   '/tldr.js.map': null,
 };
 delete STATIC['/tldr.js.map'];

@@ -129,7 +129,8 @@ test('горячие клавиши: разделы, игра, случайны�
   const k = (o) => C.keyAction({ key: '', altKey: false, ctrlKey: false, metaKey: false, typing: false, ...o });
   assert.deepEqual(k({ key: '1', altKey: true }), { type: 'go', view: 'home' });
   assert.deepEqual(k({ key: '6', altKey: true }), { type: 'go', view: 'settings' });
-  assert.equal(k({ key: '7', altKey: true }), null);
+  assert.deepEqual(k({ key: '7', altKey: true }), { type: 'go', view: 'custom' });
+  assert.equal(k({ key: '8', altKey: true }), null);
   assert.deepEqual(k({ key: 'g', altKey: true }), { type: 'game' });
   assert.deepEqual(k({ key: 'G', altKey: true }), { type: 'game' });
   assert.deepEqual(k({ key: 'r', altKey: true }), { type: 'random' });
@@ -161,5 +162,6 @@ test('страница: скрипты подключены по порядку,
   for (const k of kr) assert.ok(ke.has(k), `нет английской строки ${k}`);
   for (const k of ke) assert.ok(kr.has(k), `нет русской строки ${k}`);
   const used = new Set([...js.matchAll(/\bt\('(x[A-Za-z]+)'/g), ...html.matchAll(/data-i18n="(x[A-Za-z]+)"/g)].map((m) => m[1]));
-  for (const k of used) assert.ok(kr.has(k), `строка ${k} используется, но не задана`);
+  const other = fs.readFileSync(path.join(root, 'i18n4.js'), 'utf8'); // xBackupWidgets живёт рядом с конструктором
+  for (const k of used) assert.ok(kr.has(k) || other.includes(`${k}:`), `строка ${k} используется, но не задана`);
 });

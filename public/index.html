@@ -16,7 +16,7 @@
   <div class="top" id="topbar">
     <div class="crumb">WhatTheLock &nbsp;/&nbsp; <b id="crumb">Главная</b></div>
     <div class="tr">
-      <span id="x-sess" hidden></span>
+      <button type="button" class="pill sm" id="x-safe" hidden data-i18n="cSafeChip">Безопасный режим ✕</button><span id="x-wtop"></span><span id="x-sess" hidden></span>
       <button type="button" class="wbtn" id="fbtn" data-tt="frogTip" aria-label="Жабка дня"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.2" cy="8" r="3"/><circle cx="16.8" cy="8" r="3"/><path d="M3 15c0-3.2 4-5.2 9-5.2s9 2 9 5.2c0 3.4-4 5.6-9 5.6S3 18.400 3 15z"/><path d="M8.500 15.800c2 1.400 5 1.400 7 0"/><circle cx="7.200" cy="8" r=".9" fill="currentColor" stroke="none"/><circle cx="16.800" cy="8" r=".9" fill="currentColor" stroke="none"/></svg><i class="fdot" hidden></i></button>
       <div class="help" onclick="go('settings')"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 16h-2v-2h2v2zm1.1-6.2c-.9.8-1.1 1.1-1.1 2.2h-2c0-1.7.5-2.4 1.5-3.3.7-.6 1-.9 1-1.5 0-.8-.6-1.2-1.4-1.2-.9 0-1.4.5-1.5 1.4H8.6c.1-1.8 1.4-3.2 3.5-3.2 2 0 3.3 1.1 3.3 2.8 0 1-.5 1.6-1.3 2.8z"/></svg><span data-i18n="helpAbout">О приложении</span></div>
       <div class="wc hidden" id="wc">
@@ -35,6 +35,8 @@
       <div class="nav" data-v="news"><svg width="26" height="26" viewBox="0 0 24 24" fill="#7d768f"><path class="acc" d="M5 4h11a2 2 0 012 2v12.5a1.5 1.5 0 003 0V9h-1.5V8H20a1 1 0 011 1v9.500a3 3 0 01-3 3H6a3 3 0 01-3-3V6a2 2 0 012-2z" fill="#7d768f"/><rect x="6.500" y="7.500" width="8" height="2.200" rx="1" style="fill:var(--hole)"/><rect x="6.500" y="11.500" width="8" height="1.600" rx=".8" style="fill:var(--hole)"/><rect x="6.500" y="15" width="5.500" height="1.600" rx=".8" style="fill:var(--hole)"/></svg><span data-i18n="nav_news">Новости</span></div>
       <div class="nav" data-v="mods"><svg width="26" height="26" viewBox="0 0 24 24"><path class="acc" d="M12 2.5l8.5 4.6v9.8L12 21.5l-8.5-4.6V7.1z" fill="#7d768f" stroke="#7d768f" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5" style="stroke:var(--hole)" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg><span>GBMods</span></div>
       <div class="nav" data-v="settings"><svg width="26" height="26" viewBox="0 0 24 24"><path class="acc" d="M12 2.5l8 4.6v9.8l-8 4.6-8-4.6V7.1z" fill="#7d768f" stroke="#7d768f" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" style="fill:var(--hole)"/></svg><span data-i18n="nav_settings">Настройки</span></div>
+      <div class="nav" data-v="custom"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path class="acc" d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="#7d768f" stroke-width="2" stroke-linecap="round"/><circle class="acc" cx="15" cy="7" r="2.4" fill="#7d768f" stroke="#7d768f" stroke-width="1.2"/><circle class="acc" cx="9" cy="17" r="2.4" fill="#7d768f" stroke="#7d768f" stroke-width="1.2"/></svg><span data-i18n="nav_custom">Конструктор</span></div>
+      <div id="x-wside"></div>
       <div class="grow"></div>
       <button type="button" class="srow" id="dlbtn" data-tt="dlTab"><span class="dot"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><b class="cnt"></b></span><span class="lbl" data-i18n="dlTab">Загрузки</span></button>
       <button type="button" class="srow tourrow" data-tour><span class="dot"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V17c3 2.5 9 2.5 12 0v-5.500"/></svg></span><span class="lbl" data-i18n="tourBtn">Обучение</span></button>
@@ -138,6 +140,14 @@
         <div id="n-list"></div>
       </div></section>
 
+      <section class="view" id="v-custom"><div class="page" style="max-width:none">
+        <div class="mh"><div><h2 data-i18n="cH">Конструктор</h2><p class="sub" data-i18n="cSub" style="margin:0">Свой порядок кнопок, свои цвета и свои виджеты</p></div>
+          <div class="seg" id="c-tabs"><button type="button" data-ct="widgets" class="on" data-i18n="cTabW">Виджеты</button><button type="button" data-ct="look" data-i18n="cTabL">Оформление</button></div></div>
+        <div class="note" id="c-safebar" hidden><span data-i18n="cSafeBar">Безопасный режим.</span> <button type="button" class="pill sm" id="c-safe-off" data-i18n="cSafeOff">Выйти</button></div>
+        <div class="cpane on" id="c-widgets"><div class="cwgrid" id="c-grid"></div><div class="panel" id="c-manage"></div></div>
+        <div class="cpane" id="c-look"><div class="panel" id="c-layout"></div><div class="panel" id="c-css"></div></div>
+      </div></section>
+
       <section class="view" id="v-downloads"><div class="page">
         <h2 data-i18n="dlTab">Загрузки</h2><p class="sub" data-i18n="dlSub" style="margin:0 0 12px">Аддоны, которые скачиваются и устанавливаются прямо сейчас</p>
         <div id="dl-out"></div>
@@ -197,7 +207,7 @@
           <div class="setrow"><div><span data-i18n="xRestLbl">Напоминание об отдыхе</span><small data-i18n="xRestSub">Если играешь без перерыва, лаунчер подаст звук и напомнит размяться</small></div><div class="seg" id="x-rest"></div></div>
           <div class="setrow" style="align-items:flex-start"><div style="flex:1"><span data-i18n="xWeekLbl">Время в игре за неделю</span><small id="x-wsum"></small><div class="xweek" id="x-week"></div></div><button type="button" class="pill" id="x-reset" data-i18n="xReset">Сбросить</button></div>
           <div class="setrow"><div><span data-i18n="xBackupLbl">Резервная копия настроек</span><small data-i18n="xBackupSub">Тема, любимые герои, избранные билды — одним файлом.</small><small id="x-bmsg"></small></div><div class="row" style="margin:0;gap:8px"><button type="button" class="pill" id="x-export" data-i18n="xExport">Сохранить</button><button type="button" class="pill" id="x-import" data-i18n="xImport">Загрузить</button><input type="file" id="x-file" accept="application/json,.json" hidden></div></div>
-          <div class="setrow"><div><span data-i18n="xKeysLbl">Горячие клавиши</span><small data-i18n="xKeysSub">Alt+1…6 — разделы, Alt+G — игра, Alt+R — случайный герой, / — поиск</small></div><div class="row" style="margin:0;gap:8px"><div class="seg" id="x-keys"></div><button type="button" class="pill" id="x-keyhelp" data-i18n="xKeysList">Список</button></div></div>
+          <div class="setrow"><div><span data-i18n="xKeysLbl">Горячие клавиши</span><small data-i18n="xKeysSub">Alt+1…7 — разделы, Alt+G — игра, Alt+R — случайный герой, / — поиск</small></div><div class="row" style="margin:0;gap:8px"><div class="seg" id="x-keys"></div><button type="button" class="pill" id="x-keyhelp" data-i18n="xKeysList">Список</button></div></div>
         </div>
         <div class="panel" id="addons-panel">
           <h3 data-i18n="addH3">Моды (addons)</h3>
@@ -232,12 +242,13 @@
 <div id="gconfirm" class="ov" hidden><div class="gbox" role="alertdialog" aria-labelledby="gq"><h3 id="gq" data-i18n="gAsk">Закрыть Deadlock?</h3><p data-i18n="gAskSub">Если идёт матч, ты из него выйдешь.</p><div class="row"><button type="button" class="pill" id="gno" data-i18n="gNo">Отмена</button><button type="button" class="pill pri" id="gyes" data-i18n="gYes">Закрыть игру</button></div></div></div>
 <div id="songs" class="ov fx" hidden><div class="gbox wide" role="dialog" aria-labelledby="songs-h"><h3 id="songs-h" data-i18n="songsH">Песни для лаунчера</h3><div class="sbody"></div><div class="row"><button type="button" class="pill" id="songs-folder" data-i18n="songsFolder">Открыть папку</button><button type="button" class="pill" id="songs-close" data-i18n="songsClose">Не сейчас</button><button type="button" class="pill pri" id="songs-add" data-i18n="songsAdd">Добавить выбранные</button></div></div></div>
 <div id="notify" class="ov fx" hidden><div class="gbox wide alert" role="alertdialog" aria-labelledby="notify-h"><h3 id="notify-h">⚠ <span data-i18n="notifH">Баланс героев изменён</span></h3><div class="nbody"></div><div class="row"><button type="button" class="pill" id="notify-no" data-i18n="notifLater">Не сейчас</button><button type="button" class="pill pri" id="notify-open" data-i18n="notifPatch">Открыть патчноут</button></div></div></div>
-<div id="xkeys" class="ov fx" hidden><div class="gbox wide" role="dialog" aria-labelledby="xkeys-h"><h3 id="xkeys-h" data-i18n="xKeysH">Горячие клавиши</h3><div class="xkl"><kbd>Alt + 1…6</kbd><span data-i18n="xkNav"></span><kbd>Alt + G</kbd><span data-i18n="xkGame"></span><kbd>Alt + R</kbd><span data-i18n="xkRandom"></span><kbd>/</kbd><span data-i18n="xkFocus"></span><kbd>?</kbd><span data-i18n="xkHelp"></span></div><div class="row"><button type="button" class="pill pri" id="xkeys-close" data-i18n="xClose">Закрыть</button></div></div></div>
+<div id="xkeys" class="ov fx" hidden><div class="gbox wide" role="dialog" aria-labelledby="xkeys-h"><h3 id="xkeys-h" data-i18n="xKeysH">Горячие клавиши</h3><div class="xkl"><kbd>Alt + 1…7</kbd><span data-i18n="xkNav"></span><kbd>Alt + G</kbd><span data-i18n="xkGame"></span><kbd>Alt + R</kbd><span data-i18n="xkRandom"></span><kbd>/</kbd><span data-i18n="xkFocus"></span><kbd>?</kbd><span data-i18n="xkHelp"></span></div><div class="row"><button type="button" class="pill pri" id="xkeys-close" data-i18n="xClose">Закрыть</button></div></div></div>
 <div id="toast" role="status"></div>
 <div id="tour" hidden role="dialog" aria-modal="true" aria-labelledby="t-title"><div id="t-spot"></div><div id="t-card"><small id="t-num"></small><h3 id="t-title"></h3><p id="t-text"></p><div class="trow"><button type="button" class="pill" id="t-skip" data-i18n="tourSkip">Пропустить</button><span></span><button type="button" class="pill" id="t-back" data-i18n="tourBack">Назад</button><button type="button" class="pill pri" id="t-next"></button></div></div></div>
 <script src="i18n.js"></script>
 <script src="i18n2.js"></script>
 <script src="i18n3.js"></script>
+<script src="i18n4.js"></script>
 <script src="winter.js"></script>
 <script src="music.js"></script>
 <script src="tldr.js"></script>
@@ -248,8 +259,10 @@
 <script src="profile.js"></script>
 <script src="favs.js"></script>
 <script src="news.js"></script>
+<script src="custom-core.js"></script>
 <script src="extras-core.js"></script>
 <script src="extras.js"></script>
+<script src="custom.js"></script>
 <script src="game.js"></script>
 <script src="modtabs.js"></script>
 <script src="frog.js"></script>
