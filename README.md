@@ -168,6 +168,9 @@ playlist/             встроенные песни (Opus), копируютс
 build/                инсталлер: картинки и скрипт NSIS
 test/                 тесты на node:test с подменой внешних API
 ```
+
+**Dev-сборка (только для себя, в релизы не попадает).** Запусти `build-dev.bat` на Windows, получится `dist-dev\WTL-Dev-Installer.exe` с меню **F12 → Develop**. В GitHub Actions dev-сборка не собирается и в Releases не публикуется.
+
 ## 🛡️ Безопасность
 
 - [VirusTotal: WTL-Installer.exe](https://www.virustotal.com/gui/file-analysis/NzQxM2RlZjFmMjM3YzBhMzEyZTk4YjQ0OTFmNWMyZWY6MTc5NzQyNjcyNg==) — 1/70 (Rising, ложное срабатывание)

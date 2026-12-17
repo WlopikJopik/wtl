@@ -43,6 +43,7 @@ const STATIC = {
   '/customtheme.js': ['customtheme.js', 'text/javascript'],
   '/frog.js': ['frog.js', 'text/javascript'],
   '/update.js': ['update.js', 'text/javascript'],
+  '/dev.js': ['dev.js', 'text/javascript'],
   '/modtabs.js': ['modtabs.js', 'text/javascript'],
   '/frogui.js': ['frogui.js', 'text/javascript'],
   '/themeui.js': ['themeui.js', 'text/javascript'],
@@ -74,8 +75,8 @@ const gameinfoPath = () => {
 };
 
 const GET = {
-  '/api/app-info': () => ({ version: appinfo.version, repo: appinfo.repo }),
   '/api/game': () => game.status(),
+  '/api/app-info': () => ({ version: appinfo.version, repo: appinfo.repo, dev: appinfo.isDev }),
   '/api/update-check': (q) => updater.check({ force: q.get('force') === '1' }),
   '/api/update-status': () => updater.status(),
   '/api/player-search': (q) => profile.search(q.get('q')),
