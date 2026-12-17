@@ -50,6 +50,9 @@ const STATIC = {
   '/extra.css': ['extra.css', 'text/css'],
   '/favs.js': ['favs.js', 'text/javascript'],
   '/news.js': ['news.js', 'text/javascript'],
+  '/i18n3.js': ['i18n3.js', 'text/javascript'],
+  '/extras-core.js': ['extras-core.js', 'text/javascript'],
+  '/extras.js': ['extras.js', 'text/javascript'],
   '/tldr.js.map': null,
 };
 delete STATIC['/tldr.js.map'];

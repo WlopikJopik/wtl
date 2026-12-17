@@ -146,7 +146,7 @@ test('сервер: /api/steam-user, /api/news, /api/patch-watch, /api/music-ins
   assert.equal(bad.status, 403);
   const ok = await fetch(url + 'api/music-install', { method: 'POST', headers: { 'X-WTL-Token': token, 'Content-Type': 'application/json' }, body: JSON.stringify({ names: ['Song A.opus'] }) });
   assert.equal((await ok.json()).installed[0], 'Song A.opus');
-  for (const f of ['/favs.js', '/news.js', '/i18n2.js', '/extra.css']) assert.equal((await fetch(url + f.slice(1))).status, 200, f);
+  for (const f of ['/favs.js', '/news.js', '/i18n2.js', '/extra.css', '/i18n3.js', '/extras-core.js', '/extras.js']) assert.equal((await fetch(url + f.slice(1))).status, 200, f);
   server.closeAllConnections();
   server.close();
 });

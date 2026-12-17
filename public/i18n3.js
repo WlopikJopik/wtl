@@ -1,0 +1,38 @@
+'use strict';
+// Строки версии 2.7: таймер игры, статистика за неделю, случайный герой, резервная копия, горячие клавиши
+Object.assign(I18N.ru, {
+  xH: 'Дополнительно', xUnitH: 'ч', xUnitM: 'мин', xOn: 'Вкл', xOff: 'Выкл',
+  xChipTip: 'Сколько ты уже играешь в этой сессии',
+  xRestLbl: 'Напоминание об отдыхе', xRestSub: 'Если играешь без перерыва, лаунчер подаст звук и напомнит размяться',
+  xRestOpt: 'каждые %s ч', xRemind: 'Ты играешь уже %s. Самое время размяться и попить воды 💧',
+  xWeekLbl: 'Время в игре за неделю', xWeekEmpty: 'Пока пусто — время считается, пока лаунчер открыт и идёт Deadlock.',
+  xWeekSum: 'За 7 дней: %s', xDow: 'Вс,Пн,Вт,Ср,Чт,Пт,Сб', xReset: 'Сбросить',
+  xRandom: 'Случайный герой', xRandomTip: 'Выбрать случайного героя и открыть его патчноуты (Alt+R)',
+  xRandomIs: 'Выпал герой: %s 🎲', xNoHeroes: 'Список героев ещё не загрузился',
+  xBackupLbl: 'Резервная копия настроек', xBackupSub: 'Тема, любимые герои, избранные билды и остальное — одним файлом. Удобно при переустановке или переезде на другой ПК.',
+  xExport: 'Сохранить', xImport: 'Загрузить',
+  xBackupSaved: 'Сохранено настроек: %s', xBackupDone: 'Загружено настроек: %s. Перезапускаю окно…',
+  xBackupBad: 'Это не файл резервной копии WhatTheLock', xBackupBig: 'Файл слишком большой для резервной копии',
+  xKeysLbl: 'Горячие клавиши', xKeysSub: 'Alt+1…6 — разделы, Alt+G — запуск игры, Alt+R — случайный герой, / — поиск, ? — список', xKeysList: 'Список',
+  xKeysH: 'Горячие клавиши', xClose: 'Закрыть',
+  xkNav: 'Главная · Герои · Билды · Новости · Моды · Настройки', xkGame: 'Запустить / закрыть Deadlock', xkRandom: 'Случайный герой',
+  xkFocus: 'Фокус на поиск в текущем разделе', xkHelp: 'Показать это окно',
+});
+Object.assign(I18N.en, {
+  xH: 'Extras', xUnitH: 'h', xUnitM: 'min', xOn: 'On', xOff: 'Off',
+  xChipTip: 'How long you have been playing this session',
+  xRestLbl: 'Break reminder', xRestSub: 'If you play without a break, the launcher plays a sound and reminds you to stretch',
+  xRestOpt: 'every %s h', xRemind: 'You have been playing for %s. Time to stretch and drink some water 💧',
+  xWeekLbl: 'Playtime this week', xWeekEmpty: 'Nothing yet — time is counted while the launcher is open and Deadlock is running.',
+  xWeekSum: 'Last 7 days: %s', xDow: 'Sun,Mon,Tue,Wed,Thu,Fri,Sat', xReset: 'Reset',
+  xRandom: 'Random hero', xRandomTip: 'Pick a random hero and open their patch notes (Alt+R)',
+  xRandomIs: 'You got: %s 🎲', xNoHeroes: 'The hero list has not loaded yet',
+  xBackupLbl: 'Settings backup', xBackupSub: 'Theme, favourite heroes, favourite builds and the rest in one file. Handy when reinstalling or moving to another PC.',
+  xExport: 'Save', xImport: 'Load',
+  xBackupSaved: 'Settings saved: %s', xBackupDone: 'Settings loaded: %s. Reloading the window…',
+  xBackupBad: 'This is not a WhatTheLock backup file', xBackupBig: 'The file is too large for a backup',
+  xKeysLbl: 'Hotkeys', xKeysSub: 'Alt+1…6 — sections, Alt+G — start the game, Alt+R — random hero, / — search, ? — list', xKeysList: 'List',
+  xKeysH: 'Hotkeys', xClose: 'Close',
+  xkNav: 'Home · Heroes · Builds · News · Mods · Settings', xkGame: 'Start / close Deadlock', xkRandom: 'Random hero',
+  xkFocus: 'Focus the search box of the current section', xkHelp: 'Show this window',
+});

@@ -23,6 +23,7 @@ function applyLang(){
   if(typeof Update!=='undefined')Update.paint();
   if(typeof Favs!=='undefined')Favs.render();
   if(typeof News!=='undefined')News.render();
+  if(typeof Extras!=='undefined')Extras.render();
   const cur=document.querySelector('.view.on').id.slice(2);$('#crumb').textContent=t(TITLES[cur]);
   if(S.meta&&S.metaDays===S.days&&$('#v-heroes').classList.contains('on'))renderMeta();
   if(M.loaded&&$('#v-mods').classList.contains('on'))loadMods();

@@ -38,3 +38,16 @@
 
 .fchk{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-width:0}.fchk input{margin-top:3px;accent-color:var(--acc1)}
 .jrow{padding:8px 0;border-bottom:1px solid var(--line)}.jrow:last-child{border:0}.jrow .prog{margin:6px 0 4px}
+
+/* версия 2.7: таймер игры, статистика недели, случайный герой, горячие клавиши */
+#x-sess{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:12px;font-weight:600;white-space:nowrap}
+#x-sess[hidden]{display:none}
+#x-sess.pulse{border-color:var(--acc1);animation:xpulse 1s ease-in-out infinite}
+@keyframes xpulse{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--acc1) 35%,transparent)}}
+.xweek{display:flex;align-items:flex-end;gap:8px;height:92px;margin:12px 0 4px}
+.xbar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.xbar i{display:block;width:100%;max-width:34px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--acc1),var(--violet2,var(--acc1)));min-height:4px;opacity:.9}
+.xbar small{color:var(--mut);font-size:11px}
+.xkl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;align-items:center;margin:0 0 14px}
+.xkl kbd{padding:2px 8px;border-radius:7px;border:1px solid var(--line2,var(--line));background:var(--panel2);font:600 12px/1.6 inherit;font-family:inherit;white-space:nowrap}
+.pill.rnd{display:inline-flex;align-items:center;gap:6px}
