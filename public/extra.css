@@ -55,8 +55,8 @@
 /* версия 2.8: конструктор */
 .x-hid{display:none!important}
 html[data-side=right] .body{flex-direction:row-reverse}
-html[data-side=right] .main{padding:18px 0 18px 18px}
-html[data-side=right] .side.open{border-right:0;border-left:1px solid var(--line)}
+html[data-side=right] .main{padding:18px 30px 18px 18px}
+html[data-side=right] .side.open{border-right:0;border-left:1px solid var(--line);margin-right:0;margin-left:-148px;box-shadow:-12px 0 32px #0006}
 body.x-scaled .win{zoom:var(--x-scale)}
 .pill.sm{padding:3px 9px;font-size:12px;min-height:0}
 #x-wtop{display:inline-flex;align-items:center;gap:10px}#x-wtop .xw{display:inline-flex;align-items:center;color:var(--text);font-size:13px}

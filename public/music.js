@@ -11,6 +11,12 @@ const Music = (() => {
   let tracks = [], track = 0, picked = false, request = 0;
   let playing = true;
   let volume = 0;
+  let loopOne = false;   // «зациклить» текущую песню
+  let bgMusic = false;   // не ставить на паузу, когда окно свёрнуто
+  let eqView = 'lock';   // 'lock' — замок, 'bars' — обычные палочки
+  const BARS = 44;
+  const barLv = new Float32Array(BARS);
+  try { loopOne = localStorage.getItem('wtl_loop') === '1'; bgMusic = localStorage.getItem('wtl_bgmusic') === '1'; eqView = localStorage.getItem('wtl_eqview') === 'bars' ? 'bars' : 'lock'; } catch (e) {}
   try { volume = Math.min(100, Math.max(0, Number(localStorage.getItem('wtl_volume')) || 0)); } catch (e) {}
 
   function ensureAudio() {
@@ -41,18 +47,58 @@ const Music = (() => {
   }
 
   function sync() {
-    const hidden = document.hidden;
+    const hidden = document.hidden && !bgMusic;
     if (ac) {
       if (playing && !hidden) ac.resume(); else ac.suspend();
     }
     if (audio) {
       if (playing && !hidden) audio.play().catch(() => {}); else audio.pause();
     }
+    paintControls();
     document.getElementById('m-play').innerHTML = playing && hasMusic()
       ? '<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>'
       : '<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M2.5 1l8 5-8 5z"/></svg>';
   }
   function hasMusic() { return Boolean(audio && audio.src); }
+
+  // кнопки «назад / дальше / зациклить»
+  function paintControls() {
+    const many = tracks.length > 1 && !picked;
+    for (const id of ['m-prev', 'm-next']) {
+      const b = document.getElementById(id);
+      if (b) { b.disabled = !many; b.style.opacity = many ? '' : '.4'; }
+    }
+    const lp = document.getElementById('m-loop');
+    if (lp) {
+      lp.setAttribute('aria-pressed', loopOne);
+      lp.classList.toggle('on', loopOne);
+      const one = document.getElementById('m-loop1');
+      if (one) one.setAttribute('visibility', loopOne ? 'visible' : 'hidden');
+    }
+  }
+  function next() { if (tracks.length > 1 && !picked) play(track + 1); }
+  // в первые секунды «назад» — предыдущая песня, позже — начало текущей
+  function prev() {
+    if (!tracks.length || picked || !audio) return;
+    if (audio.currentTime > 3 || tracks.length < 2) { audio.currentTime = 0; return; }
+    play(track - 1);
+  }
+  function toggleLoop() {
+    loopOne = !loopOne;
+    try { localStorage.setItem('wtl_loop', loopOne ? '1' : '0'); } catch (e) {}
+    if (audio && !picked) audio.loop = tracks.length === 1 || loopOne;
+    paintControls();
+  }
+  function setBg(on) {
+    bgMusic = Boolean(on);
+    try { localStorage.setItem('wtl_bgmusic', bgMusic ? '1' : '0'); } catch (e) {}
+    if (window.wtlWindow && wtlWindow.setBgMusic) wtlWindow.setBgMusic(bgMusic);
+    sync();
+  }
+  function setView(v) {
+    eqView = v === 'bars' ? 'bars' : 'lock';
+    try { localStorage.setItem('wtl_eqview', eqView); } catch (e) {}
+  }
   function toggle() {
     if (!hasMusic()) return offer(); // песен нет: предлагаем встроенные
     playing = !playing; ensureAudio(); sync();
@@ -75,12 +121,23 @@ const Music = (() => {
   // песни из папки играют по кругу
   function play(n) {
     if (!player()) return;
-    track = n % tracks.length;
+    track = ((n % tracks.length) + tracks.length) % tracks.length;
     fileName = tracks[track].name;
-    audio.loop = tracks.length === 1;
+    audio.loop = tracks.length === 1 || loopOne;
     audio.src = tracks[track].url;
     label();
+    mediaSession();
     sync();
+  }
+
+  // системные медиа-клавиши и плашка в Windows
+  function mediaSession() {
+    if (!('mediaSession' in navigator)) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: fileName.replace(/\.[^.]+$/, ''), artist: 'WhatTheLock' });
+      navigator.mediaSession.setActionHandler('previoustrack', prev);
+      navigator.mediaSession.setActionHandler('nexttrack', next);
+    } catch (e) {}
   }
 
   // свои песни из папки заменяют встроенные
@@ -94,6 +151,7 @@ const Music = (() => {
     if (id !== request || picked) return;
     if (JSON.stringify(list) === JSON.stringify(tracks)) return label();
     tracks = list;
+    checkOwnSongs();
     if (tracks.length) return play(0);
     if (audio) { audio.pause(); audio = null; }
     fileName = '';
@@ -101,8 +159,19 @@ const Music = (() => {
     sync();
   }
 
+  // свои песни = всё, чего нет во встроенном плейлисте (для достижения «Меломан»)
+  let bundledNames = null;
+  async function checkOwnSongs() {
+    if (!tracks.length) return;
+    try {
+      if (!bundledNames) bundledNames = new Set(((await (await fetch('/api/music-bundled')).json()).items || []).map((x) => x.name));
+    } catch (e) { return; }
+    if (bundledNames.size && tracks.some((x) => !bundledNames.has(x.name))) dispatchEvent(new CustomEvent('wtl-ach', { detail: 'melomaniac' }));
+  }
+
   function useFile(file) {
     if (!file || !player()) return;
+    dispatchEvent(new CustomEvent('wtl-ach', { detail: 'melomaniac' }));
     picked = true; // выбранный кнопкой файл играет до перезапуска
     if (audio.src.startsWith('blob:')) URL.revokeObjectURL(audio.src);
     audio.loop = true;
@@ -128,6 +197,20 @@ const Music = (() => {
         v = Math.min(1, v ** 1.7 * (1 + d * 0.5));
       } else v = 0.1 + 0.05 * Math.sin(now / 700 + i * 0.45); // песен нет: замок просто дышит
       levels[i] += (v - levels[i]) * (v > levels[i] ? 0.55 : 0.12);
+    }
+    if (eqView === 'bars') {
+      // обычный эквалайзер: басы слева, высокие справа
+      for (let i = 0; i < BARS; i++) {
+        const d = i / (BARS - 1);
+        let v = 0;
+        if (live) {
+          const lo = Math.floor(2 * (150 ** d));
+          const hi = Math.max(lo + 1, Math.floor(2 * (150 ** Math.min(1, d + 0.04))));
+          for (let k = lo; k < hi; k++) v = Math.max(v, data[k] / 255);
+          v = Math.min(1, v ** 1.5 * (1 + d * 0.6));
+        } else v = 0.1 + 0.05 * Math.sin(now / 700 + i * 0.45);
+        barLv[i] += (v - barLv[i]) * (v > barLv[i] ? 0.55 : 0.12);
+      }
     }
   }
 
@@ -159,6 +242,9 @@ const Music = (() => {
     // цвета палочек по теме: верх, середина, низ, свечение
     const customPal = () => { const c = CustomTheme.load(); return [CustomTheme.mix(c.accent, '#ffffff', 0.7), CustomTheme.mix(c.accent, '#ffffff', 0.15), c.accent2, c.accent]; };
     const pal = {
+      amoled: ['#ffffff', '#e6e6e6', '#8c8c8c', '#ffffff'],
+      space: ['#e6ecff', '#9db4ff', '#5a45d6', '#8fa8ff'],
+      dos: ['#ffffff', '#55ffff', '#00a8a8', '#55ffff'],
       normal: ['#e9ddff', '#a97dff', '#4f6bf0', '#8b5cf6'],
       winter: ['#ffffff', '#8fdcff', '#2f86d6', '#7fd4ff'],
       light: ['#b79cff', '#7c4ae8', '#3b3fc4', '#7c4ae8'],
@@ -178,6 +264,26 @@ const Music = (() => {
       g.roundRect(x - bar / 2, y1, bar, y2 - y1, bar / 2);
       g.fill();
     };
+
+    if (eqView === 'bars') {
+      const bw = Math.min(w * 0.86, 640);
+      const bp = bw / BARS;
+      const bb = bp * 0.64;
+      const maxH = Math.min(h * 0.82, 300);
+      const base = h - 12;
+      const gr = g.createLinearGradient(0, base - maxH, 0, base);
+      gr.addColorStop(0, pal[0]); gr.addColorStop(0.5, pal[1]); gr.addColorStop(1, pal[2]);
+      g.fillStyle = gr;
+      for (let i = 0; i < BARS; i++) {
+        const hgt = Math.max(bb, 6 + barLv[i] * maxH);
+        g.shadowBlur = 4 + barLv[i] * 16;
+        g.beginPath();
+        g.roundRect(w / 2 - bw / 2 + bp * (i + 0.5) - bb / 2, base - hgt, bb, hgt, bb / 2);
+        g.fill();
+      }
+      g.shadowBlur = 0;
+      return;
+    }
 
     for (let i = 0; i < COLS; i++) {
       const dx = (i - (COLS - 1) / 2) * pitch;
@@ -246,6 +352,10 @@ const Music = (() => {
   function init(translate) {
     t = translate;
     document.getElementById('m-play').addEventListener('click', toggle);
+    document.getElementById('m-prev').addEventListener('click', prev);
+    document.getElementById('m-next').addEventListener('click', next);
+    document.getElementById('m-loop').addEventListener('click', toggleLoop);
+    if (bgMusic && window.wtlWindow && wtlWindow.setBgMusic) wtlWindow.setBgMusic(true);
     document.getElementById('lockbox').addEventListener('click', () => {
       if (hasMusic() && ac && ac.state !== 'running' && playing) sync(); else toggle();
     });
@@ -272,5 +382,5 @@ const Music = (() => {
     requestAnimationFrame(draw);
   }
 
-  return { init, label, offer };
+  return { init, label, offer, next, prev, setBg, setView, get bg() { return bgMusic; }, get view() { return eqView; }, get loop() { return loopOne; } };
 })();

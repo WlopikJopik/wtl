@@ -6,5 +6,6 @@ contextBridge.exposeInMainWorld('wtlWindow', {
   toggleMaximize: () => ipcRenderer.send('win', 'maximize'),
   close: () => ipcRenderer.send('win', 'close'),
   onMaximized: (cb) => ipcRenderer.on('maximized', (_e, v) => cb(v)),
+  setBgMusic: (on) => ipcRenderer.send('bg-music', Boolean(on)),
   setCrossProxy: (rule) => ipcRenderer.invoke('cross-proxy', String(rule || '')),
 });

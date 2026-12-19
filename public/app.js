@@ -24,6 +24,8 @@ function applyLang(){
   if(typeof Favs!=='undefined')Favs.render();
   if(typeof News!=='undefined')News.render();
   if(typeof Extras!=='undefined')Extras.render();
+  if(typeof Ach!=='undefined')Ach.render();
+  if(typeof V3!=='undefined')V3.render();
   if(typeof Custom!=='undefined')Custom.render();
   const cur=document.querySelector('.view.on').id.slice(2);$('#crumb').textContent=t(TITLES[cur]);
   if(S.meta&&S.metaDays===S.days&&$('#v-heroes').classList.contains('on'))renderMeta();
@@ -292,7 +294,7 @@ paintSwA();
 
 let CUR=null,JOB=null;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function post(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-WTL-Token':TOKEN},body:JSON.stringify(body||{})});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.error||'Error'),{data:d});return d}
+async function post(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-WTL-Token':TOKEN},body:JSON.stringify(body||{})});const d=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(d.error||'Error'),{data:d});if(url==='/api/mod-install')dispatchEvent(new Event('wtl-mod-install'));return d}
 const errText=(code,msg)=>(code&&I18N[LANG]['ierr_'+code])||msg||'Error';
 function askInstall(i){askInstallMany([i])}
 function askInstallMany(idx){

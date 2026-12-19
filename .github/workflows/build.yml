@@ -1,12 +1,26 @@
-name: Build WTL-Installer
+name: Build WTL
 on:
   workflow_dispatch:      # кнопка «Run workflow» на вкладке Actions
   push:
     tags: ['v*']          # тег vX.Y.Z → сборка и публикация релиза (из него лаунчер берёт обновления)
 permissions:
   contents: write
+
 jobs:
-  build:
+  # Дев-билд (dist-dev, WTL_DEV) в репозиторий и в релизы попадать не должен: это личная сборка разработчика.
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Нет дев-билда в репозитории
+        run: |
+          if [ -n "$(git ls-files 'dist-dev' 'dist-dev/*' '*-dev.exe' '*Dev*.exe')" ]; then
+            echo "::error::В репозитории лежит дев-билд. Его нельзя публиковать."; exit 1
+          fi
+          grep -q '^dist-dev/' .gitignore || { echo "::error::dist-dev/ должен быть в .gitignore"; exit 1; }
+
+  windows:
+    needs: guard
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,3 +40,24 @@ jobs:
           generate_release_notes: true
           files: |
             dist/WTL-Installer.exe
+
+  linux:
+    needs: guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:linux  # dist/WTL-Linux.AppImage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WTL-Linux
+          path: dist/WTL-Linux.AppImage
+      - name: Релиз на GitHub
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/WTL-Linux.AppImage

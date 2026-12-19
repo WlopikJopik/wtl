@@ -1,0 +1,155 @@
+'use strict';
+// Вкладки «Пресеты» и «Установленные» в разделе Mods. Использует $, t, esc, api, post, go, openExt из app.js
+const Presets = (() => {
+  let busy = false;
+
+  function say(text) {
+    const el = $('#toast');
+    el.textContent = text;
+    el.classList.add('show');
+    clearTimeout(say.timer);
+    say.timer = setTimeout(() => el.classList.remove('show'), 6000);
+  }
+  const errMsg = (e) => (e && e.message) || String(e);
+
+  // кнопка с подтверждением вторым нажатием (как «Удалить» в настройках)
+  function arm(btn) {
+    if (btn.dataset.armed) return true;
+    btn.dataset.armed = '1';
+    const old = btn.textContent;
+    btn.textContent = t('sure');
+    setTimeout(() => { btn.dataset.armed = ''; btn.textContent = old; }, 3000);
+    return false;
+  }
+
+  // ── Пресеты ──
+  function presetCard(p) {
+    const title = LANG === 'en' ? p.name_en || p.name : p.name;
+    const names = (p.names && p.names.length ? p.names : []).slice(0, 4).map(esc).join(' · ');
+    return `<div class="panel prc" data-id="${esc(p.id)}">
+      <div class="prh"><h3 style="margin:0">${esc(title)}</h3>${p.installed ? `<span class="ntag mine" style="color:var(--up)">${esc(t('installedTag'))}</span>` : ''}</div>
+      ${p.author ? `<div class="prby">${esc(t('presetBy', p.author))}</div>` : ''}
+      <div class="meta" style="margin:6px 0 0">${esc(t('presetMods', p.mods.length))}${names ? ' · ' + names : ''}</div>
+      <div class="row" style="justify-content:flex-start;gap:8px;margin-top:14px">
+        <button type="button" class="pill pri" data-act="install">${esc(t(p.installed ? 'presetReinstall' : 'presetInstall'))}</button>
+        ${p.url ? `<button type="button" class="pill" data-act="page" data-u="${esc(p.url)}">${esc(t('presetPage'))}</button>` : ''}
+        ${p.builtin ? '' : `<button type="button" class="pill" data-act="del">${esc(t('presetDel'))}</button>`}
+      </div></div>`;
+  }
+
+  async function openPresets() {
+    const box = $('#pr-list');
+    try {
+      const d = await api('/api/presets');
+      box.innerHTML = d.items.map(presetCard).join('') || `<div class="panel empty"><div>${esc(t('presetsEmpty'))}</div></div>`;
+    } catch (e) { box.innerHTML = `<div class="err">${esc(errMsg(e))}</div>`; }
+  }
+
+  async function installPreset(id, btn) {
+    if (busy) return;
+    busy = true; btn.disabled = true;
+    try {
+      const r = await post('/api/preset-install', { id });
+      dispatchEvent(new Event('wtl-mod-install'));
+      say(t('presetStarted', r.jobs.length));
+      go('downloads');
+    } catch (e) {
+      say(e.data && e.data.code === 'no_game' ? t('stNoGame') : errMsg(e));
+    } finally { busy = false; btn.disabled = false; }
+  }
+
+  $('#pr-list').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    const id = b.closest('.prc').dataset.id;
+    if (b.dataset.act === 'install') installPreset(id, b);
+    else if (b.dataset.act === 'page') openExt(b.dataset.u);
+    else if (b.dataset.act === 'del') {
+      if (!arm(b)) return;
+      try { await post('/api/preset-remove', { id }); openPresets(); } catch (err) { say(errMsg(err)); }
+    }
+  });
+
+  const form = () => $('#pr-form');
+  $('#pr-add').addEventListener('click', () => { form().hidden = !form().hidden; if (!form().hidden) $('#pr-name').focus(); });
+  $('#pr-cancel').addEventListener('click', () => { form().hidden = true; $('#pr-msg').textContent = ''; });
+  $('#pr-save').addEventListener('click', async () => {
+    const msg = $('#pr-msg');
+    msg.className = 'meta'; msg.textContent = t('presetChecking');
+    $('#pr-save').disabled = true;
+    try {
+      await post('/api/preset-add', { name: $('#pr-name').value, author: $('#pr-author').value, mods: $('#pr-mods').value.split(/\n+/) });
+      $('#pr-name').value = ''; $('#pr-author').value = ''; $('#pr-mods').value = '';
+      msg.textContent = '';
+      form().hidden = true;
+      openPresets();
+    } catch (e) { msg.className = 'meta err'; msg.textContent = errMsg(e); }
+    $('#pr-save').disabled = false;
+  });
+
+  // ── Установленные ──
+  let list = [];
+  function row(m, i) {
+    const bits = [m.file, m.version && 'v' + m.version, m.author, m.category].filter(Boolean).map(esc).join(' · ');
+    return `<div class="inst iv${m.update ? ' upd' : ''}" data-i="${i}">
+      <div><b>${esc(m.name)}</b>${m.update ? ` <span class="ntag" style="color:var(--acc1)">${esc(t('instUpdAvail'))}</span>` : ''}${m.missing ? ` <span class="ntag err">${esc(t('missingFiles'))}</span>` : ''}
+        <small>${bits}</small><small>${m.files.map(esc).join(', ')}</small></div>
+      <div class="row" style="margin:0;gap:8px;justify-content:flex-end">
+        ${m.url ? `<button type="button" class="pill" data-act="page" data-u="${esc(m.url)}">${esc(t('presetPage'))}</button>` : ''}
+        <button type="button" class="pill${m.update ? ' pri' : ''}" data-act="update">${esc(t('instUpdate'))}</button>
+        <button type="button" class="pill" data-act="del">${esc(t('uninstall'))}</button>
+      </div></div>`;
+  }
+  function paintInstalled(found) {
+    const out = $('#inst-out');
+    out.innerHTML = (found ? '' : `<div class="note" style="margin-bottom:10px">${esc(t('stNoGame'))}</div>`)
+      + (list.length ? `<div class="panel" style="padding:6px 16px">${list.map(row).join('')}</div>` : `<div class="panel empty"><div class="emo" aria-hidden="true">📦</div><div>${esc(t('instNone'))}</div></div>`);
+  }
+  async function openInstalled(check = false) {
+    const msg = $('#inst-msg');
+    try {
+      const d = await api('/api/mods-installed' + (check ? '?check=1' : ''));
+      list = d.items;
+      paintInstalled(d.found);
+      if (check) {
+        const n = list.filter((m) => m.update).length;
+        msg.className = 'meta';
+        msg.textContent = n ? t('instFound', n) : t('instAllNew');
+      }
+    } catch (e) { msg.className = 'meta err'; msg.textContent = errMsg(e); }
+  }
+
+  $('#inst-check').addEventListener('click', async () => {
+    const b = $('#inst-check');
+    b.disabled = true; $('#inst-msg').className = 'meta'; $('#inst-msg').textContent = t('instChecking');
+    await openInstalled(true);
+    b.disabled = false;
+  });
+  $('#inst-folder').addEventListener('click', () => fetch('/api/open-addons'));
+  $('#inst-out').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-act]');
+    if (!b) return;
+    if (b.dataset.act === 'page') return openExt(b.dataset.u);
+    const m = list[+b.closest('.iv').dataset.i];
+    if (!m) return;
+    if (b.dataset.act === 'del') {
+      if (!arm(b)) return;
+      try {
+        await post('/api/mod-uninstall', { id: m.id, file: m.file });
+        say(t('uninstalledOk'));
+        openInstalled();
+        if (typeof loadAddons === 'function') loadAddons();
+      } catch (err) { say(errMsg(err)); }
+    } else if (b.dataset.act === 'update') {
+      b.disabled = true;
+      try {
+        await post('/api/mod-update', { id: m.id, file: m.file });
+        say(t('instUpdStarted', m.name));
+        go('downloads');
+      } catch (err) { say(errMsg(err)); }
+      b.disabled = false;
+    }
+  });
+
+  return { openPresets, openInstalled: () => openInstalled(false), say };
+})();

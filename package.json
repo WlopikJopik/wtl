@@ -1,7 +1,7 @@
 {
   "name": "whatthelock",
   "productName": "WhatTheLock",
-  "version": "2.8.0",
+  "version": "3.0.0",
   "description": "Патчноуты, мета, новости и моды для Deadlock",
   "author": "WhatTheLock",
   "main": "main.js",
@@ -9,7 +9,9 @@
     "start": "electron .",
     "web": "node server.js",
     "test": "node --test test/*.test.js",
-    "build": "electron-builder --win nsis --publish never"
+    "build": "electron-builder --win nsis --publish never",
+    "build:linux": "electron-builder --linux AppImage --publish never",
+    "build:linux:deb": "electron-builder --linux deb --publish never"
   },
   "build": {
     "appId": "app.whatthelock",
@@ -60,6 +62,15 @@
     },
     "extraResources": [
       {
+        "from": "JamTracks",
+        "to": "playlist",
+        "filter": [
+          "**/*.opus",
+          "**/*.ogg",
+          "**/*.mp3"
+        ]
+      },
+      {
         "from": "playlist",
         "to": "playlist",
         "filter": [
@@ -68,7 +79,33 @@
           "**/*.mp3"
         ]
       }
-    ]
+    ],
+    "linux": {
+      "icon": "assets/icon.png",
+      "category": "Game",
+      "synopsis": "Deadlock launcher",
+      "executableName": "whatthelock",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "WTL-Linux.${ext}",
+      "desktop": {
+        "entry": {
+          "Name": "WhatTheLock",
+          "Comment": "Deadlock launcher",
+          "Keywords": "deadlock;valve;mods;"
+        }
+      },
+      "syncDesktopName": true
+    },
+    "appImage": {
+      "artifactName": "WTL-Linux.AppImage"
+    }
   },
   "dependencies": {
     "7zip-bin": "^5.2.0",
@@ -82,5 +119,6 @@
   },
   "wtl": {
     "repo": "WlopikJopik/wtl"
-  }
+  },
+  "desktopName": "whatthelock.desktop"
 }

@@ -20,6 +20,8 @@ const appinfo = require('./lib/appinfo');
 const steam = require('./lib/steam');
 const news = require('./lib/news');
 const xproxy = require('./lib/xproxy');
+const logs = require('./lib/logs');
+const presets = require('./lib/presets');
 
 const TOKEN = crypto.randomBytes(16).toString('hex'); // защита POST-запросов от чужих страниц
 const FIXED_PORT = 47321; // фиксированный порт, чтобы localStorage жил между запусками
@@ -56,6 +58,12 @@ const STATIC = {
   '/i18n4.js': ['i18n4.js', 'text/javascript'],
   '/custom-core.js': ['custom-core.js', 'text/javascript'],
   '/custom.js': ['custom.js', 'text/javascript'],
+  '/i18n5.js': ['i18n5.js', 'text/javascript'],
+  '/themes3.css': ['themes3.css', 'text/css'],
+  '/fx.js': ['fx.js', 'text/javascript'],
+  '/ach.js': ['ach.js', 'text/javascript'],
+  '/presets.js': ['presets.js', 'text/javascript'],
+  '/v3.js': ['v3.js', 'text/javascript'],
   '/tldr.js.map': null,
 };
 delete STATIC['/tldr.js.map'];
@@ -83,6 +91,9 @@ const GET = {
   '/api/music': (q) => music.list(q.get('theme')),
   '/api/open-music': async () => { music.dir('winter'); await net.openPath(music.dir()); return ok; },
   '/api/music-bundled': () => ({ items: music.bundledList() }),
+  '/api/open-logs': async () => { await net.openPath(logs.dir()); return ok; },
+  '/api/presets': () => ({ items: presets.list() }),
+  '/api/mods-installed': (q) => install.installedList({ check: q.get('check') === '1' }),
   '/api/steam-user': () => steam.current(),
   '/api/news': (q) => news.list({ force: q.get('force') === '1' }),
   '/api/patch-watch': (q) => news.watch((q.get('ids') || '').split(',').filter(Boolean)),
@@ -161,6 +172,12 @@ const POST = {
   '/api/update-download': () => updater.download(),
   '/api/update-install': () => updater.install(),
   '/api/music-install': (b) => music.installBundled(b.names),
+  '/api/logs-collect': () => logs.collect(),
+  '/api/log': (b) => { logs.fromRenderer(b.level, b.text); return ok; },
+  '/api/preset-add': (b) => presets.add(b),
+  '/api/preset-remove': (b) => presets.remove(String(b.id || '')),
+  '/api/preset-install': (b) => presets.installPreset(String(b.id || '')),
+  '/api/mod-update': (b) => install.updateMod(Number(b.id) || 0, typeof b.file === 'string' ? b.file : ''),
   '/api/game-start': () => game.start(),
   '/api/game-stop': () => game.stop(),
   '/api/doctor-fix': async (b) => ({ log: await doctor.apply(b.actions || [], Boolean(b.clean_dumps)) }),

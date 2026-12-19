@@ -1,0 +1,226 @@
+/* ───────── версия 3.0: новые компоненты, темы AMOLED / Космос / DOS космос, Liquid Glass ───────── */
+
+/* кнопка «зациклить» */
+.pbtn.on{background:var(--acc2);color:#fff}
+.pbtn:disabled{cursor:default}
+.vol input{width:110px}
+@media(max-width:900px){.vol input{width:70px}}
+
+/* пресеты */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
+.pgrid .prc{margin:0}
+.prh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.prby{color:var(--violet2);font-weight:600;margin-top:4px}
+.prarea{width:100%;background:var(--field);border:1px solid var(--w3);border-radius:12px;color:var(--text);font:500 13px/1.45 Inter,"Segoe UI",system-ui,sans-serif;padding:10px 12px;resize:vertical;outline:0;-webkit-user-select:text;user-select:text}
+.prarea:focus{border-color:var(--violet)}
+.setrow.dim{opacity:.5}
+.setrow.dim .sw{cursor:not-allowed}
+
+/* установленные */
+.iv.upd{box-shadow:inset 3px 0 0 var(--acc1);padding-left:10px}
+.iv .ntag.err{color:var(--down)}
+.iv b{font-weight:600}
+
+/* достижения */
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:12px}
+.ach{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);opacity:.62;filter:grayscale(.7)}
+.ach.got{opacity:1;filter:none;border-color:var(--acc1);box-shadow:0 0 0 1px var(--acc1) inset,0 6px 22px color-mix(in srgb,var(--acc1) 18%,transparent)}
+.ach.soon{opacity:.45}
+.ach .ai{flex:0 0 40px;height:40px;border-radius:11px;background:var(--w2);display:grid;place-items:center;font-size:21px}
+.ach b{display:block;font-weight:700}
+.ach span{display:block;color:var(--txt3);font-size:12.5px}
+.ach small{display:block;color:var(--mut);font-size:11.5px;margin-top:4px}
+.ach .prog{margin-top:6px}
+#ach-toast{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;gap:12px;align-items:center;min-width:250px;max-width:340px;background:var(--panel);border:1px solid var(--acc1);border-radius:14px;padding:12px 16px;box-shadow:0 14px 40px #000a,0 0 0 1px var(--acc1) inset;transform:translateX(120%);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s;pointer-events:none}
+#ach-toast.show{transform:none;opacity:1}
+#ach-toast .ai{width:42px;height:42px;border-radius:12px;background:var(--w3);display:grid;place-items:center;font-size:23px}
+#ach-toast small{display:block;color:var(--violet2);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+#ach-toast b{font-size:15px}
+
+/* связь и кредиты */
+.ctrow{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.ctrow span{color:var(--mut)}.ctrow b{flex:1;font-size:16px;-webkit-user-select:text;user-select:text}
+.cr{padding:12px 0;border-top:1px solid var(--line)}.cr:first-of-type{border-top:0}
+.cr small{display:block;color:var(--mut);text-transform:uppercase;letter-spacing:.1em;font-size:11px;margin-bottom:4px}
+.cr a{color:var(--violet2);cursor:pointer;text-decoration:underline}
+
+/* логотип крутится от нажатий: пока крутится, не мешаем transform эффектом наведения */
+.brand .logo{will-change:transform}
+
+/* разбитые лампочки гирлянды */
+[data-theme=winter] .garland i{pointer-events:auto;cursor:pointer;position:relative}
+[data-theme=winter] .garland i::after{content:"";position:absolute;inset:-6px -7px}
+.garland i.broken{animation:none;background:#2b3442;box-shadow:none;opacity:.8;clip-path:polygon(0 0,100% 0,100% 38%,70% 48%,100% 62%,60% 74%,100% 100%,0 100%)}
+.garland .shard{position:absolute;width:3px;height:4px;pointer-events:none;border-radius:1px;box-shadow:0 0 6px currentColor;animation:shard .8s ease-in forwards}
+@keyframes shard{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+
+/* ───────── фоновые слои эффектов ───────── */
+#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;display:none;image-rendering:pixelated}
+[data-theme=space] #stars,[data-theme=dos] #stars{display:block}
+#flash{position:fixed;inset:0;pointer-events:none;z-index:45;display:none;opacity:0;transition:opacity .35s ease;mix-blend-mode:screen;
+  background:radial-gradient(circle 280px at var(--fx,50%) var(--fy,50%),rgba(255,255,255,.17) 0,rgba(255,255,255,.07) 42%,transparent 72%)}
+[data-theme=amoled] #flash{display:block}
+#flash.on{opacity:1}
+
+/* ───────── AMOLED Black: чистый чёрный и белый фонарик за курсором ───────── */
+:root[data-theme=amoled]{
+  color-scheme:dark;
+  --bg:#000;--win:#000;--line:#1d1d1d;--text:#f4f4f4;--mut:#8d8d8d;
+  --violet:#ffffff;--violet2:#e9e9e9;--panel:#0b0b0b;--panel2:#050505;--code:#000;--acc1:#f2f2f2;--acc2:#a6a6a6;
+  --up:#5be08f;--down:#ff6666;--flat:#707070;
+  --w1:#ffffff09;--w2:#ffffff14;--w3:#ffffff22;--w4:#ffffff33;--field:#000000dd;--segbg:#000000aa;
+  --txt2:#d4d4d4;--txt3:#bdbdbd;--track:#1a1a1a;--line2:#3a3a3a;--dothov:#222;--dotbg:#0d0d0d;--navc:#808080;
+  --hi:#fff;--hole:#000;--sh:#000;
+}
+[data-theme=amoled] .win{background:#000}
+[data-theme=amoled] .c1{background:radial-gradient(120% 70% at 50% 112%,#ffffff22 0,transparent 62%),#000;border-color:#232323}
+[data-theme=amoled] .c2{background:radial-gradient(90% 55% at 50% 30%,#ffffff3a 0,transparent 70%),linear-gradient(#1a1a1a,#000 80%);border-color:#232323}
+[data-theme=amoled] .art2 svg{filter:grayscale(1) brightness(1.15) drop-shadow(0 10px 24px #ffffff22)}
+[data-theme=amoled] .logo{background:#fff}
+[data-theme=amoled] .pill.pri,[data-theme=amoled] .cat.on{background:linear-gradient(#ffffff,#cfcfcf);color:#000;border:0;box-shadow:0 6px 24px #ffffff2a}
+[data-theme=amoled] .pill.pri:hover{filter:brightness(.92)}
+[data-theme=amoled] .sw[aria-pressed=true]{background:#e8e8e8}
+[data-theme=amoled] .sw[aria-pressed=true]::after{background:#000}
+[data-theme=amoled] .prog i,[data-theme=amoled] .bar i{background:linear-gradient(90deg,#8c8c8c,#fff)}
+[data-theme=amoled] .note{background:#0f0f0f;border-color:#2c2c2c;color:#e0e0e0}
+[data-theme=amoled] .nav.on svg .acc{fill:#fff;stroke:#fff}
+[data-theme=amoled] .tcard.on{border-color:#fff;box-shadow:0 0 0 1px #fff inset}
+[data-theme=amoled] .main{scrollbar-color:#2a2a2a transparent}
+[data-theme=amoled] .ov{background:#000000d9}
+[data-theme=amoled] .panel,[data-theme=amoled] .mc{border-color:#1f1f1f}
+[data-theme=amoled] .side.open{box-shadow:12px 0 32px #000}
+
+/* ───────── Космос: тёмная фиолетово-синяя ночь и пиксельные звёзды ───────── */
+:root[data-theme=space]{
+  color-scheme:dark;
+  --bg:#04051a;--win:transparent;--line:#2a3070;--text:#eef0ff;--mut:#97a0d6;
+  --violet:#8fa8ff;--violet2:#c9d4ff;--panel:#0a0f3acc;--panel2:#070b2ccc;--code:#050826;--acc1:#8fa8ff;--acc2:#5a45d6;
+  --up:#6df0b0;--down:#ff7a8a;--flat:#6d77b8;
+  --w1:#ffffff09;--w2:#ffffff14;--w3:#ffffff22;--w4:#ffffff33;--field:#050826dd;--segbg:#02041c99;
+  --txt2:#d5dbff;--txt3:#b9c3f5;--track:#161c55;--line2:#3b43a0;--dothov:#1a2170;--dotbg:#0c1250;--navc:#8892d0;
+  --hi:#fff;--hole:#070a22;--sh:#000a;
+}
+:root[data-theme=space],:root[data-theme=space] body{background:radial-gradient(70% 60% at 18% 8%,#2a1a7a99,transparent 70%),radial-gradient(60% 55% at 88% 92%,#0b3a8a88,transparent 70%),radial-gradient(40% 40% at 60% 40%,#4a1a7a44,transparent 70%),#04051a}
+[data-theme=space] .win,[data-theme=dos] .win{background:transparent;z-index:1}
+[data-theme=space] .top{border-bottom-color:#2a307055}
+[data-theme=space] .side.open{background:#070a2ccc;backdrop-filter:blur(10px)}
+[data-theme=space] .c1{background:radial-gradient(120% 70% at 50% 112%,#3a4fd488 0,transparent 62%),linear-gradient(#0a0f3acc,#060926cc);border-color:#3b43a055}
+[data-theme=space] .c2{background:radial-gradient(90% 55% at 50% 30%,#7a4ff0aa 0,transparent 70%),linear-gradient(#2a1a7acc,#0a0630cc 78%);border-color:#3b43a055}
+[data-theme=space] .logo{background:linear-gradient(#c9d4ff,#8fa8ff)}
+[data-theme=space] .pill.pri,[data-theme=space] .cat.on{background:linear-gradient(#a9bcff,#5a45d6);box-shadow:0 6px 24px #5a45d688}
+[data-theme=space] .panel,[data-theme=space] .mc,[data-theme=space] .mdl,[data-theme=space] .gbox{backdrop-filter:blur(6px)}
+[data-theme=space] .art2 svg{filter:hue-rotate(-18deg) saturate(1.1) drop-shadow(0 12px 22px #4a3aff55)}
+[data-theme=space] .ov{background:#02031acc}
+[data-theme=space] .main{scrollbar-color:#2a3070 transparent}
+
+/* ───────── DOS космос: синий экран, строки развёртки, звёзды-плюсики, чёрная плашка с названием ───────── */
+:root[data-theme=dos]{
+  color-scheme:dark;
+  --dosfont:"Cascadia Mono","Lucida Console","Courier New",monospace;
+  --bg:#000a7a;--win:transparent;--line:#4f66ff;--text:#ececec;--mut:#9fb0ff;
+  --violet:#55ffff;--violet2:#aaffff;--panel:#0a1cc0aa;--panel2:#0010a099;--code:#00086e;--acc1:#55ffff;--acc2:#00aaaa;
+  --up:#55ff55;--down:#ff5555;--flat:#8c9cff;
+  --w1:#ffffff0c;--w2:#ffffff18;--w3:#ffffff28;--w4:#ffffff40;--field:#00086edd;--segbg:#00086e99;
+  --txt2:#dcdcf8;--txt3:#bcc8ff;--track:#00107a;--line2:#7f94ff;--dothov:#1a2ed0;--dotbg:#0a1cc0;--navc:#a6b4ff;
+  --hi:#fff;--hole:#0014aa;--sh:#000a;
+  --serif:var(--dosfont);
+}
+/* цветная кайма вокруг «экрана», как на образце */
+:root[data-theme=dos],:root[data-theme=dos] body{background:
+  radial-gradient(60% 40% at 0 0,#5a1a10,transparent 70%),radial-gradient(50% 40% at 35% 0,#4f6a12,transparent 70%),
+  radial-gradient(45% 45% at 70% 0,#4a1050,transparent 70%),radial-gradient(45% 50% at 100% 55%,#12595f,transparent 70%),
+  radial-gradient(60% 40% at 0 100%,#4a1c10,transparent 70%),radial-gradient(50% 40% at 60% 100%,#1c6a3a,transparent 70%),#10104a}
+[data-theme=dos] *:not(svg):not(path):not(circle):not(rect){font-family:var(--dosfont)!important}
+[data-theme=dos] .win{inset:12px;border-radius:16px;background:transparent}
+[data-theme=dos] .win::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:60;border-radius:inherit;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,40,.22) 2px 3px)}
+[data-theme=dos] .top{border-bottom:0;background:transparent}
+[data-theme=dos] .cb-name{display:inline-block;font-size:0;background:#000;padding:6px 14px 8px;margin:6px 0}
+[data-theme=dos] .cb-name::after{content:"WhatTHeLock";font-size:19px;color:#d9c7a0;letter-spacing:.02em}
+[data-theme=dos] .cb-sep{display:none}
+[data-theme=dos] .crumb{display:flex;align-items:center;gap:14px;color:#d9c7a0}
+[data-theme=dos] .crumb b{color:#ffff55;font-weight:400;text-transform:uppercase;letter-spacing:.08em}
+[data-theme=dos] *{border-radius:0!important;text-shadow:none}
+[data-theme=dos] .win{border-radius:16px!important}
+[data-theme=dos] .side.open{background:#0014aa;border-right:2px solid #7f94ff}
+[data-theme=dos] .nav.on{background:#a8a8a8;color:#0014aa}
+[data-theme=dos] .nav.on svg .acc{fill:#0014aa;stroke:#0014aa}
+[data-theme=dos] .nav:hover{background:#ffffff22}
+[data-theme=dos] .logo{background:#a8a8a8}
+[data-theme=dos] .logo svg{stroke:#0014aa}
+[data-theme=dos] .card{background:#0014aa99;border:2px solid #a8a8a8;box-shadow:4px 4px 0 #000a}
+[data-theme=dos] .c2{background:#0a1cc099}
+[data-theme=dos] .art2 svg{filter:hue-rotate(95deg) saturate(2) drop-shadow(0 0 0 #000)}
+[data-theme=dos] .panel,[data-theme=dos] .mc,[data-theme=dos] .mdl,[data-theme=dos] .gbox,[data-theme=dos] #t-card{border:2px solid #a8a8a8;background:#0a1cc0e6;box-shadow:4px 4px 0 #000a}
+[data-theme=dos] .pill{background:#0a1cc0;border:2px solid #a8a8a8;color:#fff;box-shadow:2px 2px 0 #000a}
+[data-theme=dos] .pill:hover{background:#a8a8a8;color:#0014aa;transform:none}
+[data-theme=dos] .pill.pri,[data-theme=dos] .cat.on{background:#55ffff;color:#000080;border:2px solid #fff;box-shadow:2px 2px 0 #000a;filter:none}
+[data-theme=dos] .seg,[data-theme=dos] .search,[data-theme=dos] .sel,[data-theme=dos] .prarea{border:2px solid #a8a8a8}
+[data-theme=dos] .seg button.on,[data-theme=dos] .subtabs button.on{background:#a8a8a8;color:#0014aa;box-shadow:none}
+[data-theme=dos] .sw{border:2px solid #a8a8a8;background:#00086e}
+[data-theme=dos] .sw[aria-pressed=true]{background:#00aaaa}
+[data-theme=dos] .sw::after{background:#a8a8a8}
+[data-theme=dos] .prog,[data-theme=dos] .bar{background:#00086e;border:1px solid #a8a8a8}
+[data-theme=dos] .prog i,[data-theme=dos] .bar i{background:#55ffff}
+[data-theme=dos] .note{background:#00086e;border:2px dashed #ffff55;color:#ffff55}
+[data-theme=dos] h1.big,[data-theme=dos] .page h2,[data-theme=dos] .mdl h2{font-weight:400;text-transform:uppercase;letter-spacing:.06em;color:#fff}
+[data-theme=dos] h3{color:#ffff55;letter-spacing:.1em}
+[data-theme=dos] .tcard.on{border-color:#55ffff;box-shadow:none;background:#00086e}
+[data-theme=dos] .ov{background:#00003acc;backdrop-filter:none}
+[data-theme=dos] #toast,[data-theme=dos] #ach-toast{border:2px solid #a8a8a8;background:#00086e;box-shadow:4px 4px 0 #000a}
+[data-theme=dos] .main{scrollbar-color:#a8a8a8 #00086e}
+[data-theme=dos] .ach.got{border-color:#55ffff;box-shadow:none}
+
+/* ───────── Liquid Glass: стеклянный вариант для обычной, белой, зимней, AMOLED и своей тем ───────── */
+html[data-glass="1"] .win{background:
+  radial-gradient(55% 50% at 12% 8%,color-mix(in srgb,var(--acc1) 62%,transparent),transparent 72%),
+  radial-gradient(50% 55% at 92% 88%,color-mix(in srgb,var(--acc2) 62%,transparent),transparent 72%),
+  radial-gradient(35% 35% at 70% 18%,color-mix(in srgb,var(--acc1) 28%,transparent),transparent 70%),
+  var(--bg)}
+html[data-glass="1"] .top{background:linear-gradient(rgba(255,255,255,.07),rgba(255,255,255,.02));backdrop-filter:blur(18px) saturate(170%);border-bottom:1px solid rgba(255,255,255,.14)}
+html[data-glass="1"] .panel,html[data-glass="1"] .mc,html[data-glass="1"] .gbox,html[data-glass="1"] #t-card,
+html[data-glass="1"] .player,html[data-glass="1"] .ach,html[data-glass="1"] .brow,html[data-glass="1"] .dlrow,html[data-glass="1"] .ctrow{
+  background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05));
+  backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.07),0 10px 36px rgba(0,0,0,.26)}
+html[data-glass="1"] .mdl{background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.07));backdrop-filter:blur(34px) saturate(190%);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 24px 70px rgba(0,0,0,.45)}
+html[data-glass="1"] .c1{background:radial-gradient(120% 70% at 50% 112%,color-mix(in srgb,var(--acc2) 55%,transparent) 0,transparent 62%),linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.04));backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 18px 50px rgba(0,0,0,.3)}
+html[data-glass="1"] .c2{background:radial-gradient(90% 55% at 50% 30%,color-mix(in srgb,var(--acc1) 70%,transparent) 0,transparent 70%),linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.05));backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 18px 50px rgba(0,0,0,.3);color:#fff}
+html[data-glass="1"] .c2 h1.big{color:#fff}
+html[data-glass="1"] .side.open{background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.05));backdrop-filter:blur(26px) saturate(180%);border-right:1px solid rgba(255,255,255,.22);box-shadow:inset -1px 0 0 rgba(255,255,255,.12),14px 0 40px rgba(0,0,0,.28)}
+html[data-glass="1"] .pill{background:linear-gradient(rgba(255,255,255,.2),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.26);box-shadow:inset 0 1px 0 rgba(255,255,255,.4);backdrop-filter:blur(10px)}
+html[data-glass="1"] .pill:hover{background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.12))}
+html[data-glass="1"] .pill.pri,html[data-glass="1"] .cat.on{background:linear-gradient(color-mix(in srgb,var(--acc1) 92%,#fff),var(--acc2));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 26px color-mix(in srgb,var(--acc1) 45%,transparent)}
+html[data-glass="1"] .search,html[data-glass="1"] .sel,html[data-glass="1"] .seg,html[data-glass="1"] .prarea{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+html[data-glass="1"] .nav.on{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+html[data-glass="1"] .ov{background:rgba(10,10,30,.35);backdrop-filter:blur(8px)}
+html[data-glass="1"] #toast,html[data-glass="1"] #ach-toast{background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.08));backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.3)}
+html[data-glass="1"] .tcard{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2)}
+html[data-glass="1"] .logo{box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 18px rgba(0,0,0,.25)}
+/* белая тема: молочное стекло и тёмный текст */
+html[data-glass="1"][data-theme=light] .win{background:
+  radial-gradient(55% 50% at 12% 8%,#c7b4ffaa,transparent 72%),radial-gradient(50% 55% at 92% 88%,#9fc4ffaa,transparent 72%),var(--bg)}
+html[data-glass="1"][data-theme=light] .panel,html[data-glass="1"][data-theme=light] .mc,html[data-glass="1"][data-theme=light] .gbox,html[data-glass="1"][data-theme=light] #t-card,
+html[data-glass="1"][data-theme=light] .player,html[data-glass="1"][data-theme=light] .ach,html[data-glass="1"][data-theme=light] .brow,html[data-glass="1"][data-theme=light] .dlrow,html[data-glass="1"][data-theme=light] .ctrow{
+  background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.38));border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 10px 34px rgba(70,60,140,.16)}
+html[data-glass="1"][data-theme=light] .mdl{background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(255,255,255,.5));border-color:#fff}
+html[data-glass="1"][data-theme=light] .top,html[data-glass="1"][data-theme=light] .side.open{background:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.3));border-color:rgba(255,255,255,.8)}
+html[data-glass="1"][data-theme=light] .pill{background:linear-gradient(rgba(255,255,255,.8),rgba(255,255,255,.45));border-color:rgba(255,255,255,.9);color:var(--text)}
+html[data-glass="1"][data-theme=light] .pill.pri{color:#fff}
+html[data-glass="1"][data-theme=light] .search,html[data-glass="1"][data-theme=light] .sel,html[data-glass="1"][data-theme=light] .seg,html[data-glass="1"][data-theme=light] .prarea{background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.9)}
+html[data-glass="1"][data-theme=light] .ov{background:rgba(230,232,250,.5)}
+/* AMOLED: стекло на чёрном — тонкие белые блики */
+html[data-glass="1"][data-theme=amoled] .win{background:radial-gradient(45% 40% at 14% 6%,#ffffff26,transparent 72%),radial-gradient(45% 45% at 90% 92%,#ffffff1c,transparent 72%),#000}
+html[data-glass="1"][data-theme=amoled] .panel,html[data-glass="1"][data-theme=amoled] .mc{background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.02));border-color:rgba(255,255,255,.18)}
+html[data-glass="1"][data-theme=amoled] .pill.pri{color:#000}
+/* зима: к стеклу добавляем голубой иней */
+html[data-glass="1"][data-theme=winter] .card::before,html[data-glass="1"][data-theme=winter] .card::after{opacity:.75}
+
+@media (prefers-reduced-transparency:reduce){
+  html[data-glass="1"] .panel,html[data-glass="1"] .mc,html[data-glass="1"] .card,html[data-glass="1"] .mdl,html[data-glass="1"] .pill,html[data-glass="1"] .top,html[data-glass="1"] .side.open{backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+
+/* плеер на узких карточках: сначала прячем подпись громкости, потом название */
+.c1{container-type:inline-size}
+@container (max-width:620px){.player .vol>span{display:none}.player .trk{max-width:90px}}
+@container (max-width:520px){.player .trk{display:none}}

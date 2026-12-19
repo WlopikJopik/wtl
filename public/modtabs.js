@@ -1,5 +1,5 @@
 'use strict';
-// Подвкладки GBMods: Моды · Пресеты · Прицелы · CompLock. Использует $, t, esc, openExt, Fps из app.js / fps.js
+// Подвкладки Mods: Моды · Установленные · Пресеты · Прицелы · CompLock. Использует $, t, esc, openExt, Fps из app.js / fps.js
 const Cross = (() => {
   const URL_ = 'https://www.deadlockit.com/';
   const MODE = 'wtl_crossmode';   // 'proxy' — открывать через локальный прокси лаунчера
@@ -82,7 +82,7 @@ const Cross = (() => {
 })();
 
 const ModTabs = (() => {
-  const NAMES = ['mods', 'presets', 'crosshairs', 'complock'];
+  const NAMES = ['mods', 'installed', 'presets', 'crosshairs', 'complock'];
   let cur = 'mods';
   try { const s = localStorage.getItem('wtl_modtab'); if (NAMES.includes(s)) cur = s; } catch (e) {}
 
@@ -93,6 +93,8 @@ const ModTabs = (() => {
     document.querySelectorAll('#v-mods .mpane').forEach((p) => p.classList.toggle('on', p.id === 'mp-' + name));
     if (save) try { localStorage.setItem('wtl_modtab', name); } catch (e) {}
     if (name === 'mods') ensureMods();
+    if (name === 'installed' && typeof Presets !== 'undefined') Presets.openInstalled();
+    if (name === 'presets' && typeof Presets !== 'undefined') Presets.openPresets();
     if (name === 'crosshairs') Cross.open();
     if (name === 'complock') Fps.open();
     const m = document.querySelector('.main'); if (m) m.scrollTop = 0;

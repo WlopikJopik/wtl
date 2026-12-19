@@ -16,8 +16,9 @@ const Custom = (() => {
   const inst = new Map();             // id → { timers, box, err }
   let toastTimer = 0;
 
-  const saveLayout = () => wr(K.layout, JSON.stringify(layout));
-  const saveWidgets = () => wr(K.widgets, JSON.stringify(widgets));
+  const touched = () => dispatchEvent(new CustomEvent('wtl-ach', { detail: 'lego' })); // достижение «Нравится лего»
+  const saveLayout = () => { wr(K.layout, JSON.stringify(layout)); touched(); };
+  const saveWidgets = () => { wr(K.widgets, JSON.stringify(widgets)); touched(); };
 
   function toast(text) {
     const el = $('#toast');
@@ -271,7 +272,7 @@ const Custom = (() => {
       if (e.target.id === 'cw-code' && e.key === 'Tab') { e.preventDefault(); const ta = e.target, s = ta.selectionStart; ta.setRangeText('  ', s, ta.selectionEnd, 'end'); checkCode(); }
     });
     let cssT = 0;
-    on('#c-css', 'input', (e) => { if (e.target.id !== 'c-ucss') return; clearTimeout(cssT); cssT = setTimeout(() => { wr(K.css, e.target.value.slice(0, C.MAX_CSS)); applyCss(); }, 250); });
+    on('#c-css', 'input', (e) => { if (e.target.id !== 'c-ucss') return; clearTimeout(cssT); cssT = setTimeout(() => { wr(K.css, e.target.value.slice(0, C.MAX_CSS)); applyCss(); touched(); }, 250); });
     on('#c-css', 'click', (e) => {
       if (e.target.id === 'c-ucss-clear') { wr(K.css, ''); applyCss(''); const ta = $('#c-ucss'); if (ta) ta.value = ''; }
       if (e.target.id === 'c-safe-on') setSafe(true);

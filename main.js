@@ -1,4 +1,5 @@
 'use strict';
+require('./lib/logs').init();
 const path = require('path');
 const { app, BrowserWindow, Tray, Menu, ipcMain, shell, nativeImage, session, net: enet } = require('electron');
 const { net } = require('./lib/util');
@@ -9,6 +10,8 @@ const xproxy = require('./lib/xproxy');
 app.setPath('userData', path.join(appDataDir(), 'electron'));
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 
+// DevTools только при запуске из исходников (npm start) или с WTL_DEV=1; в обычной установке их нет
+const DEV = !app.isPackaged || process.env.WTL_DEV === '1';
 let win = null;
 let tray = null;
 let quitting = false;
@@ -94,6 +97,7 @@ async function main() {
     guest.setWindowOpenHandler(({ url: to }) => { if (to.startsWith('https:')) shell.openExternal(to); return { action: 'deny' }; });
   });
 
+  ipcMain.on('bg-music', (_e, on) => { try { win.webContents.setBackgroundThrottling(!on); } catch { /* окно закрыто */ } });
   ipcMain.handle('cross-proxy', (_e, rule) => setCrossProxy(String(rule || '').trim()));
   ipcMain.on('win', (_e, what) => {
     if (what === 'minimize') win.minimize();

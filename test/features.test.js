@@ -95,7 +95,7 @@ test('сборка: погоды нет, прицелы встраиваются
   const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
   assert.ok(!/wbtn"\s+data-tt="weatherTip"|yandex/i.test(html));
   assert.ok(html.includes('data-mt="crosshairs"') && html.includes('data-mt="presets"') && html.includes('data-mt="complock"'));
-  assert.ok(html.includes('Тут пока пусто. Попробуй зайти в другое время'));
+  assert.ok(html.includes('id="pr-list"') && html.includes('data-mt="installed"')); // пресеты и «Установленные» вместо заглушки
   assert.ok(!html.includes('data-v="fps"'));
   const main = fs.readFileSync(path.join(__dirname, '..', 'main.js'), 'utf8');
   assert.ok(main.includes("'deadlockit.com'") && !main.includes('yandex'));

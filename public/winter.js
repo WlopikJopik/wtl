@@ -8,7 +8,10 @@ const Theme = (() => {
   let flakes = [];
   let raf = 0;
   let last = 0;
-  const NAMES = ['normal', 'light', 'deadlock', 'winter', 'custom'];
+  const NAMES = ['normal', 'light', 'deadlock', 'winter', 'amoled', 'space', 'dos', 'custom'];
+  const NO_GLASS = ['space', 'dos', 'deadlock']; // в этих темах стеклянного варианта нет
+  let glass = false;
+  try { glass = localStorage.getItem('wtl_glass') === '1'; } catch (e) {}
   let current = 'normal';
   try { const saved = localStorage.getItem('wtl_theme'); if (NAMES.includes(saved)) current = saved; } catch (e) {}
 
@@ -48,11 +51,23 @@ const Theme = (() => {
     if (current === 'winter' && !calm.matches && !document.hidden) raf = requestAnimationFrame(frame);
   }
 
+  const glassOn = () => glass && !NO_GLASS.includes(current);
+  function paintGlass() {
+    if (glassOn()) root.dataset.glass = '1'; else delete root.dataset.glass;
+  }
+  function setGlass(on) {
+    glass = Boolean(on);
+    try { localStorage.setItem('wtl_glass', glass ? '1' : '0'); } catch (e) {}
+    paintGlass();
+    dispatchEvent(new Event('wtl-theme'));
+  }
+
   function set(name) {
     current = NAMES.includes(name) ? name : 'normal';
     root.dataset.theme = current;
     if (current === 'custom') CustomTheme.apply(CustomTheme.load()); else CustomTheme.clear();
     try { localStorage.setItem('wtl_theme', current); } catch (e) {}
+    paintGlass();
     document.querySelectorAll('[data-theme-btn]').forEach((b) => {
       const on = b.dataset.themeBtn === current;
       b.classList.toggle('on', on);
@@ -71,5 +86,5 @@ const Theme = (() => {
   calm.addEventListener('change', snow);
   resize();
   set(current);
-  return { get name() { return current; }, set };
+  return { get name() { return current; }, set, setGlass, get glass() { return glass; }, glassAllowed: () => !NO_GLASS.includes(current), NAMES };
 })();
