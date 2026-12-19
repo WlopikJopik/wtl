@@ -58,3 +58,23 @@ test('если файл занят, запись мода остаётся и в
   assert.equal(install.uninstall(9).removed, 1);
   assert.equal(install.manifestLoad().length, 0);
 });
+
+test('отключение переименовывает файл в .disabled, включение возвращает; слот остаётся занятым', () => {
+  for (const n of fs.readdirSync(addons)) fs.unlinkSync(path.join(addons, n));
+  fs.writeFileSync(path.join(addons, 'pak01_dir.vpk'), 'A');
+  fs.writeFileSync(path.join(addons, 'pak01_000.vpk'), 'B');
+  seed([{ id: 7, name: 'Rem skin', file: 'r.zip', files: ['pak01_dir.vpk', 'pak01_000.vpk'] }]);
+  assert.deepEqual(install.setEnabled(7, '', false), { changed: 1, failed: [] });
+  assert.deepEqual(fs.readdirSync(addons).sort(), ['pak01_000.vpk.disabled', 'pak01_dir.vpk.disabled']);
+  const st = install.status().installed[0];
+  assert.equal(st.disabled, true);
+  assert.equal(st.missing, false);
+  assert.deepEqual(install.orphans(), []);
+  assert.deepEqual(install.planFiles([{ name: 'x_dir.vpk', file: 'f' }], new Set([1])).map((p) => p.newName), ['pak02_dir.vpk']);
+  assert.deepEqual(install.setEnabled(7, '', true), { changed: 1, failed: [] });
+  assert.deepEqual(fs.readdirSync(addons).sort(), ['pak01_000.vpk', 'pak01_dir.vpk']);
+  assert.equal(install.status().installed[0].disabled, false);
+  install.setEnabled(7, '', false);
+  assert.equal(install.uninstall(7).removed, 2); // удаление работает и для отключённого мода
+  assert.deepEqual(fs.readdirSync(addons), []);
+});

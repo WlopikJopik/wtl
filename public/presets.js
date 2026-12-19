@@ -90,23 +90,34 @@ const Presets = (() => {
   // ── Установленные ──
   let list = [];
   let orph = [];
+  let bks = [];
   function row(m, i) {
     const bits = [m.file, m.version && 'v' + m.version, m.author, m.category].filter(Boolean).map(esc).join(' · ');
     return `<div class="inst iv${m.update ? ' upd' : ''}" data-i="${i}">
-      <div><b>${esc(m.name)}</b>${m.update ? ` <span class="ntag" style="color:var(--acc1)">${esc(t('instUpdAvail'))}</span>` : ''}${m.missing ? ` <span class="ntag err">${esc(t('missingFiles'))}</span>` : ''}
+      <div><b>${esc(m.name)}</b>${m.disabled ? ` <span class="ntag">${esc(t('instOffTag'))}</span>` : ''}${m.update ? ` <span class="ntag" style="color:var(--acc1)">${esc(t('instUpdAvail'))}</span>` : ''}${m.missing ? ` <span class="ntag err">${esc(t('missingFiles'))}</span>` : ''}
         <small>${bits}</small><small>${m.files.map(esc).join(', ')}</small></div>
       <div class="row" style="margin:0;gap:8px;justify-content:flex-end">
         ${m.url ? `<button type="button" class="pill" data-act="page" data-u="${esc(m.url)}">${esc(t('presetPage'))}</button>` : ''}
+        <button type="button" class="pill" data-act="toggle">${esc(t(m.disabled ? 'instOn' : 'instOff'))}</button>
         <button type="button" class="pill${m.update ? ' pri' : ''}" data-act="update">${esc(t('instUpdate'))}</button>
         <button type="button" class="pill" data-act="del">${esc(t('uninstall'))}</button>
       </div></div>`;
+  }
+  const fmtMb = (n) => (n / 1048576).toFixed(n > 10485760 ? 0 : 1) + ' MB';
+  function backupsHtml() {
+    if (!bks.length) return '';
+    return `<h3 style="margin:18px 0 6px">${esc(t('bkH'))}</h3><div class="note" style="margin-bottom:8px">${esc(t('bkSub'))}</div>
+      <div class="panel" style="padding:6px 16px">${bks.map((b) => `<div class="inst"><div><b>${esc(b.name.replace(/^addons-/, ''))}</b>
+        <small>${esc(t('bkInfo', b.mods, fmtMb(b.size)))}</small><small>${esc((b.names || []).slice(0, 6).join(', '))}${(b.names || []).length > 6 ? '…' : ''}</small></div>
+        <div class="row" style="margin:0;gap:8px;justify-content:flex-end"><button type="button" class="pill pri" data-act="bk-restore" data-n="${esc(b.name)}">${esc(t('bkRestore'))}</button>
+        <button type="button" class="pill" data-act="bk-del" data-n="${esc(b.name)}">${esc(t('uninstall'))}</button></div></div>`).join('')}</div>`;
   }
   function paintInstalled(found) {
     const out = $('#inst-out');
     out.innerHTML = (found ? '' : `<div class="note" style="margin-bottom:10px">${esc(t('stNoGame'))}</div>`)
       + (list.length ? `<div class="panel" style="padding:6px 16px">${list.map(row).join('')}</div>` : `<div class="panel empty"><div class="emo" aria-hidden="true">📦</div><div>${esc(t('instNone'))}</div></div>`)
       + (orph.length ? `<h3 style="margin:18px 0 6px">${esc(t('orphH'))}</h3><div class="note" style="margin-bottom:8px">${esc(t('orphSub'))}</div>
-        <div class="panel" style="padding:6px 16px">${orph.map((n) => `<div class="inst"><div><b>${esc(n)}</b></div><div class="row" style="margin:0;justify-content:flex-end"><button type="button" class="pill" data-act="orph" data-n="${esc(n)}">${esc(t('uninstall'))}</button></div></div>`).join('')}</div>` : '');
+        <div class="panel" style="padding:6px 16px">${orph.map((n) => `<div class="inst"><div><b>${esc(n)}</b></div><div class="row" style="margin:0;justify-content:flex-end"><button type="button" class="pill" data-act="orph" data-n="${esc(n)}">${esc(t('uninstall'))}</button></div></div>`).join('')}</div>` : '') + backupsHtml();
   }
   async function openInstalled(check = false) {
     const msg = $('#inst-msg');
@@ -114,6 +125,7 @@ const Presets = (() => {
       const d = await api('/api/mods-installed' + (check ? '?check=1' : ''));
       list = d.items;
       orph = d.orphans || [];
+      try { bks = (await api('/api/backups')).items || []; } catch { bks = []; }
       paintInstalled(d.found);
       if (check) {
         const n = list.filter((m) => m.update).length;
@@ -130,10 +142,33 @@ const Presets = (() => {
     b.disabled = false;
   });
   $('#inst-folder').addEventListener('click', () => fetch('/api/open-addons'));
+  $('#inst-backup').addEventListener('click', async () => {
+    const b = $('#inst-backup');
+    b.disabled = true;
+    try {
+      const r = await post('/api/backup-create', {});
+      say(t('bkDone', r.mods, fmtMb(r.bytes)));
+      openInstalled();
+    } catch (err) { say(errMsg(err)); }
+    b.disabled = false;
+  });
   $('#inst-out').addEventListener('click', async (e) => {
     const b = e.target.closest('[data-act]');
     if (!b) return;
     if (b.dataset.act === 'page') return openExt(b.dataset.u);
+    if (b.dataset.act === 'bk-restore' || b.dataset.act === 'bk-del') {
+      if (!arm(b)) return;
+      b.disabled = true;
+      try {
+        if (b.dataset.act === 'bk-del') { await post('/api/backup-remove', { name: b.dataset.n }); say(t('bkRemoved')); } else {
+          const r = await post('/api/backup-restore', { name: b.dataset.n });
+          say(t('bkRestored', r.restored));
+        }
+        openInstalled();
+        if (typeof loadAddons === 'function') loadAddons();
+      } catch (err) { say(errMsg(err)); }
+      return;
+    }
     if (b.dataset.act === 'orph') {
       if (!arm(b)) return;
       try {
@@ -145,7 +180,15 @@ const Presets = (() => {
     }
     const m = list[+b.closest('.iv').dataset.i];
     if (!m) return;
-    if (b.dataset.act === 'del') {
+    if (b.dataset.act === 'toggle') {
+      b.disabled = true;
+      try {
+        const r = await post('/api/mod-enable', { id: m.id, file: m.file, enabled: Boolean(m.disabled) });
+        say(r.failed && r.failed.length ? t('uninstBusy', r.failed.join(', ')) : t(m.disabled ? 'instEnabledOk' : 'instDisabledOk'));
+        openInstalled();
+      } catch (err) { say(errMsg(err)); }
+      b.disabled = false;
+    } else if (b.dataset.act === 'del') {
       if (!arm(b)) return;
       try {
         const r = await post('/api/mod-uninstall', { id: m.id, file: m.file });

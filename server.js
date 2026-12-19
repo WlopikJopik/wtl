@@ -10,6 +10,7 @@ const builds = require('./lib/builds');
 const mods = require('./lib/mods');
 const sys = require('./lib/system');
 const install = require('./lib/install');
+const backup = require('./lib/backup');
 const doctor = require('./lib/doctor');
 const music = require('./lib/music');
 const game = require('./lib/game');
@@ -183,6 +184,12 @@ const POST = {
   '/api/doctor-fix': async (b) => ({ log: await doctor.apply(b.actions || [], Boolean(b.clean_dumps)) }),
   '/api/mod-install': async (b) => ({ job: await install.start(Number(b.id) || 0, Number(b.file) || 0) }),
   '/api/mod-install-choose': (b) => { install.choose(String(b.job || ''), b.variant); return ok; },
+  '/api/backups': () => ({ items: backup.list() }),
+  '/api/backup-create': () => backup.create(),
+  '/api/backup-restore': (b) => backup.restore(String(b.name || '')),
+  '/api/backup-remove': (b) => backup.remove(String(b.name || '')),
+  '/api/open-backups': async () => { await net.openPath(backup.dir()); return ok; },
+  '/api/mod-enable': (b) => install.setEnabled(Number(b.id) || 0, typeof b.file === 'string' ? b.file : '', b.enabled !== false),
   '/api/mod-orphan-remove': (b) => install.removeOrphan(String(b.name || '')),
   '/api/mod-uninstall': (b) => install.uninstall(Number(b.id) || 0, typeof b.file === 'string' ? b.file : ''),
   '/api/downloads-clear': () => install.clearFinished(),

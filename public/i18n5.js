@@ -1,6 +1,9 @@
 'use strict';
 // Строки версии 3.0: новые темы, музыка, пресеты, «Установленные», логи и поддержка, кредиты, достижения
 Object.assign(I18N.ru, {
+  bkMake: 'Сделать бэкап', bkH: 'Бэкапы модов', bkSub: 'Копии скачанных модов лежат в папке лаунчера. «Восстановить» ставит их обратно, не затирая другие моды.', bkInfo: 'Модов: %s · %s', bkRestore: 'Восстановить', bkDone: 'Бэкап готов: модов %s, %s', bkRestored: 'Восстановлено модов: %s', bkRemoved: 'Бэкап удалён.',
+  ierr_backup_empty: 'Нет установленных модов, нечего сохранять.', ierr_backup_missing: 'Бэкап не найден.', ierr_bad_name: 'Неверное имя файла.', ierr_not_orphan: 'Этот файл принадлежит установленному моду.',
+  instOff: 'Отключить', instOn: 'Включить', instOffTag: 'отключён', instDisabledOk: 'Мод отключён: файлы остались, игра их не видит.', instEnabledOk: 'Мод снова включён.',
   orphH: 'Неизвестные файлы', orphSub: 'Эти файлы лежат в папке addons, но лаунчер не знает, откуда они: остатки старой установки или ручные копии. Если мод удалён, а его эффект остался, убери его здесь.', uninstBusy: 'Не удалось удалить: %s. Закрой Deadlock и повтори.',
   casTitle: 'Крутить на хорошую катку', casHint: 'Три зелёных круга — катка удачная', casSpin: 'Крутить', casAgain: 'Ещё раз', casWin: 'Катка будет удачной!', casLose: 'Катка будет неудачной…', casWraith: 'Wraith одобряет!',
   themeAmoled: 'AMOLED Black', themeSpace: 'Космос', themeDos: 'DOS космос', themeDosForest: 'DOS лес', themeTypes: 'Типы',
@@ -56,6 +59,9 @@ Object.assign(I18N.ru, {
 });
 
 Object.assign(I18N.en, {
+  bkMake: 'Back up mods', bkH: 'Mod backups', bkSub: 'Copies of downloaded mods are kept in the launcher folder. Restore puts them back without overwriting other mods.', bkInfo: 'Mods: %s · %s', bkRestore: 'Restore', bkDone: 'Backup done: %s mods, %s', bkRestored: 'Mods restored: %s', bkRemoved: 'Backup removed.',
+  ierr_backup_empty: 'No installed mods to save.', ierr_backup_missing: 'Backup not found.', ierr_bad_name: 'Invalid file name.', ierr_not_orphan: 'This file belongs to an installed mod.',
+  instOff: 'Disable', instOn: 'Enable', instOffTag: 'disabled', instDisabledOk: 'Mod disabled: files are kept, the game ignores them.', instEnabledOk: 'Mod enabled again.',
   orphH: 'Unknown files', orphSub: 'These files are in the addons folder but the launcher does not know where they came from: leftovers of an old install or manual copies. If a mod was removed but its effect stayed, remove it here.', uninstBusy: 'Could not remove: %s. Close Deadlock and try again.',
   casTitle: 'Spin for a good match', casHint: 'Three green circles - the match will be good', casSpin: 'Spin', casAgain: 'Again', casWin: 'The match will be good!', casLose: 'The match will be bad...', casWraith: 'Wraith approves!',
   themeAmoled: 'AMOLED Black', themeSpace: 'Space', themeDos: 'DOS space', themeDosForest: 'DOS forest', themeTypes: 'Types',
