@@ -205,7 +205,7 @@ async function loadMods(){
 }
 function renderMods(d){
   const g=$('#mgrid');
-  g.innerHTML=d.items.length?d.items.map(m=>`<div class="mc ${m.qol?'risk':''}" data-id="${m.id}"><div class="im ${m.nsfw?'nsfw':''}">${m.image?`<img loading="lazy" src="${esc(m.image)}" alt="" onerror="this.remove()">`:''}${m.nsfw?'<b class="tag18">18+</b>':''}${m.qol?`<b class="tagq" title="${esc(t('qolTip'))}">☠ ${esc(t('cheatTag'))}</b>`:''}</div><div class="bd"><div class="tt">${esc(m.name)}</div><div class="au">${esc(m.author)}${m.category?' · '+esc(m.category):''}</div><div class="st"><span>♥ ${fmtN(m.likes)}</span><span>👁 ${fmtN(m.views)}</span><span>${fmtTs(m.added)}</span></div></div></div>`).join('')
+  g.innerHTML=d.items.length?d.items.map(m=>`<div class="mc" data-id="${m.id}"><div class="im ${m.nsfw?'nsfw':''}">${m.image?`<img loading="lazy" src="${esc(m.image)}" alt="" onerror="this.remove()">`:''}${m.nsfw?'<b class="tag18">18+</b>':''}</div><div class="bd"><div class="tt">${esc(m.name)}</div><div class="au">${esc(m.author)}${m.category?' · '+esc(m.category):''}</div><div class="st"><span>♥ ${fmtN(m.likes)}</span><span>👁 ${fmtN(m.views)}</span><span>${fmtTs(m.added)}</span></div></div></div>`).join('')
    :`<div class="panel" style="grid-column:1/-1">${esc(t('noMods'))}${M.q?esc(t('byQuery',M.q)):''}.${d.hidden_nsfw?` ${esc(t('hiddenNsfwT',d.hidden_nsfw))}`:''}${d.hidden_anime?` ${esc(t('hiddenAnimeT',d.hidden_anime))}`:''}</div>`;
   const pages=Math.max(1,Math.ceil((d.total||0)/d.per));
   $('#mpager').innerHTML=`<button class="pill" ${M.page<=1?'disabled':''} onclick="mPage(-1)">${esc(t('backBtn'))}</button><span class="pg">${esc(t('pageStr',M.page))}${d.total?' '+esc(t('ofStr'))+' '+pages+' · '+d.total.toLocaleString(LANG==='ru'?'ru-RU':'en-US')+' '+esc(t('modsWord')):''}</span><button class="pill" ${(d.complete||(d.total&&M.page>=pages)||!d.items.length&&!d.hidden_nsfw&&!d.hidden_anime)?'disabled':''} onclick="mPage(1)">${esc(t('fwdBtn'))}</button>`;
@@ -220,7 +220,7 @@ async function openMod(id){
     try{const st=await api('/api/addons-status');if(st.found)st.installed.forEach(x=>have.add(x.id+'|'+(x.file||'')))}catch(e){}
     const multi=m.files.filter(f=>f.url).length>1;
     $('#mbody').innerHTML=`<div class="gal">${im.length?`<img id="gmain" src="${esc(im[0].full)}" alt="">`:''}${im.length>1?`<div class="th">${im.map((x,i)=>`<img src="${esc(x.thumb)}" data-f="${esc(x.full)}" class="${i?'':'on'}" alt="">`).join('')}</div>`:''}</div>
-    <h2>${esc(m.name)}</h2>${m.qol?`<div class="vac cheat" style="margin:4px 0 8px"><b>☠ ${esc(t('cheatH'))}</b>${esc(t('vacQol'))}</div>`:''}
+    <h2>${esc(m.name)}</h2>
     <div class="meta">${esc(m.author)}${m.category?' · '+esc(m.category):''}${m.version?' · v'+esc(m.version):''} · ♥ ${fmtN(m.likes)} · 👁 ${fmtN(m.views)}${m.downloads?' · ⬇ '+fmtN(m.downloads):''}<br>${esc(t('added',fmtTs(m.added)))}${m.modified?', '+esc(t('updated',fmtTs(m.modified))):''}</div>
     ${m.text?`<div class="desc">${esc(m.text)}</div>`:''}
     <h3 style="margin-top:14px">${esc(t('filesH3'))}</h3>
@@ -300,12 +300,11 @@ function askInstall(i){askInstallMany([i])}
 function askInstallMany(idx){
   const m=CUR;if(!idx.length)return;
   const fl=idx.map(i=>m.files[i]);
-  const warn=m.qol?`<div class="vac cheat"><b>☠ ${esc(t('cheatH'))}</b>${esc(t('vacQol'))}<label class="ack"><input type="checkbox" id="vac-ack"> ${esc(t('vacAck'))}</label></div>`:'';
+  const warn='';
   $('#mbody').innerHTML=`<h2>${esc(t('instH'))}</h2><div class="meta">${esc(m.name)}</div>
   <ul class="steps">${fl.map(f=>`<li>${esc(t('stepDl',f.name))}</li>`).join('')}<li>${esc(t('stepExtract'))}</li><li>${esc(t('stepCopy'))}</li><li>${esc(t('stepGi'))}</li></ul>
   <div class="vac">${esc(t('vacBase'))}</div>${warn}<div class="meta">${esc(t('closeGame'))}</div>
-  <div class="row" style="justify-content:flex-start"><button class="pill ${m.qol?'danger':'pri'}" id="inst-go" ${m.qol?'disabled':''} onclick="doInstallMany([${idx.join(',')}])">${esc(t(m.qol?'instGoRisk':'instGo'))}${idx.length>1?' ('+idx.length+')':''}</button><button class="pill" onclick="openMod(${m.id})">${esc(t('cancel'))}</button></div>`;
-  if(m.qol)$('#vac-ack').addEventListener('change',e=>{$('#inst-go').disabled=!e.target.checked});
+  <div class="row" style="justify-content:flex-start"><button class="pill pri" id="inst-go" onclick="doInstallMany([${idx.join(',')}])">${esc(t('instGo'))}${idx.length>1?' ('+idx.length+')':''}</button><button class="pill" onclick="openMod(${m.id})">${esc(t('cancel'))}</button></div>`;
 }
 async function doInstall(i){
   $('#mbody').innerHTML=`<h2>${esc(CUR.name)}</h2><div class="prog"><i style="width:0%"></i></div><div class="meta">${esc(t('pQueued'))}</div>`;

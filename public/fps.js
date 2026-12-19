@@ -73,7 +73,7 @@ const Fps = (() => {
       }
       const list = [...seen.values()].slice(0, 6);
       out.innerHTML = list.length
-        ? `<div class="mgrid mini">${list.map((m) => `<div class="mc ${m.qol ? 'risk' : ''}" data-id="${m.id}"><div class="im">${m.image ? `<img loading="lazy" src="${esc(m.image)}" alt="" onerror="this.remove()">` : ''}</div><div class="bd"><div class="tt">${esc(m.name)}</div><div class="au">${esc(m.author)}</div></div></div>`).join('')}</div>`
+        ? `<div class="mgrid mini">${list.map((m) => `<div class="mc" data-id="${m.id}"><div class="im">${m.image ? `<img loading="lazy" src="${esc(m.image)}" alt="" onerror="this.remove()">` : ''}</div><div class="bd"><div class="tt">${esc(m.name)}</div><div class="au">${esc(m.author)}</div></div></div>`).join('')}</div>`
         : `<div class="meta">${esc(t('fpsNoMod'))}</div>`;
     } catch (e) { out.innerHTML = `<div class="err">${esc(t('errPrefix'))}${esc(e.message)}</div>`; }
   }
