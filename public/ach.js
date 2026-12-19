@@ -17,7 +17,6 @@ const Ach = (() => {
     { id: 'melomaniac', icon: '🎵' },
     { id: 'friends', icon: '🤝', soon: true },
     { id: 'knows', icon: '📊' },
-    { id: 'frog', icon: '🐸' },
     { id: 'nocustom', icon: '🧩' },
     { id: 'page', icon: '📰' },
     { id: 'lego', icon: '🧱' },
@@ -113,7 +112,6 @@ const Ach = (() => {
   let clicks = 0;
   let clickAt = 0;
   document.addEventListener('click', (e) => {
-    if (e.target.closest('#fbtn')) unlock('frog');
     if (e.target.closest('#logo')) {
       const now = Date.now();
       clicks = now - clickAt < 2500 ? clicks + 1 : 1;

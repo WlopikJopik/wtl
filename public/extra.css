@@ -1,7 +1,7 @@
 /* версия 2.6: профиль Steam, любимые герои, уведомления, песни, новости */
 .nav{position:relative}.nav .ndot{position:absolute;top:6px;right:12px;width:9px;height:9px;border-radius:50%;background:var(--down);box-shadow:0 0 0 2px var(--win)}
 #apidot .dot{background-size:cover;background-position:center;position:relative;overflow:visible}
-#apidot .dot.av{border:2px solid var(--acc1)}#apidot .dot.av i{position:absolute;right:-2px;bottom:-2px}
+#apidot .dot.has-av{border:2px solid var(--acc1)}#apidot .dot.has-av i{position:absolute;right:-2px;bottom:-2px}
 #apidot .lbl{max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ov.fx{position:fixed;z-index:40}.gbox.wide{max-width:520px;width:100%}
 .gbox .sbody,.gbox .nbody{max-height:50vh;overflow:auto;margin:0 0 14px}

@@ -24,7 +24,7 @@ const Profile = (() => {
     const lbl = document.querySelector('#apidot .lbl');
     if (!dot || !lbl) return;
     const me = p || (useSteam() ? steam : null);
-    dot.classList.toggle('av', Boolean(me && me.avatar));
+    dot.classList.toggle('has-av', Boolean(me && me.avatar));
     dot.style.backgroundImage = me && me.avatar ? `url("${String(me.avatar).replace(/["\\\n]/g, '')}")` : '';
     lbl.textContent = me && me.name ? me.name : t('pDotLbl');
     lbl.title = lbl.textContent;

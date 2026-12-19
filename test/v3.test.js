@@ -65,17 +65,17 @@ test('у каждого достижения есть название и опи
   const src = fs.readFileSync(path.join(__dirname, '..', 'public', 'ach.js'), 'utf8');
   const ids = [...src.matchAll(/\{ id: '(\w+)'/g)].map((m) => m[1]).filter((id) => id !== 'secret'); // «???» намеренно без названия
   const i18n = fs.readFileSync(path.join(__dirname, '..', 'public', 'i18n5.js'), 'utf8');
-  assert.equal(ids.length, 19);
+  assert.equal(ids.length, 18);
   for (const id of ids) {
     assert.equal((i18n.match(new RegExp(`ach_${id}:`, 'g')) || []).length, 2, 'ach_' + id);
     assert.equal((i18n.match(new RegExp(`achd_${id}:`, 'g')) || []).length, 2, 'achd_' + id);
   }
 });
 
-test('версия приложения 3.0.6 в package.json и lock-файле', () => {
+test('версия приложения 3.1.1 в package.json и lock-файле', () => {
   const root = path.join(__dirname, '..');
-  assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version, '3.0.6');
-  assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'utf8')).version, '3.0.6');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version, '3.1.1');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'utf8')).version, '3.1.1');
 });
 
 test.after(() => fs.rmSync(tmp, { recursive: true, force: true }));

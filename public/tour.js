@@ -31,7 +31,6 @@ const Tour = (() => {
     ['downloads', '#dlbtn', 'downloads'],
     ['settings', '.nav[data-v=settings]', 'settings'],
     ['theme', '#theme-panel', 'settings'],
-    ['frog', '#fbtn', 'home'],
     ['profile', '#apidot', 'profile'],
     ['game', '#gamebtn', 'home'],
     ['done', null, 'home'],

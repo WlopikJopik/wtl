@@ -1,7 +1,7 @@
 {
   "name": "whatthelock",
   "productName": "WhatTheLock",
-  "version": "3.0.6",
+  "version": "3.1.1",
   "description": "Патчноуты, мета, новости и моды для Deadlock",
   "author": "WhatTheLock",
   "main": "main.js",

@@ -1,8 +1,8 @@
 'use strict';
 const I18N={
 ru:{
-frogTip:'Жабка дня',frogToday:'Жабка дня',frogPast:'Жабка из прошлых дней',frogSkin:'окрас',frogMood:'Настроение',frogFact:'Знаешь ли ты?',frogPrev:'Прошлые жабки',frogBackToday:'К сегодняшней жабке',frogNext:'Новая жабка через %s ч %s мин',
-tour_frog_h:'Жабка дня',tour_frog:'Каждый день в лаунчере новая жаба: со своим именем, настроением, редкостью и фактом про лягушек. Старые жабки смотри в самом окне.',
+
+
 tour_theme_h:'Темы — в настройках',tour_theme:'Четыре готовые темы и «Кастом тема»: выбери свои цвета, остальное подберётся само. Кодом темы можно поделиться с другом.',
 tour_gbtabs_h:'Вкладки Mods',tour_gbtabs:'Моды, пресеты, база прицелов с deadlockit.com и CompLock — всё внутри Mods.',
 themeSub2:'Выбери оформление лаунчера или собери своё',themeCustom:'Кастом тема',custH:'Свои цвета',custSub:'Меняются сразу и сохраняются. Остальные оттенки лаунчер подберёт сам.',custRand:'Случайная палитра',custReset:'Сбросить',custCopy:'Скопировать код',custApply:'Применить код',custCopied:'Код скопирован: отправь его другу.',custCopyHand:'Скопируй код из поля вручную.',custBadCode:'Код не подошёл: он должен выглядеть как WTL1-xxxxxx-… (5 цветов).',custApplied:'Тема применена.',cBg:'Фон окна',cPanel:'Панели',cText:'Текст',cAccent:'Акцент',cAccent2:'Акцент 2',
@@ -142,8 +142,8 @@ tour_builds_h:'Трекер билдов',tour_builds:'Билды игроков
 tour_downloads_h:'Загрузки',tour_downloads:'Здесь видно, какие аддоны скачиваются прямо сейчас. Цифра на значке — сколько их.'
 },
 en:{
-frogTip:'Frog of the day',frogToday:'Frog of the day',frogPast:'A frog from the past',frogSkin:'skin',frogMood:'Mood',frogFact:'Did you know?',frogPrev:'Previous frogs',frogBackToday:'Back to today’s frog',frogNext:'A new frog in %s h %s min',
-tour_frog_h:'Frog of the day',tour_frog:'A new frog every day, with its own name, mood, rarity and a frog fact. Past frogs are in the same window.',
+
+
 tour_theme_h:'Themes live in settings',tour_theme:'Four ready-made themes plus “Custom theme”: pick your colors and the rest follows. You can share a theme code with a friend.',
 tour_gbtabs_h:'Mods tabs',tour_gbtabs:'Mods, presets, the crosshair database from deadlockit.com and CompLock — all inside Mods.',
 themeSub2:'Pick the launcher look or build your own',themeCustom:'Custom theme',custH:'Your colors',custSub:'Changes apply instantly and are saved. The launcher picks the other shades itself.',custRand:'Random palette',custReset:'Reset',custCopy:'Copy code',custApply:'Apply code',custCopied:'Code copied: send it to a friend.',custCopyHand:'Copy the code from the field by hand.',custBadCode:'Invalid code: it should look like WTL1-xxxxxx-… (5 colors).',custApplied:'Theme applied.',cBg:'Window',cPanel:'Panels',cText:'Text',cAccent:'Accent',cAccent2:'Accent 2',
