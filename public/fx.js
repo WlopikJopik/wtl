@@ -25,39 +25,62 @@ const FX = (() => {
         x: Math.floor(Math.random() * innerWidth), y: Math.floor(Math.random() * innerHeight),
         arm: r < 0.62 ? 0 : r < 0.92 ? 2 : 4, // 0 — точка, иначе плюс с длиной луча
         c: COLORS[Math.floor(Math.random() * COLORS.length)],
-        p: Math.random() * 6.28, sp: 0.4 + Math.random() * 1.6,
+        p: Math.random() * 6.28, sp: 0.4 + Math.random() * 1.6, v: 2 + Math.random() * 9,
       };
     });
   }
   function paintStars(now) {
     sg.clearRect(0, 0, sc.width, sc.height);
     if (hold('dos')) {
-      // синий «экран» рисуем тут же, чтобы звёзды лежали на нём, а не под ним
+      // синий «экран» на всё окно рисуем тут же, чтобы звёзды лежали на нём, а не под ним
       sg.fillStyle = '#0014aa';
-      sg.beginPath();
-      sg.roundRect(12, 12, sc.width - 24, sc.height - 24, 16);
-      sg.fill();
-      sg.save();
-      sg.clip();
+      sg.fillRect(0, 0, sc.width, sc.height);
     }
+    const W = sc.width;
+    const H = sc.height;
+    const t = now / 1000;
     for (const s of stars) {
-      const a = calm.matches ? 0.85 : 0.5 + 0.5 * Math.sin(now / 1000 * s.sp + s.p);
-      sg.globalAlpha = 0.35 + 0.65 * a;
+      // звёзды медленно плывут влево-вниз, у дальних скорость меньше; на краю выходят с другой стороны
+      const x = calm.matches ? s.x : Math.floor(((s.x - t * s.v) % W + W) % W);
+      const y = calm.matches ? s.y : Math.floor((s.y + t * s.v * 0.22) % H);
+      const a = calm.matches ? 0.85 : 0.5 + 0.5 * Math.sin(t * s.sp + s.p);
+      sg.globalAlpha = 0.25 + 0.75 * a;
       sg.fillStyle = s.c;
-      sg.fillRect(s.x, s.y, 1, 1);
+      sg.fillRect(x, y, 1, 1);
       if (s.arm) {
-        sg.fillRect(s.x - s.arm, s.y, s.arm, 1);
-        sg.fillRect(s.x + 1, s.y, s.arm, 1);
-        sg.fillRect(s.x, s.y - s.arm, 1, s.arm);
-        sg.fillRect(s.x, s.y + 1, 1, s.arm);
+        sg.fillRect(x - s.arm, y, s.arm, 1);
+        sg.fillRect(x + 1, y, s.arm, 1);
+        sg.fillRect(x, y - s.arm, 1, s.arm);
+        sg.fillRect(x, y + 1, 1, s.arm);
       }
     }
     sg.globalAlpha = 1;
-    if (hold('dos')) sg.restore();
+    if (!calm.matches) shooting(now, W, H);
+  }
+
+  // редкая падающая звезда: пиксельный след
+  let shot = null;
+  let shotAt = 0;
+  function shooting(now, W, H) {
+    if (!shot && now > shotAt) {
+      shot = { x: Math.random() * W * 0.8 + W * 0.2, y: Math.random() * H * 0.35, t0: now, vx: -(260 + Math.random() * 160), vy: 120 + Math.random() * 90 };
+      shotAt = now + 5000 + Math.random() * 9000;
+    }
+    if (!shot) return;
+    const dt = (now - shot.t0) / 1000;
+    if (dt > 1.1) { shot = null; return; }
+    for (let i = 0; i < 14; i++) {
+      const k = dt - i * 0.018;
+      if (k < 0) continue;
+      sg.globalAlpha = (1 - i / 14) * (1 - dt / 1.1);
+      sg.fillStyle = i < 2 ? '#ffffff' : '#9fe8ff';
+      sg.fillRect(Math.floor(shot.x + shot.vx * k), Math.floor(shot.y + shot.vy * k), 2, 2);
+    }
+    sg.globalAlpha = 1;
   }
   function starLoop(now) {
     sraf = requestAnimationFrame(starLoop);
-    if (now - slast < 66) return; // ~15 кадров в секунду: мерцание медленное, процессор не нагружаем
+    if (now - slast < 50) return; // ~20 кадров в секунду: мерцание медленное, процессор не нагружаем
     slast = now;
     paintStars(now);
   }

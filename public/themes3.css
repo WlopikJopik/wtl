@@ -125,13 +125,10 @@
   --hi:#fff;--hole:#0014aa;--sh:#000a;
   --serif:var(--dosfont);
 }
-/* цветная кайма вокруг «экрана», как на образце */
-:root[data-theme=dos],:root[data-theme=dos] body{background:
-  radial-gradient(60% 40% at 0 0,#5a1a10,transparent 70%),radial-gradient(50% 40% at 35% 0,#4f6a12,transparent 70%),
-  radial-gradient(45% 45% at 70% 0,#4a1050,transparent 70%),radial-gradient(45% 50% at 100% 55%,#12595f,transparent 70%),
-  radial-gradient(60% 40% at 0 100%,#4a1c10,transparent 70%),radial-gradient(50% 40% at 60% 100%,#1c6a3a,transparent 70%),#10104a}
+/* сплошной синий «экран» на всё окно, без каймы */
+:root[data-theme=dos],:root[data-theme=dos] body{background:#0014aa}
 [data-theme=dos] *:not(svg):not(path):not(circle):not(rect){font-family:var(--dosfont)!important}
-[data-theme=dos] .win{inset:12px;border-radius:16px;background:transparent}
+[data-theme=dos] .win{inset:0;border-radius:0;background:transparent;box-shadow:none;border:0}
 [data-theme=dos] .win::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:60;border-radius:inherit;background:repeating-linear-gradient(0deg,transparent 0 2px,rgba(0,0,40,.22) 2px 3px)}
 [data-theme=dos] .top{border-bottom:0;background:transparent}
 [data-theme=dos] .cb-name{display:inline-block;font-size:0;background:#000;padding:6px 14px 8px;margin:6px 0}
@@ -140,35 +137,34 @@
 [data-theme=dos] .crumb{display:flex;align-items:center;gap:14px;color:#d9c7a0}
 [data-theme=dos] .crumb b{color:#ffff55;font-weight:400;text-transform:uppercase;letter-spacing:.08em}
 [data-theme=dos] *{border-radius:0!important;text-shadow:none}
-[data-theme=dos] .win{border-radius:16px!important}
-[data-theme=dos] .side.open{background:#0014aa;border-right:2px solid #7f94ff}
+[data-theme=dos] .side.open{background:#0010a0;border:0}
 [data-theme=dos] .nav.on{background:#a8a8a8;color:#0014aa}
 [data-theme=dos] .nav.on svg .acc{fill:#0014aa;stroke:#0014aa}
 [data-theme=dos] .nav:hover{background:#ffffff22}
 [data-theme=dos] .logo{background:#a8a8a8}
 [data-theme=dos] .logo svg{stroke:#0014aa}
-[data-theme=dos] .card{background:#0014aa99;border:2px solid #a8a8a8;box-shadow:4px 4px 0 #000a}
+[data-theme=dos] .card{background:#0010a0cc;border:0;box-shadow:none}
 [data-theme=dos] .c2{background:#0a1cc099}
 [data-theme=dos] .art2 svg{filter:hue-rotate(95deg) saturate(2) drop-shadow(0 0 0 #000)}
-[data-theme=dos] .panel,[data-theme=dos] .mc,[data-theme=dos] .mdl,[data-theme=dos] .gbox,[data-theme=dos] #t-card{border:2px solid #a8a8a8;background:#0a1cc0e6;box-shadow:4px 4px 0 #000a}
-[data-theme=dos] .pill{background:#0a1cc0;border:2px solid #a8a8a8;color:#fff;box-shadow:2px 2px 0 #000a}
+[data-theme=dos] .panel,[data-theme=dos] .mc,[data-theme=dos] .mdl,[data-theme=dos] .gbox,[data-theme=dos] #t-card{border:0;background:#0010a0e6;box-shadow:none}
+[data-theme=dos] .pill{background:#0a1cc0;border:0;color:#fff;box-shadow:none}
 [data-theme=dos] .pill:hover{background:#a8a8a8;color:#0014aa;transform:none}
-[data-theme=dos] .pill.pri,[data-theme=dos] .cat.on{background:#55ffff;color:#000080;border:2px solid #fff;box-shadow:2px 2px 0 #000a;filter:none}
-[data-theme=dos] .seg,[data-theme=dos] .search,[data-theme=dos] .sel,[data-theme=dos] .prarea{border:2px solid #a8a8a8}
+[data-theme=dos] .pill.pri,[data-theme=dos] .cat.on{background:#55ffff;color:#000080;border:0;box-shadow:none;filter:none}
+[data-theme=dos] .seg,[data-theme=dos] .search,[data-theme=dos] .sel,[data-theme=dos] .prarea{border:0;background:#00086e}
 [data-theme=dos] .seg button.on,[data-theme=dos] .subtabs button.on{background:#a8a8a8;color:#0014aa;box-shadow:none}
-[data-theme=dos] .sw{border:2px solid #a8a8a8;background:#00086e}
+[data-theme=dos] .sw{border:0;background:#00086e}
 [data-theme=dos] .sw[aria-pressed=true]{background:#00aaaa}
 [data-theme=dos] .sw::after{background:#a8a8a8}
-[data-theme=dos] .prog,[data-theme=dos] .bar{background:#00086e;border:1px solid #a8a8a8}
+[data-theme=dos] .prog,[data-theme=dos] .bar{background:#00086e;border:0}
 [data-theme=dos] .prog i,[data-theme=dos] .bar i{background:#55ffff}
-[data-theme=dos] .note{background:#00086e;border:2px dashed #ffff55;color:#ffff55}
+[data-theme=dos] .note{background:#00086e;border:0;color:#ffff55}
 [data-theme=dos] h1.big,[data-theme=dos] .page h2,[data-theme=dos] .mdl h2{font-weight:400;text-transform:uppercase;letter-spacing:.06em;color:#fff}
 [data-theme=dos] h3{color:#ffff55;letter-spacing:.1em}
-[data-theme=dos] .tcard.on{border-color:#55ffff;box-shadow:none;background:#00086e}
+[data-theme=dos] .tcard.on{border-color:transparent;box-shadow:none;background:#00086e;outline:0}
 [data-theme=dos] .ov{background:#00003acc;backdrop-filter:none}
-[data-theme=dos] #toast,[data-theme=dos] #ach-toast{border:2px solid #a8a8a8;background:#00086e;box-shadow:4px 4px 0 #000a}
+[data-theme=dos] #toast,[data-theme=dos] #ach-toast{border:0;background:#00086e;box-shadow:none}
 [data-theme=dos] .main{scrollbar-color:#a8a8a8 #00086e}
-[data-theme=dos] .ach.got{border-color:#55ffff;box-shadow:none}
+[data-theme=dos] .ach.got{border-color:transparent;box-shadow:none;background:#0a1cc0}
 
 /* ───────── Liquid Glass: стеклянный вариант для обычной, белой, зимней, AMOLED и своей тем ───────── */
 html[data-glass="1"] .win{background:
@@ -242,3 +238,12 @@ html[data-glass="1"][data-theme=winter] .card::before,html[data-glass="1"][data-
 .cas-res.is-win{color:#3be07a}.cas-res.is-lose{color:#ff5a5a}
 .cas-btn{padding:10px 26px}
 @media (prefers-reduced-motion:reduce){.reel.spin,.reel.stop{animation:none}}
+
+/* DOS: вообще без рамок */
+[data-theme=dos] *{border-color:transparent!important;outline-color:transparent}
+[data-theme=dos] .win::before{display:none}
+
+/* стеклянный космос: звёзды остаются видны за стеклом */
+html[data-glass="1"][data-theme=space] .win{background:transparent}
+/* настройки по центру, а не у левого края */
+#v-settings .page{margin-left:auto;margin-right:auto;padding-right:0}

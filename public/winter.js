@@ -9,7 +9,7 @@ const Theme = (() => {
   let raf = 0;
   let last = 0;
   const NAMES = ['normal', 'light', 'deadlock', 'winter', 'amoled', 'space', 'dos', 'custom'];
-  const NO_GLASS = ['space', 'dos', 'deadlock']; // в этих темах стеклянного варианта нет
+  const NO_GLASS = ['dos', 'deadlock']; // в этих темах стеклянного варианта нет (обычный космос — со стеклом можно)
   let glass = false;
   try { glass = localStorage.getItem('wtl_glass') === '1'; } catch (e) {}
   let current = 'normal';

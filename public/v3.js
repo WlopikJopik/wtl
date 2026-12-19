@@ -107,6 +107,7 @@ const V3 = (() => {
       <div class="cr"><small>${esc(t('crPlaylist'))}</small><div>${who(['FatalFuze', 'DeadAir', 'Devvy'])} ${esc(t('crAnd'))} <a data-u="https://deadlock-api.com/" onclick="openExt(this.dataset.u)">Deadlock-api.com</a></div></div>
       <div class="cr"><small>${esc(t('crGame'))}</small><div>${who(['Valve'])} — ${esc(t('crGameFor'))}</div></div>
       <div class="cr"><small>${esc(t('crDev'))}</small><div>${who(['Claude'])} ${esc(t('crAnd'))} ${who(['Kiranie'])} (AKA WlopikJopik)</div></div>
+      <div class="cr"><small>${esc(t('crTester'))}</small><div>${who(['malikvalikov008'])}</div></div>
       <div class="row" style="justify-content:flex-start;margin-top:16px"><button type="button" class="pill pri" onclick="closeModal()">${esc(t('closeBtn'))}</button></div>`);
   }
   on('#credits-btn', 'click', credits);
