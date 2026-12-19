@@ -58,7 +58,7 @@ test('обновления: запрос к GitHub и маршруты серв�
   assert.equal((await fetch(url + 'api/update-download', { method: 'POST' })).status, 403);
   assert.equal((await fetch(url + 'api/update-install', { method: 'POST', headers: { 'X-WTL-Token': token } })).status, 502); // нечего ставить
   assert.equal((await (await fetch(url + 'api/app-info')).json()).version, info.version);
-  for (const f of ['customtheme.js', 'frog.js', 'frogui.js', 'themeui.js', 'update.js', 'dev.js', 'modtabs.js']) assert.equal((await fetch(url + f)).status, 200, f);
+  for (const f of ['customtheme.js', 'frog.js', 'frogui.js', 'themeui.js', 'update.js', 'modtabs.js']) assert.equal((await fetch(url + f)).status, 200, f);
   server.close();
 });
 

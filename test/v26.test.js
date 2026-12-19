@@ -215,35 +215,3 @@ test('интерфейс: новости, любимые герои, песни,
   const main = fs.readFileSync(path.join(__dirname, '..', 'main.js'), 'utf8');
   assert.ok(main.includes('cross-proxy') && main.includes("'deadlockit.com'"));
 });
-
-test('dev-панель: обновление репозитория (status, commit, push, тег)', async () => {
-  const { execFileSync } = require('child_process');
-  const gitsync = require('../lib/gitsync');
-  const sh = (cwd, ...a) => execFileSync('git', a, { cwd, encoding: 'utf8' }).trim();
-  const remote = path.join(tmp, 'remote.git');
-  const work = path.join(tmp, 'work');
-  fs.mkdirSync(remote);
-  sh(remote, 'init', '--bare', '-b', 'main');
-  execFileSync('git', ['clone', remote, work], { stdio: 'ignore' });
-  sh(work, 'config', 'user.name', 'T');
-  sh(work, 'config', 'user.email', 't@t.test');
-  fs.writeFileSync(path.join(work, 'a.txt'), '1');
-  sh(work, 'add', '-A'); sh(work, 'commit', '-m', 'init'); sh(work, 'push', '-u', 'origin', 'HEAD:main');
-
-  await assert.rejects(gitsync.status(path.join(tmp, 'нет')), /нет репозитория/);
-  assert.equal((await gitsync.status(work)).changes.length, 0);
-  fs.writeFileSync(path.join(work, 'b.txt'), '2');
-  const st = await gitsync.status(work);
-  assert.equal(st.changes.length, 1);
-  assert.ok(st.remote.endsWith('remote.git'));
-
-  await assert.rejects(gitsync.publish(work, '', ''), /сообщение/);
-  await assert.rejects(gitsync.publish(work, 'x', 'bad tag'), /v2\.6\.0/);
-  const r = await gitsync.publish(work, 'WhatTheLock 2.6.0', 'v2.6.0');
-  assert.ok(r.log.some((l) => l.includes('push')));
-  assert.equal(sh(remote, 'log', '-1', '--format=%s', 'main'), 'WhatTheLock 2.6.0');
-  assert.equal(sh(remote, 'tag', '-l'), 'v2.6.0');
-  // без изменений: пуш без нового коммита не падает
-  const again = await gitsync.publish(work, 'ещё раз', '');
-  assert.ok(again.log.some((l) => l.includes('Нет изменений')));
-});
