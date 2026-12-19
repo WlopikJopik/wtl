@@ -1,6 +1,7 @@
 'use strict';
 // Строки версии 3.0: новые темы, музыка, пресеты, «Установленные», логи и поддержка, кредиты, достижения
 Object.assign(I18N.ru, {
+  orphH: 'Неизвестные файлы', orphSub: 'Эти файлы лежат в папке addons, но лаунчер не знает, откуда они: остатки старой установки или ручные копии. Если мод удалён, а его эффект остался, убери его здесь.', uninstBusy: 'Не удалось удалить: %s. Закрой Deadlock и повтори.',
   casTitle: 'Крутить на хорошую катку', casHint: 'Три зелёных круга — катка удачная', casSpin: 'Крутить', casAgain: 'Ещё раз', casWin: 'Катка будет удачной!', casLose: 'Катка будет неудачной…', casWraith: 'Wraith одобряет!',
   themeAmoled: 'AMOLED Black', themeSpace: 'Космос', themeDos: 'DOS космос',
   glassLbl: 'Liquid Glass', glassSub: 'Стеклянные полупрозрачные панели. Недоступно в темах Космос, DOS космос и Deadlock',
@@ -56,6 +57,7 @@ Object.assign(I18N.ru, {
 });
 
 Object.assign(I18N.en, {
+  orphH: 'Unknown files', orphSub: 'These files are in the addons folder but the launcher does not know where they came from: leftovers of an old install or manual copies. If a mod was removed but its effect stayed, remove it here.', uninstBusy: 'Could not remove: %s. Close Deadlock and try again.',
   casTitle: 'Spin for a good match', casHint: 'Three green circles - the match will be good', casSpin: 'Spin', casAgain: 'Again', casWin: 'The match will be good!', casLose: 'The match will be bad...', casWraith: 'Wraith approves!',
   themeAmoled: 'AMOLED Black', themeSpace: 'Space', themeDos: 'DOS space',
   glassLbl: 'Liquid Glass', glassSub: 'Translucent glass panels. Not available in Space, DOS space and Deadlock themes',

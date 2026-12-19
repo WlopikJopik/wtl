@@ -417,7 +417,7 @@ async function giRestore(){try{await post('/api/gameinfo-restore');addMsg(t('res
 async function uninst(btn){
   const id=+btn.dataset.id,file=btn.dataset.f||'';
   if(!btn.dataset.armed){btn.dataset.armed='1';const o=btn.textContent;btn.textContent=t('sure');setTimeout(()=>{btn.dataset.armed='';btn.textContent=o},3000);return}
-  try{await post('/api/mod-uninstall',{id,file});addMsg(t('uninstalledOk'));loadAddons()}catch(e){addMsg(errText(e.data&&e.data.code,e.message),true)}
+  try{const r=await post('/api/mod-uninstall',{id,file});addMsg(r&&r.failed&&r.failed.length?t('uninstBusy',r.failed.join(', ')):t('uninstalledOk'),!!(r&&r.failed&&r.failed.length));loadAddons()}catch(e){addMsg(errText(e.data&&e.data.code,e.message),true)}
 }
 
 

@@ -89,6 +89,7 @@ const Presets = (() => {
 
   // ── Установленные ──
   let list = [];
+  let orph = [];
   function row(m, i) {
     const bits = [m.file, m.version && 'v' + m.version, m.author, m.category].filter(Boolean).map(esc).join(' · ');
     return `<div class="inst iv${m.update ? ' upd' : ''}" data-i="${i}">
@@ -103,13 +104,16 @@ const Presets = (() => {
   function paintInstalled(found) {
     const out = $('#inst-out');
     out.innerHTML = (found ? '' : `<div class="note" style="margin-bottom:10px">${esc(t('stNoGame'))}</div>`)
-      + (list.length ? `<div class="panel" style="padding:6px 16px">${list.map(row).join('')}</div>` : `<div class="panel empty"><div class="emo" aria-hidden="true">📦</div><div>${esc(t('instNone'))}</div></div>`);
+      + (list.length ? `<div class="panel" style="padding:6px 16px">${list.map(row).join('')}</div>` : `<div class="panel empty"><div class="emo" aria-hidden="true">📦</div><div>${esc(t('instNone'))}</div></div>`)
+      + (orph.length ? `<h3 style="margin:18px 0 6px">${esc(t('orphH'))}</h3><div class="note" style="margin-bottom:8px">${esc(t('orphSub'))}</div>
+        <div class="panel" style="padding:6px 16px">${orph.map((n) => `<div class="inst"><div><b>${esc(n)}</b></div><div class="row" style="margin:0;justify-content:flex-end"><button type="button" class="pill" data-act="orph" data-n="${esc(n)}">${esc(t('uninstall'))}</button></div></div>`).join('')}</div>` : '');
   }
   async function openInstalled(check = false) {
     const msg = $('#inst-msg');
     try {
       const d = await api('/api/mods-installed' + (check ? '?check=1' : ''));
       list = d.items;
+      orph = d.orphans || [];
       paintInstalled(d.found);
       if (check) {
         const n = list.filter((m) => m.update).length;
@@ -130,13 +134,22 @@ const Presets = (() => {
     const b = e.target.closest('[data-act]');
     if (!b) return;
     if (b.dataset.act === 'page') return openExt(b.dataset.u);
+    if (b.dataset.act === 'orph') {
+      if (!arm(b)) return;
+      try {
+        const r = await post('/api/mod-orphan-remove', { name: b.dataset.n });
+        say(r.failed && r.failed.length ? t('uninstBusy', r.failed.join(', ')) : t('uninstalledOk'));
+        openInstalled();
+      } catch (err) { say(errMsg(err)); }
+      return;
+    }
     const m = list[+b.closest('.iv').dataset.i];
     if (!m) return;
     if (b.dataset.act === 'del') {
       if (!arm(b)) return;
       try {
-        await post('/api/mod-uninstall', { id: m.id, file: m.file });
-        say(t('uninstalledOk'));
+        const r = await post('/api/mod-uninstall', { id: m.id, file: m.file });
+        say(r && r.failed && r.failed.length ? t('uninstBusy', r.failed.join(', ')) : t('uninstalledOk'));
         openInstalled();
         if (typeof loadAddons === 'function') loadAddons();
       } catch (err) { say(errMsg(err)); }
