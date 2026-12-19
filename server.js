@@ -190,6 +190,7 @@ const POST = {
   '/api/backup-remove': (b) => backup.remove(String(b.name || '')),
   '/api/open-backups': async () => { await net.openPath(backup.dir()); return ok; },
   '/api/mods-verify': () => install.verifyInstalled(),
+  '/api/mod-conflicts': async (q) => install.conflictsFor(await mods.detail(Number(q.get('id')) || 0)),
   '/api/mod-enable': (b) => install.setEnabled(Number(b.id) || 0, typeof b.file === 'string' ? b.file : '', b.enabled !== false),
   '/api/mod-orphan-remove': (b) => install.removeOrphan(String(b.name || '')),
   '/api/mod-uninstall': (b) => install.uninstall(Number(b.id) || 0, typeof b.file === 'string' ? b.file : ''),

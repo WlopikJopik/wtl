@@ -1,6 +1,7 @@
 'use strict';
 // Строки версии 3.0: новые темы, музыка, пресеты, «Установленные», логи и поддержка, кредиты, достижения
 Object.assign(I18N.ru, {
+  cfH: 'На героя %s уже стоит мод', cfText: 'Два мода на одного героя могут конфликтовать: будет работать только один, а игра может вести себя странно. Установлено:', cfContinue: 'Продолжить', cfOff: 'Отключить прошлый мод',
   vrBtn: 'Проверить файлы', vrRunning: 'Проверяю файлы модов…', vrOk: 'Всё в порядке, проверено файлов: %s', vrBad: 'Проблемных модов: %s.', vr_missing: 'файла нет', vr_truncated: 'файл обрезан', vr_bad_signature: 'это не vpk', vr_bad_version: 'неизвестная версия vpk', vr_bad_tree: 'повреждён список файлов', vr_bad_entry: 'повреждена запись', vr_bad_crc: 'не сходится контрольная сумма', vr_missing_part: 'нет части _000.vpk', vr_empty: 'пустой', vr_too_small: 'слишком маленький',
   pCheck: 'Проверка файлов', ierr_bad_vpk: 'Файл мода повреждён или собран неправильно: из-за такого мода ломается камера или падает игра. Установка отменена, в игру ничего не попало.',
   bkMake: 'Сделать бэкап', bkH: 'Бэкапы модов', bkSub: 'Копии скачанных модов лежат в папке лаунчера. «Восстановить» ставит их обратно, не затирая другие моды.', bkInfo: 'Модов: %s · %s', bkRestore: 'Восстановить', bkDone: 'Бэкап готов: модов %s, %s', bkRestored: 'Восстановлено модов: %s', bkRemoved: 'Бэкап удалён.',
@@ -13,7 +14,7 @@ Object.assign(I18N.ru, {
   musicPrev: 'Предыдущая песня', musicNext: 'Следующая песня', musicLoop: 'Зациклить текущую песню',
   bgMusicLbl: 'Музыка в фоне', bgMusicSub: 'Не ставить музыку на паузу, когда окно свёрнуто или спрятано в трей',
 
-  mtInstalled: 'Установленные', instH: 'Установленные', instSub: 'Все моды, скачанные через лаунчер: можно обновить или удалить',
+  mtInstalled: 'Установленные', instTabH: 'Установленные', instSub: 'Все моды, скачанные через лаунчер: можно обновить или удалить',
   instCheck: 'Проверить обновления', instChecking: 'Проверяю страницы модов…', instFound: 'Найдено обновлений: %s', instAllNew: 'Все моды актуальны',
   instNone: 'Пока ничего не установлено. Скачай мод во вкладке «Моды» или поставь пресет.', instUpdate: 'Обновить', instUpdAvail: 'есть обновление',
   instUpdStarted: 'Обновляю «%s»: смотри вкладку «Загрузки»',
@@ -61,6 +62,7 @@ Object.assign(I18N.ru, {
 });
 
 Object.assign(I18N.en, {
+  cfH: 'There is already a mod for %s', cfText: 'Two mods for the same hero can conflict: only one will apply and the game may misbehave. Installed:', cfContinue: 'Continue', cfOff: 'Disable the previous mod',
   vrBtn: 'Check files', vrRunning: 'Checking mod files…', vrOk: 'All good, files checked: %s', vrBad: 'Mods with problems: %s.', vr_missing: 'file missing', vr_truncated: 'file truncated', vr_bad_signature: 'not a vpk', vr_bad_version: 'unknown vpk version', vr_bad_tree: 'file list damaged', vr_bad_entry: 'entry damaged', vr_bad_crc: 'checksum mismatch', vr_missing_part: 'missing _000.vpk part', vr_empty: 'empty', vr_too_small: 'too small',
   pCheck: 'Checking files', ierr_bad_vpk: 'The mod file is corrupted or built incorrectly: such mods break the camera or crash the game. Installation cancelled, nothing was added to the game.',
   bkMake: 'Back up mods', bkH: 'Mod backups', bkSub: 'Copies of downloaded mods are kept in the launcher folder. Restore puts them back without overwriting other mods.', bkInfo: 'Mods: %s · %s', bkRestore: 'Restore', bkDone: 'Backup done: %s mods, %s', bkRestored: 'Mods restored: %s', bkRemoved: 'Backup removed.',
@@ -73,7 +75,7 @@ Object.assign(I18N.en, {
   musicPrev: 'Previous song', musicNext: 'Next song', musicLoop: 'Repeat current song',
   bgMusicLbl: 'Music in background', bgMusicSub: 'Keep playing when the window is minimised or hidden in the tray',
 
-  mtInstalled: 'Installed', instH: 'Installed', instSub: 'Every mod downloaded through the launcher: update or remove it here',
+  mtInstalled: 'Installed', instTabH: 'Installed', instSub: 'Every mod downloaded through the launcher: update or remove it here',
   instCheck: 'Check for updates', instChecking: 'Checking mod pages…', instFound: 'Updates found: %s', instAllNew: 'All mods are up to date',
   instNone: 'Nothing installed yet. Download a mod on the Mods tab or install a preset.', instUpdate: 'Update', instUpdAvail: 'update available',
   instUpdStarted: 'Updating “%s”: see the Downloads tab',

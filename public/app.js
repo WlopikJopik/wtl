@@ -303,8 +303,24 @@ function askInstallMany(idx){
   const warn='';
   $('#mbody').innerHTML=`<h2>${esc(t('instH'))}</h2><div class="meta">${esc(m.name)}</div>
   <ul class="steps">${fl.map(f=>`<li>${esc(t('stepDl',f.name))}</li>`).join('')}<li>${esc(t('stepExtract'))}</li><li>${esc(t('stepCopy'))}</li><li>${esc(t('stepGi'))}</li></ul>
-  <div class="vac">${esc(t('vacBase'))}</div>${warn}<div class="meta">${esc(t('closeGame'))}</div>
+  <div class="vac">${esc(t('vacBase'))}</div>${warn}<div id="cf-box"></div><div class="meta">${esc(t('closeGame'))}</div>
   <div class="row" style="justify-content:flex-start"><button class="pill pri" id="inst-go" onclick="doInstallMany([${idx.join(',')}])">${esc(t('instGo'))}${idx.length>1?' ('+idx.length+')':''}</button><button class="pill" onclick="openMod(${m.id})">${esc(t('cancel'))}</button></div>`;
+  checkConflicts(m,idx);
+}
+let CFL=[];
+async function checkConflicts(m,idx){
+  let r;try{r=await api('/api/mod-conflicts?id='+m.id)}catch{return}
+  const box=$('#cf-box');if(!box||!r||!r.conflicts||!r.conflicts.length||CUR!==m)return;
+  CFL=r.conflicts;
+  box.innerHTML=`<div class="vac cheat"><b>⚠ ${esc(t('cfH',r.hero))}</b> ${esc(t('cfText',r.hero))}<ul class="steps" style="margin:6px 0 0">${r.conflicts.map(c=>`<li>${esc(c.name)}${c.file?' · '+esc(c.file):''}</li>`).join('')}</ul></div>`;
+  const go=$('#inst-go');if(go){go.textContent=t('cfContinue');go.insertAdjacentHTML('afterend',`<button class="pill" id="cf-off" onclick="disableAndInstall([${idx.join(',')}])">${esc(t('cfOff'))}</button>`)}
+}
+async function disableAndInstall(idx){
+  const b=$('#cf-off');if(b)b.disabled=true;
+  try{
+    for(const c of CFL){const r=await post('/api/mod-enable',{id:c.id,file:c.file,enabled:false});if(r.failed&&r.failed.length){addMsg(t('uninstBusy',r.failed.join(', ')),true);if(b)b.disabled=false;return}}
+  }catch(e){addMsg(errText(e.data&&e.data.code,e.message),true);if(b)b.disabled=false;return}
+  doInstallMany(idx);
 }
 async function doInstall(i){
   $('#mbody').innerHTML=`<h2>${esc(CUR.name)}</h2><div class="prog"><i style="width:0%"></i></div><div class="meta">${esc(t('pQueued'))}</div>`;
