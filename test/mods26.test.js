@@ -1,4 +1,5 @@
 'use strict';
+process.env.WTL_SKIP_VPK_CHECK = '1'; // здесь файлы-пустышки, проверка структуры vpk — в test/vpk.test.js
 // Несколько файлов одного мода (модель + звуки) ставятся вместе и не затирают друг друга
 const test = require('node:test');
 const assert = require('node:assert');

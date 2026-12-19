@@ -1,6 +1,8 @@
 'use strict';
 // Строки версии 3.0: новые темы, музыка, пресеты, «Установленные», логи и поддержка, кредиты, достижения
 Object.assign(I18N.ru, {
+  vrBtn: 'Проверить файлы', vrRunning: 'Проверяю файлы модов…', vrOk: 'Всё в порядке, проверено файлов: %s', vrBad: 'Проблемных модов: %s.', vr_missing: 'файла нет', vr_truncated: 'файл обрезан', vr_bad_signature: 'это не vpk', vr_bad_version: 'неизвестная версия vpk', vr_bad_tree: 'повреждён список файлов', vr_bad_entry: 'повреждена запись', vr_bad_crc: 'не сходится контрольная сумма', vr_missing_part: 'нет части _000.vpk', vr_empty: 'пустой', vr_too_small: 'слишком маленький',
+  pCheck: 'Проверка файлов', ierr_bad_vpk: 'Файл мода повреждён или собран неправильно: из-за такого мода ломается камера или падает игра. Установка отменена, в игру ничего не попало.',
   bkMake: 'Сделать бэкап', bkH: 'Бэкапы модов', bkSub: 'Копии скачанных модов лежат в папке лаунчера. «Восстановить» ставит их обратно, не затирая другие моды.', bkInfo: 'Модов: %s · %s', bkRestore: 'Восстановить', bkDone: 'Бэкап готов: модов %s, %s', bkRestored: 'Восстановлено модов: %s', bkRemoved: 'Бэкап удалён.',
   ierr_backup_empty: 'Нет установленных модов, нечего сохранять.', ierr_backup_missing: 'Бэкап не найден.', ierr_bad_name: 'Неверное имя файла.', ierr_not_orphan: 'Этот файл принадлежит установленному моду.',
   instOff: 'Отключить', instOn: 'Включить', instOffTag: 'отключён', instDisabledOk: 'Мод отключён: файлы остались, игра их не видит.', instEnabledOk: 'Мод снова включён.',
@@ -59,6 +61,8 @@ Object.assign(I18N.ru, {
 });
 
 Object.assign(I18N.en, {
+  vrBtn: 'Check files', vrRunning: 'Checking mod files…', vrOk: 'All good, files checked: %s', vrBad: 'Mods with problems: %s.', vr_missing: 'file missing', vr_truncated: 'file truncated', vr_bad_signature: 'not a vpk', vr_bad_version: 'unknown vpk version', vr_bad_tree: 'file list damaged', vr_bad_entry: 'entry damaged', vr_bad_crc: 'checksum mismatch', vr_missing_part: 'missing _000.vpk part', vr_empty: 'empty', vr_too_small: 'too small',
+  pCheck: 'Checking files', ierr_bad_vpk: 'The mod file is corrupted or built incorrectly: such mods break the camera or crash the game. Installation cancelled, nothing was added to the game.',
   bkMake: 'Back up mods', bkH: 'Mod backups', bkSub: 'Copies of downloaded mods are kept in the launcher folder. Restore puts them back without overwriting other mods.', bkInfo: 'Mods: %s · %s', bkRestore: 'Restore', bkDone: 'Backup done: %s mods, %s', bkRestored: 'Mods restored: %s', bkRemoved: 'Backup removed.',
   ierr_backup_empty: 'No installed mods to save.', ierr_backup_missing: 'Backup not found.', ierr_bad_name: 'Invalid file name.', ierr_not_orphan: 'This file belongs to an installed mod.',
   instOff: 'Disable', instOn: 'Enable', instOffTag: 'disabled', instDisabledOk: 'Mod disabled: files are kept, the game ignores them.', instEnabledOk: 'Mod enabled again.',

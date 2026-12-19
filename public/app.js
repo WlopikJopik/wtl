@@ -319,7 +319,7 @@ async function pollJob(){
     if(j.stage==='done'){renderDone(j.result);if($('#v-settings').classList.contains('on'))loadAddons();return}
     if(j.stage==='choose'){renderChoose(j);return}
     const pct=j.total?Math.round(100*j.done/j.total):(j.stage==='downloading'?3:100);
-    const lab={queued:t('pQueued'),downloading:t('pDl')+(j.done?' '+fmtSize(j.done)+(j.total?' / '+fmtSize(j.total):''):''),extracting:t('pExtract'),copying:t('pCopy'),patching:t('pPatch')}[j.stage]||'';
+    const lab={queued:t('pQueued'),downloading:t('pDl')+(j.done?' '+fmtSize(j.done)+(j.total?' / '+fmtSize(j.total):''):''),extracting:t('pExtract'),checking:t('pCheck'),copying:t('pCopy'),patching:t('pPatch')}[j.stage]||'';
     $('#mbody').innerHTML=`<h2>${esc(CUR.name)}</h2><div class="prog"><i style="width:${pct}%"></i></div><div class="meta">${esc(lab)}</div>`;
     await sleep(400);
   }
@@ -373,7 +373,7 @@ function renderJobs(js){
     else if(j.stage==='done'){pct=100;text='✔ '+t('instDone')+' · '+j.result.files.join(', ')}
     else if(j.stage==='choose'){pct=100;text=t('chooseH')}
     else{pct=j.total?Math.round(100*j.done/j.total):(j.stage==='downloading'?3:100);
-      text={queued:t('pQueued'),downloading:t('pDl')+(j.done?' '+fmtSize(j.done)+(j.total?' / '+fmtSize(j.total):''):''),extracting:t('pExtract'),copying:t('pCopy'),patching:t('pPatch')}[j.stage]||''}
+      text={queued:t('pQueued'),downloading:t('pDl')+(j.done?' '+fmtSize(j.done)+(j.total?' / '+fmtSize(j.total):''):''),extracting:t('pExtract'),checking:t('pCheck'),copying:t('pCopy'),patching:t('pPatch')}[j.stage]||''}
     bar.style.width=pct+'%';lab.className=cls;lab.textContent=text;
     if(j.stage==='choose'&&!ch.children.length){
       ch.innerHTML=`<div style="margin:6px 0">${j.options.map((o,i)=>`<label class="optrow"><input type="radio" name="var${k}" value="${i}" ${i?'':'checked'}> ${esc(o)}</label>`).join('')}</div><button type="button" class="pill pri" onclick="chooseJob(${k})">${esc(t('chooseGo'))}</button>`;

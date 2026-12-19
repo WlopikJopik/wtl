@@ -12,6 +12,7 @@ const Downloads = (() => {
       case 'queued': return t('pQueued');
       case 'downloading': return t('pDl') + (j.done ? ' ' + fmtSize(j.done) + (j.total ? ' / ' + fmtSize(j.total) : '') : '');
       case 'extracting': return t('pExtract');
+      case 'checking': return t('pCheck');
       case 'copying': return t('pCopy');
       case 'patching': return t('pPatch');
       case 'choose': return t('dlChoose');

@@ -142,6 +142,20 @@ const Presets = (() => {
     b.disabled = false;
   });
   $('#inst-folder').addEventListener('click', () => fetch('/api/open-addons'));
+  $('#inst-verify').addEventListener('click', async () => {
+    const b = $('#inst-verify');
+    b.disabled = true;
+    const msg = $('#inst-msg');
+    msg.className = 'meta'; msg.textContent = t('vrRunning');
+    try {
+      const r = await api('/api/mods-verify');
+      if (!r.problems.length) { msg.textContent = t('vrOk', r.checked); } else {
+        msg.className = 'meta err';
+        msg.textContent = t('vrBad', r.problems.length) + ' ' + r.problems.map((x) => `${x.name} (${t('vr_' + x.reason)})`).join('; ');
+      }
+    } catch (err) { msg.className = 'meta err'; msg.textContent = errMsg(err); }
+    b.disabled = false;
+  });
   $('#inst-backup').addEventListener('click', async () => {
     const b = $('#inst-backup');
     b.disabled = true;
