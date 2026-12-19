@@ -12,7 +12,7 @@
 <link href="extra.css" rel="stylesheet">
 <link href="themes3.css" rel="stylesheet">
 </head><body>
-<canvas id="stars" aria-hidden="true"></canvas>
+<canvas id="forest" aria-hidden="true"></canvas><canvas id="stars" aria-hidden="true"></canvas>
 <canvas id="snow" aria-hidden="true"></canvas>
 <div id="flash" aria-hidden="true"></div>
 <div class="win">
@@ -196,8 +196,15 @@
             <button type="button" class="tcard" data-theme-btn="winter"><span class="sw3" style="background:#0a1628"><i style="background:#4fc0f5"></i><b style="background:#eef8ff"></b></span><span data-i18n="themeWinter">❄ Зимняя</span></button>
             <button type="button" class="tcard" data-theme-btn="amoled"><span class="sw3" style="background:#000"><i style="background:#fff"></i><b style="background:#d8d8d8"></b></span><span data-i18n="themeAmoled">AMOLED Black</span></button>
             <button type="button" class="tcard" data-theme-btn="space"><span class="sw3" style="background:#070a1f"><i style="background:#8fa8ff"></i><b style="background:#fff"></b></span><span data-i18n="themeSpace">Космос</span></button>
-            <button type="button" class="tcard" data-theme-btn="dos"><span class="sw3" style="background:#0014aa"><i style="background:#55ffff"></i><b style="background:#ffff55"></b></span><span data-i18n="themeDos">DOS космос</span></button>
             <button type="button" class="tcard" data-theme-btn="custom"><span class="sw3" id="cust-sw" style="background:#101a22"><i style="background:#2dd4bf"></i><b style="background:#0d9488"></b></span><span data-i18n="themeCustom">Кастом тема</span></button>
+          </div>
+          <div id="ttypes" hidden>
+            <h3 style="margin:14px 0 0" data-i18n="themeTypes">Типы</h3>
+            <div class="tgrid" role="group">
+              <button type="button" class="tcard" data-theme-btn="space"><span class="sw3" style="background:#070a1f"><i style="background:#8fa8ff"></i><b style="background:#fff"></b></span><span data-i18n="themeSpace">Космос</span></button>
+              <button type="button" class="tcard" data-theme-btn="dos"><span class="sw3" style="background:#0014aa"><i style="background:#55ffff"></i><b style="background:#ffff55"></b></span><span data-i18n="themeDos">DOS космос</span></button>
+              <button type="button" class="tcard" data-theme-btn="dosforest"><span class="sw3" style="background:#111"><i style="background:#d02020"></i><b style="background:#eee"></b></span><span data-i18n="themeDosForest">DOS лес</span></button>
+            </div>
           </div>
           <div class="setrow" id="glass-row" style="margin-top:12px"><div><span data-i18n="glassLbl">Liquid Glass</span><small data-i18n="glassSub">Стеклянные полупрозрачные панели. Недоступно в темах Космос, DOS космос и Deadlock</small></div><button class="sw" id="sw-glass" type="button" aria-pressed="false"></button></div>
           <div id="cust" hidden>
@@ -309,4 +316,5 @@
 <script src="ach.js"></script>
 <script src="v3.js"></script>
 <script src="casino.js"></script>
+<script src="forest.js"></script>
 </body></html>

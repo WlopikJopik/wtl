@@ -245,6 +245,7 @@ const Music = (() => {
       amoled: ['#ffffff', '#e6e6e6', '#8c8c8c', '#ffffff'],
       space: ['#e6ecff', '#9db4ff', '#5a45d6', '#8fa8ff'],
       dos: ['#ffffff', '#55ffff', '#00a8a8', '#55ffff'],
+      dosforest: ['#ffffff', '#d02020', '#8a1010', '#e8e8e8'],
       normal: ['#e9ddff', '#a97dff', '#4f6bf0', '#8b5cf6'],
       winter: ['#ffffff', '#8fdcff', '#2f86d6', '#7fd4ff'],
       light: ['#b79cff', '#7c4ae8', '#3b3fc4', '#7c4ae8'],

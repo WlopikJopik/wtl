@@ -8,8 +8,9 @@ const Theme = (() => {
   let flakes = [];
   let raf = 0;
   let last = 0;
-  const NAMES = ['normal', 'light', 'deadlock', 'winter', 'amoled', 'space', 'dos', 'custom'];
-  const NO_GLASS = ['dos', 'deadlock']; // в этих темах стеклянного варианта нет (обычный космос — со стеклом можно)
+  const NAMES = ['normal', 'light', 'deadlock', 'winter', 'amoled', 'space', 'dos', 'dosforest', 'custom'];
+  const SPACE_FAMILY = ['space', 'dos', 'dosforest'];
+  const NO_GLASS = ['dos', 'dosforest', 'deadlock']; // в этих темах стеклянного варианта нет (обычный космос — со стеклом можно)
   let glass = false;
   try { glass = localStorage.getItem('wtl_glass') === '1'; } catch (e) {}
   let current = 'normal';
@@ -64,12 +65,18 @@ const Theme = (() => {
 
   function set(name) {
     current = NAMES.includes(name) ? name : 'normal';
-    root.dataset.theme = current;
+    // «DOS лес» — это DOS-тема с другим фоном: оформление общее, фон рисует FX
+    root.dataset.theme = current === 'dosforest' ? 'dos' : current;
+    if (current === 'dosforest') root.dataset.bg = 'forest'; else delete root.dataset.bg;
     if (current === 'custom') CustomTheme.apply(CustomTheme.load()); else CustomTheme.clear();
     try { localStorage.setItem('wtl_theme', current); } catch (e) {}
     paintGlass();
+    const family = SPACE_FAMILY.includes(current);
+    const types = document.getElementById('ttypes');
+    if (types) types.hidden = !family;
     document.querySelectorAll('[data-theme-btn]').forEach((b) => {
-      const on = b.dataset.themeBtn === current;
+      // карточка «Космос» в общей сетке горит для всей семьи, а в «Типах» — только для выбранного типа
+      const on = !b.closest('#ttypes') && b.dataset.themeBtn === 'space' ? family : b.dataset.themeBtn === current;
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', on);
     });

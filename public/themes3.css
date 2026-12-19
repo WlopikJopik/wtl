@@ -247,3 +247,12 @@ html[data-glass="1"][data-theme=winter] .card::before,html[data-glass="1"][data-
 html[data-glass="1"][data-theme=space] .win{background:transparent}
 /* настройки по центру, а не у левого края */
 #v-settings .page{margin-left:auto;margin-right:auto;padding-right:0}
+
+/* DOS лес: анимированный фон на отдельном холсте */
+#forest{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;display:none;image-rendering:pixelated}
+[data-bg=forest] #forest{display:block;opacity:.62}
+[data-bg=forest] .side{background:#000000bf}
+[data-bg=forest] #stars{display:none}
+:root[data-theme=dos][data-bg=forest],:root[data-theme=dos][data-bg=forest] body{background:#000}
+[data-bg=forest] .win{background:transparent}
+[data-bg=forest] .side.open{background:#000000d9}

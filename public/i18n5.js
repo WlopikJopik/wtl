@@ -3,8 +3,8 @@
 Object.assign(I18N.ru, {
   orphH: 'Неизвестные файлы', orphSub: 'Эти файлы лежат в папке addons, но лаунчер не знает, откуда они: остатки старой установки или ручные копии. Если мод удалён, а его эффект остался, убери его здесь.', uninstBusy: 'Не удалось удалить: %s. Закрой Deadlock и повтори.',
   casTitle: 'Крутить на хорошую катку', casHint: 'Три зелёных круга — катка удачная', casSpin: 'Крутить', casAgain: 'Ещё раз', casWin: 'Катка будет удачной!', casLose: 'Катка будет неудачной…', casWraith: 'Wraith одобряет!',
-  themeAmoled: 'AMOLED Black', themeSpace: 'Космос', themeDos: 'DOS космос',
-  glassLbl: 'Liquid Glass', glassSub: 'Стеклянные полупрозрачные панели. Недоступно в темах Космос, DOS космос и Deadlock',
+  themeAmoled: 'AMOLED Black', themeSpace: 'Космос', themeDos: 'DOS космос', themeDosForest: 'DOS лес', themeTypes: 'Типы',
+  glassLbl: 'Liquid Glass', glassSub: 'Стеклянные полупрозрачные панели. Недоступно в темах DOS космос, DOS лес и Deadlock',
   musicPrev: 'Предыдущая песня', musicNext: 'Следующая песня', musicLoop: 'Зациклить текущую песню',
   bgMusicLbl: 'Музыка в фоне', bgMusicSub: 'Не ставить музыку на паузу, когда окно свёрнуто или спрятано в трей',
 
@@ -58,8 +58,8 @@ Object.assign(I18N.ru, {
 Object.assign(I18N.en, {
   orphH: 'Unknown files', orphSub: 'These files are in the addons folder but the launcher does not know where they came from: leftovers of an old install or manual copies. If a mod was removed but its effect stayed, remove it here.', uninstBusy: 'Could not remove: %s. Close Deadlock and try again.',
   casTitle: 'Spin for a good match', casHint: 'Three green circles - the match will be good', casSpin: 'Spin', casAgain: 'Again', casWin: 'The match will be good!', casLose: 'The match will be bad...', casWraith: 'Wraith approves!',
-  themeAmoled: 'AMOLED Black', themeSpace: 'Space', themeDos: 'DOS space',
-  glassLbl: 'Liquid Glass', glassSub: 'Translucent glass panels. Not available in Space, DOS space and Deadlock themes',
+  themeAmoled: 'AMOLED Black', themeSpace: 'Space', themeDos: 'DOS space', themeDosForest: 'DOS forest', themeTypes: 'Types',
+  glassLbl: 'Liquid Glass', glassSub: 'Translucent glass panels. Not available in DOS space, DOS forest and Deadlock themes',
   musicPrev: 'Previous song', musicNext: 'Next song', musicLoop: 'Repeat current song',
   bgMusicLbl: 'Music in background', bgMusicSub: 'Keep playing when the window is minimised or hidden in the tray',
 
