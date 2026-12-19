@@ -57,6 +57,27 @@
 html[data-side=right] .body{flex-direction:row-reverse}
 html[data-side=right] .main{padding:18px 30px 18px 18px}
 html[data-side=right] .side.open{border-right:0;border-left:1px solid var(--line);margin-right:0;margin-left:-148px;box-shadow:-12px 0 32px #0006}
+/* версия 3.0.1: меню сверху или снизу */
+html[data-side=top] .body{flex-direction:column}
+html[data-side=bottom] .body{flex-direction:column-reverse}
+html[data-side=top] .side,html[data-side=bottom] .side{width:auto;flex:0 0 auto;height:66px;flex-direction:row;align-items:center;justify-content:flex-start;padding:6px 14px;gap:6px;overflow:auto hidden;margin:0;border:0;box-shadow:none;transition:none;will-change:auto}
+html[data-side=top] .side{border-bottom:1px solid var(--line)}
+html[data-side=bottom] .side{border-top:1px solid var(--line)}
+html[data-side=top] .brand,html[data-side=bottom] .brand{margin:0 14px 0 0;flex:0 0 auto}
+html[data-side=top] .nav,html[data-side=bottom] .nav{width:auto;min-width:62px;padding:6px 10px;flex:0 0 auto}
+html[data-side=top] .srow,html[data-side=bottom] .srow{margin-top:0;flex:0 0 auto;padding:0 4px}
+html[data-side=top] .grow,html[data-side=bottom] .grow{min-width:8px}
+html[data-side=top] #x-wside,html[data-side=bottom] #x-wside{flex-direction:row;flex:0 0 auto}
+html[data-side=top] #x-wside .xw,html[data-side=bottom] #x-wside .xw{width:auto}
+html[data-side=top] .main,html[data-side=bottom] .main{padding:16px 18px}
+/* раскрытое горизонтальное меню: подписи рядом со значками */
+html[data-side=top] .side.open,html[data-side=bottom] .side.open{flex-basis:auto;margin:0;align-items:center;padding:6px 14px;border-right:0!important;border-left:0;background:var(--win);box-shadow:none}
+html[data-side=top] .side.open{border-bottom:1px solid var(--line)}
+html[data-side=bottom] .side.open{border-top:1px solid var(--line)}
+html[data-side=top] .side.open .nav,html[data-side=bottom] .side.open .nav,html[data-side=top] .side.open .srow,html[data-side=bottom] .side.open .srow{width:auto;flex-direction:row;gap:6px;padding:6px 9px;font-size:12.5px}
+html[data-side=top] .side.open .srow .lbl,html[data-side=bottom] .side.open .srow .lbl{display:none}
+html[data-side=top] .side.open .brand,html[data-side=bottom] .side.open .brand{padding:0;margin:0 14px 0 0}
+html[data-side=top] .side.open .brand b,html[data-side=bottom] .side.open .brand b{font-size:19px}
 body.x-scaled .win{zoom:var(--x-scale)}
 .pill.sm{padding:3px 9px;font-size:12px;min-height:0}
 #x-wtop{display:inline-flex;align-items:center;gap:10px}#x-wtop .xw{display:inline-flex;align-items:center;color:var(--text);font-size:13px}

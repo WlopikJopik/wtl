@@ -26,6 +26,9 @@ test('раскладка: мусор из хранилища нормализу�
   assert.equal(l.scale, 100);
   assert.deepEqual(l.hidden, ['news']);
   assert.equal(C.normalizeLayout({ side: 'right', scale: 120 }).side, 'right');
+  assert.equal(C.normalizeLayout({ side: 'top' }).side, 'top');
+  assert.equal(C.normalizeLayout({ side: 'bottom' }).side, 'bottom');
+  assert.equal(C.normalizeLayout({ side: 'diagonal' }).side, 'left');
   assert.equal(C.normalizeLayout({ scale: 120 }).scale, 120);
 });
 

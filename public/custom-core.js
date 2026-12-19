@@ -9,6 +9,7 @@
   const LOCKED = ['settings', 'custom'];            // чтобы нельзя было потерять путь обратно в настройки
   const SCALES = [90, 100, 110, 120];
   const SLOTS = ['page', 'top', 'side'];
+  const SIDES = ['left', 'right', 'top', 'bottom'];
   const SIZES = ['s', 'm', 'l'];
   const MAX_WIDGETS = 24;
   const MAX_CODE = 20000;
@@ -27,7 +28,7 @@
     const hidden = uniq(Array.isArray(r.hidden) ? r.hidden : []).filter((x) => NAV.concat(ROWS).includes(x) && !LOCKED.includes(x));
     return {
       v: 1,
-      side: r.side === 'right' ? 'right' : 'left',
+      side: SIDES.includes(r.side) ? r.side : 'left',
       scale: SCALES.includes(r.scale) ? r.scale : 100,
       nav: arrange(r.nav, NAV),
       rows: arrange(r.rows, ROWS),

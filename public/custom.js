@@ -130,7 +130,7 @@ const Custom = (() => {
   function renderLayout() {
     const box = $('#c-layout');
     if (!box) return;
-    const sides = [['left', t('cLeft')], ['right', t('cRight')]].map(([v, l]) => `<button type="button" data-side="${v}" class="${layout.side === v ? 'on' : ''}">${l}</button>`).join('');
+    const sides = [['left', t('cLeft')], ['right', t('cRight')], ['top', t('cTop')], ['bottom', t('cBottom')]].map(([v, l]) => `<button type="button" data-side="${v}" class="${layout.side === v ? 'on' : ''}">${l}</button>`).join('');
     const scales = C.SCALES.map((v) => `<button type="button" data-scale="${v}" class="${layout.scale === v ? 'on' : ''}">${v}%</button>`).join('');
     const item = (id, i, arr) => {
       const locked = C.LOCKED.includes(id);
@@ -249,7 +249,7 @@ const Custom = (() => {
   function onLayout(e) {
     const b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.side) layout.side = b.dataset.side === 'right' ? 'right' : 'left';
+    if (b.dataset.side) layout.side = ['left', 'right', 'top', 'bottom'].includes(b.dataset.side) ? b.dataset.side : 'left';
     else if (b.dataset.scale) layout = C.normalizeLayout({ ...layout, scale: Number(b.dataset.scale) });
     else if (b.dataset.mv) layout = C.move(layout, b.dataset.mv, Number(b.dataset.d));
     else if (b.dataset.eye) layout = C.toggle(layout, b.dataset.eye);
