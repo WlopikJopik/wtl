@@ -1,6 +1,7 @@
 'use strict';
 // Строки версии 3.0: новые темы, музыка, пресеты, «Установленные», логи и поддержка, кредиты, достижения
 Object.assign(I18N.ru, {
+  casTitle: 'Крутить на хорошую катку', casHint: 'Три зелёных круга — катка удачная', casSpin: 'Крутить', casAgain: 'Ещё раз', casWin: 'Катка будет удачной!', casLose: 'Катка будет неудачной…', casWraith: 'Wraith одобряет!',
   themeAmoled: 'AMOLED Black', themeSpace: 'Космос', themeDos: 'DOS космос',
   glassLbl: 'Liquid Glass', glassSub: 'Стеклянные полупрозрачные панели. Недоступно в темах Космос, DOS космос и Deadlock',
   musicPrev: 'Предыдущая песня', musicNext: 'Следующая песня', musicLoop: 'Зациклить текущую песню',
@@ -55,6 +56,7 @@ Object.assign(I18N.ru, {
 });
 
 Object.assign(I18N.en, {
+  casTitle: 'Spin for a good match', casHint: 'Three green circles - the match will be good', casSpin: 'Spin', casAgain: 'Again', casWin: 'The match will be good!', casLose: 'The match will be bad...', casWraith: 'Wraith approves!',
   themeAmoled: 'AMOLED Black', themeSpace: 'Space', themeDos: 'DOS space',
   glassLbl: 'Liquid Glass', glassSub: 'Translucent glass panels. Not available in Space, DOS space and Deadlock themes',
   musicPrev: 'Previous song', musicNext: 'Next song', musicLoop: 'Repeat current song',

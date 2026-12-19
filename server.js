@@ -64,6 +64,7 @@ const STATIC = {
   '/ach.js': ['ach.js', 'text/javascript'],
   '/presets.js': ['presets.js', 'text/javascript'],
   '/v3.js': ['v3.js', 'text/javascript'],
+  '/casino.js': ['casino.js', 'text/javascript'],
   '/tldr.js.map': null,
 };
 delete STATIC['/tldr.js.map'];
