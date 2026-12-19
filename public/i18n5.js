@@ -1,6 +1,7 @@
 'use strict';
 // Строки версии 3.0: новые темы, музыка, пресеты, «Установленные», логи и поддержка, кредиты, достижения
 Object.assign(I18N.ru, {
+  fpsSite: 'Сайт CompLock',
   cfH: 'На героя %s уже стоит мод', cfText: 'Два мода на одного героя могут конфликтовать: будет работать только один, а игра может вести себя странно. Установлено:', cfContinue: 'Продолжить', cfOff: 'Отключить прошлый мод',
   vrBtn: 'Проверить файлы', vrRunning: 'Проверяю файлы модов…', vrOk: 'Всё в порядке, проверено файлов: %s', vrBad: 'Проблемных модов: %s.', vr_missing: 'файла нет', vr_truncated: 'файл обрезан', vr_bad_signature: 'это не vpk', vr_bad_version: 'неизвестная версия vpk', vr_bad_tree: 'повреждён список файлов', vr_bad_entry: 'повреждена запись', vr_bad_crc: 'не сходится контрольная сумма', vr_missing_part: 'нет части _000.vpk', vr_empty: 'пустой', vr_too_small: 'слишком маленький',
   pCheck: 'Проверка файлов', ierr_bad_vpk: 'Файл мода повреждён или собран неправильно: из-за такого мода ломается камера или падает игра. Установка отменена, в игру ничего не попало.',
@@ -62,6 +63,7 @@ Object.assign(I18N.ru, {
 });
 
 Object.assign(I18N.en, {
+  fpsSite: 'CompLock site',
   cfH: 'There is already a mod for %s', cfText: 'Two mods for the same hero can conflict: only one will apply and the game may misbehave. Installed:', cfContinue: 'Continue', cfOff: 'Disable the previous mod',
   vrBtn: 'Check files', vrRunning: 'Checking mod files…', vrOk: 'All good, files checked: %s', vrBad: 'Mods with problems: %s.', vr_missing: 'file missing', vr_truncated: 'file truncated', vr_bad_signature: 'not a vpk', vr_bad_version: 'unknown vpk version', vr_bad_tree: 'file list damaged', vr_bad_entry: 'entry damaged', vr_bad_crc: 'checksum mismatch', vr_missing_part: 'missing _000.vpk part', vr_empty: 'empty', vr_too_small: 'too small',
   pCheck: 'Checking files', ierr_bad_vpk: 'The mod file is corrupted or built incorrectly: such mods break the camera or crash the game. Installation cancelled, nothing was added to the game.',

@@ -104,6 +104,7 @@ const Fps = (() => {
       });
       $('#fps-mod').addEventListener('click', (e) => { const m = e.target.closest('[data-id]'); if (m) openMod(+m.dataset.id); });
       $('#fps-find').addEventListener('click', findMod);
+      $('#fps-site').addEventListener('click', () => openExt('https://deadlockconfig.com/'));
       $('#fps-gb').addEventListener('click', () => openExt('https://gamebanana.com/search?_sSearchString=CompLock'));
       $('#fps-copy').addEventListener('click', async () => {
         try { await navigator.clipboard.writeText($('#fps-launch').textContent); $('#fps-copy').textContent = t('copied'); setTimeout(() => { $('#fps-copy').textContent = t('fpsCopy'); }, 1500); } catch (e) {}
