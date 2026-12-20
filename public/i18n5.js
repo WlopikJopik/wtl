@@ -1,6 +1,12 @@
 'use strict';
 // Строки версии 3.0: новые темы, музыка, пресеты, «Установленные», логи и поддержка, кредиты, достижения
 Object.assign(I18N.ru, {
+  clPackH: 'Сборки CompLock', clPackWarn: 'hoppCX (владелец CompLock) не отвечает на просьбу разрешить выкладывать его файлы в нашем сервисе, поэтому собирай пресеты сам: настройка очень гибкая.', clpOpen: 'Открыть deadlockconfig.com',
+  clp_weak: 'Слабый ПК', clpd_weak: 'HUD++ без цифр урона, урезанные частицы, лимит звуков, упрощённая карта (текстуры мыльные), ярче свет, без ткани и регдоллов.',
+  clp_maxfps: 'Максимум fps', clpd_maxfps: 'HUD++ без цифр урона, урезанные частицы, лимит звуков, без ткани и регдоллов. Карта остаётся обычной.',
+  clp_bal: 'Баланс', clpd_bal: 'HUD++ без цифр урона, лимит звуков, без регдоллов. Графика карты и ткань не тронуты.',
+  clp_good: 'Хороший ПК', clpd_good: 'Только мод CompLock: HUD++ и линии на полосках здоровья. Графика не урезана.',
+  clp_qual: 'Качество', clpd_qual: 'Дневной NYC: красивая картинка без урезаний. Открывает сайт CompLock, дальше выбери набор там.',
   fpsSite: 'Сайт CompLock',
   cfH: 'На героя %s уже стоит мод', cfText: 'Два мода на одного героя могут конфликтовать: будет работать только один, а игра может вести себя странно. Установлено:', cfContinue: 'Продолжить', cfOff: 'Отключить прошлый мод',
   vrBtn: 'Проверить файлы', vrRunning: 'Проверяю файлы модов…', vrOk: 'Всё в порядке, проверено файлов: %s', vrBad: 'Проблемных модов: %s.', vr_missing: 'файла нет', vr_truncated: 'файл обрезан', vr_bad_signature: 'это не vpk', vr_bad_version: 'неизвестная версия vpk', vr_bad_tree: 'повреждён список файлов', vr_bad_entry: 'повреждена запись', vr_bad_crc: 'не сходится контрольная сумма', vr_missing_part: 'нет части _000.vpk', vr_empty: 'пустой', vr_too_small: 'слишком маленький',
@@ -63,6 +69,12 @@ Object.assign(I18N.ru, {
 });
 
 Object.assign(I18N.en, {
+  clPackH: 'CompLock packs', clPackWarn: 'hoppCX (the CompLock author) has not answered our request to let us host his files, so build your presets yourself: the setup is very flexible.', clpOpen: 'Open deadlockconfig.com',
+  clp_weak: 'Low-end PC', clpd_weak: 'Max FPS: HUD++ with hidden damage numbers, pruned particles, sound cap, low-detail map (blurry textures), brighter lighting, no cloth or ragdolls.',
+  clp_maxfps: 'Max FPS', clpd_maxfps: 'HUD++ with hidden damage numbers, pruned particles, sound cap, no cloth or ragdolls. Map stays normal.',
+  clp_bal: 'Balanced', clpd_bal: 'HUD++ with hidden damage numbers, sound cap, no ragdolls. Map graphics and cloth untouched.',
+  clp_good: 'Good PC', clpd_good: 'Just the CompLock mod: HUD++ and health-bar tick lines. Graphics are not cut down.',
+  clp_qual: 'Quality', clpd_qual: 'Daytime NYC: best-looking picture, nothing cut. Opens the CompLock site, pick a pack there.',
   fpsSite: 'CompLock site',
   cfH: 'There is already a mod for %s', cfText: 'Two mods for the same hero can conflict: only one will apply and the game may misbehave. Installed:', cfContinue: 'Continue', cfOff: 'Disable the previous mod',
   vrBtn: 'Check files', vrRunning: 'Checking mod files…', vrOk: 'All good, files checked: %s', vrBad: 'Mods with problems: %s.', vr_missing: 'file missing', vr_truncated: 'file truncated', vr_bad_signature: 'not a vpk', vr_bad_version: 'unknown vpk version', vr_bad_tree: 'file list damaged', vr_bad_entry: 'entry damaged', vr_bad_crc: 'checksum mismatch', vr_missing_part: 'missing _000.vpk part', vr_empty: 'empty', vr_too_small: 'too small',

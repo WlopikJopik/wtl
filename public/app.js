@@ -21,6 +21,7 @@ function applyLang(){
   if(typeof Tour!=='undefined')Tour.render();
   if(typeof ThemeUI!=='undefined')ThemeUI.render();
   if(typeof Update!=='undefined')Update.paint();
+  if(typeof Fps!=='undefined'&&Fps.renderPacks)Fps.renderPacks();
   if(typeof Favs!=='undefined')Favs.render();
   if(typeof News!=='undefined')News.render();
   if(typeof Extras!=='undefined')Extras.render();

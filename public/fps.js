@@ -15,6 +15,20 @@ const Fps = (() => {
     quality: { shadow: 'high', fog: 'med', ssao: 'on', texture: 'high', upscale: '1', bloom: 'on', areaLights: 'on', dof: 'on', reflex: 'on', vsync: 'on', fpsMax: 0, novid: 1, high: 0, nojoy: 0 },
     laptop: { shadow: 'off', fog: 'low', ssao: 'off', texture: 'low', upscale: '2', bloom: 'off', areaLights: 'off', dof: 'off', reflex: 'off', vsync: 'off', fpsMax: 60, novid: 1, high: 1, nojoy: 1 },
   };
+  // Готовые наборы: ссылка ведёт на Pack Builder владельца CompLock, файлы скачиваются оттуда, а не из лаунчера
+  const SITE = 'https://deadlockconfig.com/';
+  const PACKS = [
+    { id: 'weak', url: SITE + '?pack=hud:hidden,soundcap,particles:stock,lowdetailmap,brighterlighting,cloth,ragdolls,ticklines#build' },
+    { id: 'maxfps', url: SITE + '?pack=hud:hidden,soundcap,particles:stock,cloth,ragdolls,ticklines#build' },
+    { id: 'bal', url: SITE + '?pack=hud:hidden,soundcap,ragdolls,ticklines#build' },
+    { id: 'good', url: SITE + '?pack=ticklines#build' },
+    { id: 'qual', url: SITE },
+  ];
+  function renderPacks() {
+    const box = document.getElementById('cl-packs-list');
+    if (!box) return;
+    box.innerHTML = PACKS.map((p) => `<button type="button" class="fpre" data-pack="${p.id}"><b>${esc(t('clp_' + p.id))}</b><small>${esc(t('clpd_' + p.id))}</small><small>${esc(t('clpOpen'))} ↗</small></button>`).join('');
+  }
   const KEY = 'wtl_fps';
   let cur = { preset: 'comp', ...PRESETS.comp, custom: '' };
   let ready = false;
@@ -104,6 +118,8 @@ const Fps = (() => {
       });
       $('#fps-mod').addEventListener('click', (e) => { const m = e.target.closest('[data-id]'); if (m) openMod(+m.dataset.id); });
       $('#fps-find').addEventListener('click', findMod);
+      renderPacks();
+      $('#cl-packs-list').addEventListener('click', (e) => { const b = e.target.closest('[data-pack]'); const p = b && PACKS.find((x) => x.id === b.dataset.pack); if (p) openExt(p.url); });
       $('#fps-site').addEventListener('click', () => openExt('https://deadlockconfig.com/'));
       $('#fps-gb').addEventListener('click', () => openExt('https://gamebanana.com/search?_sSearchString=CompLock'));
       $('#fps-copy').addEventListener('click', async () => {
