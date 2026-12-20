@@ -253,7 +253,7 @@ html[data-glass="1"][data-theme=space] .win{background:transparent}
 [data-bg=forest] #forest{display:block;opacity:.62}
 [data-bg=forest] .side{background:#000000bf}
 [data-bg=forest] #stars{display:none}
-#forestv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0;display:none;image-rendering:pixelated;opacity:.62}
+#forestv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0;display:none;opacity:.7}
 [data-bg=forest].vid #forestv{display:block}
 [data-bg=forest].vid #forest{display:none}
 #forestlogo{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:1;display:none;pointer-events:none;font:900 34px/1 'Courier New',monospace;letter-spacing:.35em;padding-left:.35em;color:#c01818;text-shadow:3px 3px 0 #000,-1px -1px 0 #000;image-rendering:pixelated}
