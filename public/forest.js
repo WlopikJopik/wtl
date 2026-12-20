@@ -156,6 +156,19 @@ const Forest = (() => {
   let raf = 0;
   let last = 0;
   const on = () => Theme.name === 'dosforest';
+  const vid = document.getElementById('forestv');
+  let vidBad = false;
+  if (vid) vid.addEventListener('error', () => { vidBad = true; document.documentElement.classList.remove('vid'); sync(); });
+  function video(play) {
+    if (!vid || vidBad) return false;
+    const root = document.documentElement;
+    if (!play) { vid.pause(); return false; }
+    if (!vid.getAttribute('src')) vid.src = 'forest.webm';
+    root.classList.add('vid');
+    const p = vid.play();
+    if (p && p.catch) p.catch(() => {});
+    return true;
+  }
 
   function size() {
     const w = Math.max(80, Math.ceil(innerWidth / pix()));
@@ -178,7 +191,9 @@ const Forest = (() => {
   }
   function sync() {
     cancelAnimationFrame(raf);
-    if (!on()) return;
+    if (!on()) { document.documentElement.classList.remove('vid'); video(false); return; }
+    if (video(!document.hidden && !calm.matches)) return; // есть видео: холст не рисуем
+    document.documentElement.classList.remove('vid');
     size();
     if (calm.matches || document.hidden) frame(0); else raf = requestAnimationFrame(loop);
   }

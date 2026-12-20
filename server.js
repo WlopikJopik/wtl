@@ -239,6 +239,7 @@ async function handle(req, res) {
         return send(res, 200, body, type);
       }
       if (u.pathname === '/music') return music.serve(req, res, u.searchParams);
+      if (u.pathname === '/forest.webm') return serveFile(req, res, path.join(PUBLIC, 'forest.webm'), 'video/webm');
       if (u.pathname === '/jolly.webm') return serveFile(req, res, path.join(PUBLIC, 'jolly.webm'), 'video/webm');
       if (!Object.hasOwn(GET, u.pathname)) return send(res, 404, 'not found', 'text/plain');
       const days = Math.max(1, Math.min(90, parseInt(u.searchParams.get('days') || '14', 10) || 14));
