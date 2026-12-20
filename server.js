@@ -94,7 +94,7 @@ const gameinfoPath = () => {
 };
 
 const GET = {
-  '/api/app-info': () => ({ version: appinfo.version, repo: appinfo.repo }),
+  '/api/app-info': () => ({ version: appinfo.display, repo: appinfo.repo }),
   '/api/game': () => game.status(),
   '/api/update-check': (q) => updater.check({ force: q.get('force') === '1' }),
   '/api/update-status': () => updater.status(),

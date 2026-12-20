@@ -56,7 +56,7 @@ test('обновления: запрос к GitHub и маршруты серв�
   const token = (await (await fetch(url)).text()).match(/wtl-token" content="(\w+)"/)[1];
   assert.equal((await fetch(url + 'api/update-download', { method: 'POST' })).status, 403);
   assert.equal((await fetch(url + 'api/update-install', { method: 'POST', headers: { 'X-WTL-Token': token } })).status, 502); // нечего ставить
-  assert.equal((await (await fetch(url + 'api/app-info')).json()).version, info.version);
+  assert.equal((await (await fetch(url + 'api/app-info')).json()).version, info.display);
   for (const f of ['customtheme.js', 'themeui.js', 'update.js', 'modtabs.js']) assert.equal((await fetch(url + f)).status, 200, f);
   server.close();
 });
