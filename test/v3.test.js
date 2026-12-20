@@ -72,10 +72,10 @@ test('у каждого достижения есть название и опи
   }
 });
 
-test('версия приложения 3.1.2 в package.json и lock-файле', () => {
+test('версия приложения 3.1.3 в package.json и lock-файле', () => {
   const root = path.join(__dirname, '..');
-  assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version, '3.1.2');
-  assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'utf8')).version, '3.1.2');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version, '3.1.3');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'utf8')).version, '3.1.3');
 });
 
 test.after(() => fs.rmSync(tmp, { recursive: true, force: true }));

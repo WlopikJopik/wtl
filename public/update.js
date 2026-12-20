@@ -68,7 +68,7 @@ const Update = (() => {
       $('#upd-st').textContent = t('updRun');
       await post('/api/update-install');
     } catch (e) {
-      $('#mbody').innerHTML = `<h2>${esc(t('updTitle'))}</h2><div class="vac red">${esc(t('updErr'))}${esc(e.message)}</div><div class="row" style="justify-content:flex-start"><button type="button" class="pill" onclick="closeModal()">${esc(t('closeBtn'))}</button></div>`;
+      $('#mbody').innerHTML = `<h2>${esc(t('updTitle'))}</h2><div class="vac red">${esc(t('updErr'))}${esc(({ no_write: t('updNoWrite'), bad_file: t('updBadFile') })[e.message] || e.message)}</div><div class="row" style="justify-content:flex-start"><button type="button" class="pill" onclick="closeModal()">${esc(t('closeBtn'))}</button></div>`;
     } finally { busy = false; }
   }
 

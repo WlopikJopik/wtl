@@ -1,6 +1,7 @@
 'use strict';
 // Строки версии 3.0: новые темы, музыка, пресеты, «Установленные», логи и поддержка, кредиты, достижения
 Object.assign(I18N.ru, {
+  updNoWrite: 'нет прав заменить файл AppImage (он лежит в защищённой папке). Скачай новую версию со страницы релиза.', updBadFile: 'скачанный файл не похож на установщик. Скачай его со страницы релиза.',
   clPackH: 'Сборки CompLock', clPackWarn: 'hoppCX (владелец CompLock) не отвечает на просьбу разрешить выкладывать его файлы в нашем сервисе, поэтому собирай пресеты сам: настройка очень гибкая.', clpOpen: 'Открыть deadlockconfig.com',
   clp_weak: 'Слабый ПК', clpd_weak: 'HUD++ без цифр урона, урезанные частицы, лимит звуков, упрощённая карта (текстуры мыльные), ярче свет, без ткани и регдоллов.',
   clp_maxfps: 'Максимум fps', clpd_maxfps: 'HUD++ без цифр урона, урезанные частицы, лимит звуков, без ткани и регдоллов. Карта остаётся обычной.',
@@ -69,6 +70,7 @@ Object.assign(I18N.ru, {
 });
 
 Object.assign(I18N.en, {
+  updNoWrite: 'cannot replace the AppImage file (it is in a protected folder). Download the new version from the release page.', updBadFile: 'the downloaded file does not look like an installer. Get it from the release page.',
   clPackH: 'CompLock packs', clPackWarn: 'hoppCX (the CompLock author) has not answered our request to let us host his files, so build your presets yourself: the setup is very flexible.', clpOpen: 'Open deadlockconfig.com',
   clp_weak: 'Low-end PC', clpd_weak: 'Max FPS: HUD++ with hidden damage numbers, pruned particles, sound cap, low-detail map (blurry textures), brighter lighting, no cloth or ragdolls.',
   clp_maxfps: 'Max FPS', clpd_maxfps: 'HUD++ with hidden damage numbers, pruned particles, sound cap, no cloth or ragdolls. Map stays normal.',

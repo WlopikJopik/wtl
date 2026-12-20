@@ -50,8 +50,8 @@ jobs:
         with: { node-version: 22 }
       - run: npm ci
       - run: npm test
-      - run: sudo apt-get update && sudo apt-get install -y libarchive-tools zstd  # нужно для пакета Arch
-      - run: npm run build:linux  # dist/WTL-Linux.AppImage , dist/WTL-Linux.deb и dist/WTL-Linux.pkg.tar.zst
+      - run: sudo apt-get update && sudo apt-get install -y libarchive-tools zstd rpm  # нужны для пакетов Arch и Fedora
+      - run: npm run build:linux  # dist/WTL-Linux.AppImage , dist/WTL-Linux.deb , dist/WTL-Linux.pkg.tar.zst и dist/WTL-Linux.rpm
       - uses: actions/upload-artifact@v4
         with:
           name: WTL-Linux
@@ -59,6 +59,7 @@ jobs:
             dist/WTL-Linux.AppImage
             dist/WTL-Linux.deb
             dist/WTL-Linux.pkg.tar.zst
+            dist/WTL-Linux.rpm
       - name: Релиз на GitHub
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
@@ -67,3 +68,4 @@ jobs:
             dist/WTL-Linux.AppImage
             dist/WTL-Linux.deb
             dist/WTL-Linux.pkg.tar.zst
+            dist/WTL-Linux.rpm
