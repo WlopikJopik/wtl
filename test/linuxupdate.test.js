@@ -40,7 +40,7 @@ test('AppImage заменяется на месте и остаётся испо
   fs.writeFileSync(src, 'new');
   assert.equal(replaceAppImage(src, target), target);
   assert.equal(fs.readFileSync(target, 'utf8'), 'new');
-  assert.ok(fs.statSync(target).mode & 0o100, 'файл должен быть исполняемым');
+  if (process.platform !== 'win32') assert.ok(fs.statSync(target).mode & 0o100, 'файл должен быть исполняемым'); // в Windows бита исполнения нет
   assert.equal(fs.existsSync(`${target}.new`), false);
 });
 
