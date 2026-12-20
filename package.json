@@ -3,14 +3,17 @@
   "productName": "WhatTheLock",
   "version": "3.1.2",
   "description": "Патчноуты, мета, новости и моды для Deadlock",
-  "author": "WhatTheLock",
+  "author": {
+    "name": "WlopikJopik",
+    "email": "noreply@users.noreply.github.com"
+  },
   "main": "main.js",
   "scripts": {
     "start": "electron .",
     "web": "node server.js",
     "test": "node --test test/*.test.js",
     "build": "electron-builder --win nsis --publish never",
-    "build:linux": "electron-builder --linux AppImage --publish never",
+    "build:linux": "electron-builder --linux AppImage deb --publish never",
     "build:linux:deb": "electron-builder --linux deb --publish never"
   },
   "build": {
@@ -91,6 +94,12 @@
           "arch": [
             "x64"
           ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "artifactName": "WTL-Linux.${ext}",
@@ -105,6 +114,19 @@
     },
     "appImage": {
       "artifactName": "WTL-Linux.AppImage"
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0"
+      ]
     }
   },
   "dependencies": {
@@ -120,5 +142,6 @@
   "wtl": {
     "repo": "WlopikJopik/wtl"
   },
-  "desktopName": "whatthelock.desktop"
+  "desktopName": "whatthelock.desktop",
+  "homepage": "https://github.com/WlopikJopik/wtl"
 }
