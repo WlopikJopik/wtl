@@ -256,3 +256,7 @@ html[data-glass="1"][data-theme=space] .win{background:transparent}
 :root[data-theme=dos][data-bg=forest],:root[data-theme=dos][data-bg=forest] body{background:#000}
 [data-bg=forest] .win{background:transparent}
 [data-bg=forest] .side.open{background:#000000d9}
+
+/* секрет зимней темы */
+.jolly{display:flex;justify-content:center;padding:6px}
+.jolly video{max-width:100%;border-radius:12px;display:block}

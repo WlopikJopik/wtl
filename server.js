@@ -65,6 +65,7 @@ const STATIC = {
   '/v3.js': ['v3.js', 'text/javascript'],
   '/casino.js': ['casino.js', 'text/javascript'],
   '/forest.js': ['forest.js', 'text/javascript'],
+  '/jolly.js': ['jolly.js', 'text/javascript'],
   '/tldr.js.map': null,
 };
 delete STATIC['/tldr.js.map'];
@@ -75,6 +76,16 @@ function send(res, code, body, type = 'application/json') {
   res.end(data);
 }
 const json = (res, code, obj) => send(res, code, JSON.stringify(obj));
+// небольшой файл целиком или кусками (Range нужен видео для повтора)
+function serveFile(req, res, file, type) {
+  const size = fs.statSync(file).size;
+  const m = (req.headers.range || '').match(/^bytes=(\d+)-(\d*)$/);
+  const start = m ? Number(m[1]) : 0;
+  const end = m && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+  if (start > end) { res.writeHead(416, { 'Content-Range': `bytes */${size}` }); return res.end(); }
+  res.writeHead(m ? 206 : 200, { 'Content-Type': type, 'Content-Length': end - start + 1, 'Accept-Ranges': 'bytes', ...(m && { 'Content-Range': `bytes ${start}-${end}/${size}` }) });
+  fs.createReadStream(file, { start, end }).on('error', () => res.destroy()).pipe(res);
+}
 const ok = { ok: true };
 
 const gameinfoPath = () => {
@@ -228,6 +239,7 @@ async function handle(req, res) {
         return send(res, 200, body, type);
       }
       if (u.pathname === '/music') return music.serve(req, res, u.searchParams);
+      if (u.pathname === '/jolly.webm') return serveFile(req, res, path.join(PUBLIC, 'jolly.webm'), 'video/webm');
       if (!Object.hasOwn(GET, u.pathname)) return send(res, 404, 'not found', 'text/plain');
       const days = Math.max(1, Math.min(90, parseInt(u.searchParams.get('days') || '14', 10) || 14));
       const out = await GET[u.pathname](u.searchParams, days);
