@@ -22,6 +22,9 @@ function applyLang(){
   if(typeof ThemeUI!=='undefined')ThemeUI.render();
   if(typeof Update!=='undefined')Update.paint();
   if(typeof Fps!=='undefined'&&Fps.renderPacks)Fps.renderPacks();
+  if(typeof Guides!=='undefined'&&Guides.render)Guides.render();
+  if(typeof Rpc!=='undefined'&&Rpc.refresh)Rpc.refresh();
+  if(typeof Custom!=='undefined'&&Custom.applyLayout)Custom.applyLayout();
   if(typeof Favs!=='undefined')Favs.render();
   if(typeof News!=='undefined')News.render();
   if(typeof Extras!=='undefined')Extras.render();
@@ -422,9 +425,8 @@ async function loadAddons(){
   const el=$('#add-status');if(!el)return;
   try{
     const d=await api('/api/addons-status');
-    if(!d.found){el.innerHTML=`<span class="err">${esc(t('stNoGame'))}</span>`;$('#add-list').innerHTML='';return}
+    if(!d.found){el.innerHTML=`<span class="err">${esc(t('stNoGame'))}</span>`;return}
     el.innerHTML=`${esc(t('stAddons'))}: <b>${d.addons_exists?'✔':'—'}</b> · gameinfo.gi: <b style="color:var(${d.patched?'--up':'--down'})">${esc(t(d.patched?'stPatchedYes':'stPatchedNo'))}</b>${d.backup?' · '+esc(t('stBackup')):''}`;
-    $('#add-list').innerHTML=d.installed.length?`<h3 style="margin:6px 0">${esc(t('addListH'))}</h3>`+d.installed.map(m=>`<div class="inst"><div>${esc(m.name)}${m.file?' · '+esc(m.file):''}<small>${m.files.map(esc).join(', ')}${m.missing?' · <span class="err">'+esc(t('missingFiles'))+'</span>':''}</small></div><button class="pill" data-id="${m.id}" data-f="${esc(m.file||'')}" onclick="uninst(this)">${esc(t('uninstall'))}</button></div>`).join(''):`<div class="meta">${esc(t('addNone'))}</div>`;
   }catch(e){el.innerHTML=`<span class="err">${esc(e.message)}</span>`}
 }
 function addMsg(s,bad){const m=$('#add-msg');m.textContent=s;m.className='meta'+(bad?' err':'')}

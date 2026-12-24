@@ -20,6 +20,7 @@ Object.assign(I18N.ru, {
   themeAmoled: 'AMOLED Black', themeSpace: 'Космос', themeDos: 'DOS космос', themeDosForest: 'DOS лес', themeTypes: 'Типы',
   glassLbl: 'Liquid Glass', glassSub: 'Стеклянные полупрозрачные панели. Недоступно в темах DOS космос, DOS лес и Deadlock',
   musicPrev: 'Предыдущая песня', musicNext: 'Следующая песня', musicLoop: 'Зациклить текущую песню',
+  sleepLbl: 'Режим сна', sleepSub: 'Когда идёт игра или лаунчер 20 минут не нужен, он замирает и почти не нагружает ПК. Любое движение мыши его будит',
   bgMusicLbl: 'Музыка в фоне', bgMusicSub: 'Не ставить музыку на паузу, когда окно свёрнуто или спрятано в трей',
 
   mtInstalled: 'Установленные', instTabH: 'Установленные', instSub: 'Все моды, скачанные через лаунчер: можно обновить или удалить',
@@ -89,6 +90,7 @@ Object.assign(I18N.en, {
   themeAmoled: 'AMOLED Black', themeSpace: 'Space', themeDos: 'DOS space', themeDosForest: 'DOS forest', themeTypes: 'Types',
   glassLbl: 'Liquid Glass', glassSub: 'Translucent glass panels. Not available in DOS space, DOS forest and Deadlock themes',
   musicPrev: 'Previous song', musicNext: 'Next song', musicLoop: 'Repeat current song',
+  sleepLbl: 'Sleep mode', sleepSub: 'While a game is running or after 20 idle minutes the launcher freezes and uses almost no resources. Moving the mouse wakes it',
   bgMusicLbl: 'Music in background', bgMusicSub: 'Keep playing when the window is minimised or hidden in the tray',
 
   mtInstalled: 'Installed', instTabH: 'Installed', instSub: 'Every mod downloaded through the launcher: update or remove it here',

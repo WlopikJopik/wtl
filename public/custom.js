@@ -29,12 +29,51 @@ const Custom = (() => {
 
   // ── раскладка ──
   const SEL = { downloads: '#dlbtn', tour: '[data-tour]', game: '#gamebtn', profile: '#apidot' };
-  const elOf = (id) => document.querySelector(C.NAV.includes(id) ? `.nav[data-v="${id}"]` : SEL[id]);
+  const elOf = (id) => document.querySelector(C.NAV.includes(id) ? `.nav[data-v="${id}"]` : C.SUB_IDS.includes(id) ? `.nav[data-x="${id}"]` : SEL[id]);
+
+  // ── подвкладки, вынесенные в боковое меню ──
+  const SUB_ICON = {
+    'mt:installed': 'M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z',
+    'mt:presets': 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
+    'mt:cross': 'M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z',
+    'mt:complock': 'M13 2L4 14h6l-1 8 9-12h-6z',
+    'nt:guides': 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z',
+  };
+  const subLabel = (id) => { const b = document.querySelector(C.SUBS[id].sel); return b && b.textContent.trim() ? b.textContent.trim() : id; };
+  function openSub(id) {
+    const sub = C.SUBS[id];
+    if (!sub || typeof go !== 'function') return;
+    go(sub.parent);
+    const b = document.querySelector(sub.sel);
+    if (b) b.click();
+    document.querySelectorAll('.nav[data-x]').forEach((n) => n.classList.toggle('on', n.dataset.x === id));
+    const par = document.querySelector(`.nav[data-v="${sub.parent}"]`); // подсвечена должна быть только вынесенная кнопка
+    if (par) par.classList.remove('on');
+  }
+  function syncSubs(l) {
+    const side = document.querySelector('.side');
+    const grow = document.querySelector('.side .grow');
+    for (const id of C.SUB_IDS) {
+      const pinned = l.pinned.includes(id);
+      const src = document.querySelector(C.SUBS[id].sel);
+      if (src) src.classList.toggle('x-subhid', pinned);
+      let el = document.querySelector(`.nav[data-x="${id}"]`);
+      if (pinned && !el && side) {
+        el = document.createElement('div');
+        el.className = 'nav'; el.dataset.x = id; el.tabIndex = 0; el.setAttribute('role', 'button');
+        el.innerHTML = `<svg width="26" height="26" viewBox="0 0 24 24"><path class="acc" d="${SUB_ICON[id]}" fill="#7d768f" stroke="#7d768f" stroke-width="1.5" stroke-linejoin="round"/></svg><span></span>`;
+        side.insertBefore(el, grow || null);
+      }
+      if (!pinned && el) el.remove();
+      if (el) el.querySelector('span').textContent = subLabel(id);
+    }
+  }
 
   function applyLayout() {
     const l = safe() ? C.defaultLayout() : layout;
+    syncSubs(l);
     const map = C.orderMap(l);
-    for (const id of C.NAV.concat(C.ROWS)) {
+    for (const id of C.NAV.concat(C.ROWS, l.pinned)) {
       const el = elOf(id);
       if (!el) continue;
       el.style.order = map[id];
@@ -123,6 +162,7 @@ const Custom = (() => {
 
   // ── интерфейс ──
   const label = (id) => {
+    if (C.SUB_IDS.includes(id)) return subLabel(id);
     if (C.NAV.includes(id)) { const s = document.querySelector(`.nav[data-v="${id}"] span`); return s ? s.textContent : id; }
     return t('cRow_' + id);
   };
@@ -192,6 +232,7 @@ const Custom = (() => {
   }
 
   function render() {
+    renderGrid();
     const bn = $('#x-safe'); if (bn) bn.hidden = !safe();
     document.querySelectorAll('#c-tabs button').forEach((b) => b.classList.toggle('on', b.dataset.ct === tab));
     document.querySelectorAll('.cpane').forEach((p) => p.classList.toggle('on', p.id === 'c-' + tab));
@@ -246,6 +287,62 @@ const Custom = (() => {
     mountAll(); renderManage();
   }
 
+  // ── сетка «Вкладки»: перетаскивание плиток и вынос подвкладок в главное меню ──
+  function tile(id, zone, i, n) {
+    const sub = C.SUB_IDS.includes(id);
+    const pinned = layout.pinned.includes(id);
+    const hid = layout.hidden.includes(id);
+    const badge = sub ? (pinned ? t('cGrPinned') : '') : t('cGrBase');
+    const btns = [];
+    if (zone === 'nav') {
+      btns.push(`<button type="button" class="pill sm" data-gmv="${id}" data-d="-1"${i === 0 ? ' disabled' : ''} aria-label="${esc(t('cGrLeft'))}">←</button>`);
+      btns.push(`<button type="button" class="pill sm" data-gmv="${id}" data-d="1"${i === n - 1 ? ' disabled' : ''} aria-label="${esc(t('cGrRight'))}">→</button>`);
+      if (pinned) btns.push(`<button type="button" class="pill sm" data-unpin="${id}">${esc(t('cGrUnpin'))}</button>`);
+    } else btns.push(`<button type="button" class="pill sm pri" data-pin="${id}">${esc(t('cGrPin'))}</button>`);
+    return `<div class="ctile${sub ? ' sub' : ''}${hid ? ' off' : ''}" draggable="${sub || zone === 'nav'}" data-id="${id}" data-zone="${zone}">
+      <span class="ctn">${esc(label(id))}</span>${badge ? `<small>${esc(badge)}</small>` : ''}<span class="cbtns">${btns.join('')}</span></div>`;
+  }
+  function renderGrid() {
+    const box = $('#c-menu');
+    if (!box) return;
+    const subsOf = (parent) => C.SUB_IDS.filter((id) => C.SUBS[id].parent === parent && !layout.pinned.includes(id));
+    const zone = (id, title, ids, zoneName, hint) => `<div class="czone" id="${id}" data-zone="${zoneName}"><div class="meta">${esc(title)}</div>
+      <div class="cgrid2">${ids.length ? ids.map((x, i) => tile(x, zoneName, i, ids.length)).join('') : `<div class="cempty">${esc(hint || t('cGrEmpty'))}</div>`}</div></div>`;
+    box.innerHTML = `<div class="panel"><h3>${esc(t('cGrH'))}</h3><div class="meta" style="margin:2px 0 12px">${esc(t('cGrSub'))}</div>
+      ${zone('cz-nav', t('cGrNav'), layout.nav, 'nav')}
+      <div class="czones2">${zone('cz-mods', t('cGrMods'), subsOf('mods'), 'mods', t('cGrDropHint'))}${zone('cz-news', t('cGrNews'), subsOf('news'), 'news', t('cGrDropHint'))}</div>
+      <div class="row" style="justify-content:flex-start;gap:8px;margin:12px 0 0"><button type="button" class="pill" id="c-reset2">${esc(t('cReset'))}</button></div></div>`;
+  }
+  function changed() { saveLayout(); applyLayout(); renderLayout(); renderGrid(); }
+  function onGrid(e) {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.pin) layout = C.pin(layout, b.dataset.pin);
+    else if (b.dataset.unpin) layout = C.unpin(layout, b.dataset.unpin);
+    else if (b.dataset.gmv) layout = C.move(layout, b.dataset.gmv, Number(b.dataset.d));
+    else if (b.id === 'c-reset2') layout = C.defaultLayout();
+    else return;
+    changed();
+  }
+  let dragId = '';
+  function onDragStart(e) { const el = e.target.closest('.ctile'); if (!el) return; dragId = el.dataset.id; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', dragId); } catch (x) { /* некоторые оболочки не дают */ } el.classList.add('drag'); }
+  function onDragOver(e) { const z = e.target.closest('.czone'); if (!z || !dragId) return; e.preventDefault(); z.classList.add('over'); }
+  function onDragEnd() { dragId = ''; document.querySelectorAll('.ctile.drag,.czone.over').forEach((x) => x.classList.remove('drag', 'over')); }
+  function onDrop(e) {
+    const z = e.target.closest('.czone');
+    if (!z || !dragId) return;
+    e.preventDefault();
+    const id = dragId; onDragEnd();
+    if (z.dataset.zone === 'nav') {
+      const over = e.target.closest('.ctile');
+      let idx = over ? layout.nav.indexOf(over.dataset.id) : layout.nav.length;
+      if (idx < 0) idx = layout.nav.length;
+      layout = layout.nav.includes(id) ? C.moveTo(layout, id, idx > layout.nav.indexOf(id) ? idx - 1 : idx) : C.pin(layout, id, idx);
+    } else if (layout.pinned.includes(id) && C.SUBS[id].parent === z.dataset.zone) layout = C.unpin(layout, id);
+    else return;
+    changed();
+  }
+
   function onLayout(e) {
     const b = e.target.closest('button');
     if (!b) return;
@@ -265,6 +362,15 @@ const Custom = (() => {
     const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); };
     on('#c-tabs', 'click', (e) => { const b = e.target.closest('button'); if (!b) return; tab = b.dataset.ct; render(); if (tab === 'widgets') paintEmptyGrid(); });
     on('#c-layout', 'click', onLayout);
+    on('#c-menu', 'click', onGrid);
+    on('#c-menu', 'dragstart', onDragStart);
+    on('#c-menu', 'dragover', onDragOver);
+    on('#c-menu', 'dragleave', (e) => { const z = e.target.closest('.czone'); if (z && !z.contains(e.relatedTarget)) z.classList.remove('over'); });
+    on('#c-menu', 'drop', onDrop);
+    on('#c-menu', 'dragend', onDragEnd);
+    on('.side', 'click', (e) => { const n = e.target.closest('.nav[data-x]'); if (n) openSub(n.dataset.x); });
+    on('.side', 'keydown', (e) => { const n = e.target.closest('.nav[data-x]'); if (n && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openSub(n.dataset.x); } });
+    addEventListener('load', applyLayout); // кнопки «Гайды» и др. появляются позже основных скриптов
     on('#c-manage', 'click', onManage);
     on('#c-manage', 'change', onField);
     on('#c-manage', 'input', (e) => { if (e.target.id === 'cw-code') checkCode(); });

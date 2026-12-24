@@ -92,16 +92,24 @@ const Presets = (() => {
   let orph = [];
   let bks = [];
   function row(m, i) {
-    const bits = [m.file, m.version && 'v' + m.version, m.author, m.category].filter(Boolean).map(esc).join(' · ');
-    return `<div class="inst iv${m.update ? ' upd' : ''}" data-i="${i}">
-      <div><b>${esc(m.name)}</b>${m.disabled ? ` <span class="ntag">${esc(t('instOffTag'))}</span>` : ''}${m.update ? ` <span class="ntag" style="color:var(--acc1)">${esc(t('instUpdAvail'))}</span>` : ''}${m.missing ? ` <span class="ntag err">${esc(t('missingFiles'))}</span>` : ''}
-        <small>${bits}</small><small>${m.files.map(esc).join(', ')}</small></div>
-      <div class="row" style="margin:0;gap:8px;justify-content:flex-end">
-        ${m.url ? `<button type="button" class="pill" data-act="page" data-u="${esc(m.url)}">${esc(t('presetPage'))}</button>` : ''}
-        <button type="button" class="pill" data-act="toggle">${esc(t(m.disabled ? 'instOn' : 'instOff'))}</button>
-        <button type="button" class="pill${m.update ? ' pri' : ''}" data-act="update">${esc(t('instUpdate'))}</button>
-        <button type="button" class="pill" data-act="del">${esc(t('uninstall'))}</button>
-      </div></div>`;
+    const bits = [m.version && 'v' + m.version, m.author].filter(Boolean).map(esc).join(' · ');
+    const tags = (m.disabled ? `<span class="ntag">${esc(t('instOffTag'))}</span>` : '')
+      + (m.update ? `<span class="ntag" style="color:var(--acc1)">${esc(t('instUpdAvail'))}</span>` : '')
+      + (m.missing ? `<span class="ntag err">${esc(t('missingFiles'))}</span>` : '');
+    const im = m.thumb
+      ? `<img src="${esc(m.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
+      : '';
+    return `<div class="mc itile iv${m.update ? ' upd' : ''}${m.disabled ? ' off' : ''}" data-i="${i}">
+      <div class="im"><span class="itile-ph" aria-hidden="true">${esc((m.name || '?').trim().charAt(0).toUpperCase())}</span>${im}</div>
+      <div class="bd"><div class="tt" title="${esc(m.name)}">${esc(m.name)}</div>
+        <div class="au">${bits || esc(m.file || '')}</div>
+        ${tags ? `<div class="itile-tags">${tags}</div>` : ''}
+        <div class="itile-act">
+          ${m.url ? `<button type="button" class="pill sm" data-act="page" data-u="${esc(m.url)}">${esc(t('presetPage'))}</button>` : ''}
+          <button type="button" class="pill sm" data-act="toggle">${esc(t(m.disabled ? 'instOn' : 'instOff'))}</button>
+          <button type="button" class="pill sm${m.update ? ' pri' : ''}" data-act="update">${esc(t('instUpdate'))}</button>
+          <button type="button" class="pill sm" data-act="del">${esc(t('uninstall'))}</button>
+        </div></div></div>`;
   }
   const fmtMb = (n) => (n / 1048576).toFixed(n > 10485760 ? 0 : 1) + ' MB';
   function backupsHtml() {
@@ -115,7 +123,7 @@ const Presets = (() => {
   function paintInstalled(found) {
     const out = $('#inst-out');
     out.innerHTML = (found ? '' : `<div class="note" style="margin-bottom:10px">${esc(t('stNoGame'))}</div>`)
-      + (list.length ? `<div class="panel" style="padding:6px 16px">${list.map(row).join('')}</div>` : `<div class="panel empty"><div class="emo" aria-hidden="true">📦</div><div>${esc(t('instNone'))}</div></div>`)
+      + (list.length ? `<div class="mgrid">${list.map(row).join('')}</div>` : `<div class="panel empty"><div class="emo" aria-hidden="true">📦</div><div>${esc(t('instNone'))}</div></div>`)
       + (orph.length ? `<h3 style="margin:18px 0 6px">${esc(t('orphH'))}</h3><div class="note" style="margin-bottom:8px">${esc(t('orphSub'))}</div>
         <div class="panel" style="padding:6px 16px">${orph.map((n) => `<div class="inst"><div><b>${esc(n)}</b></div><div class="row" style="margin:0;justify-content:flex-end"><button type="button" class="pill" data-act="orph" data-n="${esc(n)}">${esc(t('uninstall'))}</button></div></div>`).join('')}</div>` : '') + backupsHtml();
   }

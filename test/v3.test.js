@@ -72,15 +72,15 @@ test('у каждого достижения есть название и опи
   }
 });
 
-test('версия приложения 3.13 в package.json и lock-файле', () => {
+test('версия приложения 3.20 в package.json и lock-файле', () => {
   const root = path.join(__dirname, '..');
-  assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version, '3.13.0');
-  assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'utf8')).version, '3.13.0');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version, '3.20.0');
+  assert.equal(JSON.parse(fs.readFileSync(path.join(root, 'package-lock.json'), 'utf8')).version, '3.20.0');
 });
 
 test.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
 
-test('версия показывается коротко: 3.13.0 → 3.13, но сравнивается полностью', () => {
+test('версия показывается коротко: 3.20.0 → 3.20, но сравнивается полностью', () => {
   const { shortVer } = require('../lib/appinfo');
   const { cmpVer } = require('../lib/updater');
   assert.equal(shortVer('3.13.0'), '3.13');

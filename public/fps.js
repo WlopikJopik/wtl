@@ -74,24 +74,6 @@ const Fps = (() => {
     render();
   }
 
-  // ───────── CompLock: ищем мод на GameBanana и ставим обычным установщиком ─────────
-  async function findMod() {
-    const out = $('#fps-mod');
-    out.innerHTML = `<div class="meta">${esc(t('fpsSearching'))}</div>`;
-    try {
-      const seen = new Map();
-      for (const q of ['CompLock', 'OptimisationLock', 'Optimization']) {
-        const d = await api('/api/mods?per=6&q=' + encodeURIComponent(q));
-        for (const m of d.items) if (!seen.has(m.id) && /comp|optimi[sz]|fps/i.test(m.name)) seen.set(m.id, m);
-        if (seen.size >= 4) break;
-      }
-      const list = [...seen.values()].slice(0, 6);
-      out.innerHTML = list.length
-        ? `<div class="mgrid mini">${list.map((m) => `<div class="mc" data-id="${m.id}"><div class="im">${m.image ? `<img loading="lazy" src="${esc(m.image)}" alt="" onerror="this.remove()">` : ''}</div><div class="bd"><div class="tt">${esc(m.name)}</div><div class="au">${esc(m.author)}</div></div></div>`).join('')}</div>`
-        : `<div class="meta">${esc(t('fpsNoMod'))}</div>`;
-    } catch (e) { out.innerHTML = `<div class="err">${esc(t('errPrefix'))}${esc(e.message)}</div>`; }
-  }
-
   function open() {
     if (!ready) {
       ready = true;
@@ -116,12 +98,9 @@ const Fps = (() => {
         if (keep && keep.id) { const n = document.getElementById(keep.id); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (e2) {} } }
         else if (keep && keep.dataset && keep.dataset.k) { const n = document.querySelector(`[data-k="${keep.dataset.k}"]`); if (n) n.focus(); }
       });
-      $('#fps-mod').addEventListener('click', (e) => { const m = e.target.closest('[data-id]'); if (m) openMod(+m.dataset.id); });
-      $('#fps-find').addEventListener('click', findMod);
       renderPacks();
       $('#cl-packs-list').addEventListener('click', (e) => { const b = e.target.closest('[data-pack]'); const p = b && PACKS.find((x) => x.id === b.dataset.pack); if (p) openExt(p.url); });
       $('#fps-site').addEventListener('click', () => openExt('https://deadlockconfig.com/'));
-      $('#fps-gb').addEventListener('click', () => openExt('https://gamebanana.com/search?_sSearchString=CompLock'));
       $('#fps-copy').addEventListener('click', async () => {
         try { await navigator.clipboard.writeText($('#fps-launch').textContent); $('#fps-copy').textContent = t('copied'); setTimeout(() => { $('#fps-copy').textContent = t('fpsCopy'); }, 1500); } catch (e) {}
       });
@@ -130,7 +109,6 @@ const Fps = (() => {
         render();
       });
       $('#fps-remove').addEventListener('click', async () => { try { status = await post('/api/fps-remove', {}); } catch (e) {} render(); });
-      findMod();
     }
     refreshStatus();
   }

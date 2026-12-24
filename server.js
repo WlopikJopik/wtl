@@ -14,6 +14,8 @@ const backup = require('./lib/backup');
 const doctor = require('./lib/doctor');
 const music = require('./lib/music');
 const game = require('./lib/game');
+const discord = require('./lib/discord');
+const rpc = discord.createManager();
 const profile = require('./lib/profile');
 const fps = require('./lib/fps');
 const updater = require('./lib/updater');
@@ -65,6 +67,9 @@ const STATIC = {
   '/v3.js': ['v3.js', 'text/javascript'],
   '/casino.js': ['casino.js', 'text/javascript'],
   '/forest.js': ['forest.js', 'text/javascript'],
+  '/guides.js': ['guides.js', 'text/javascript'],
+  '/sleep.js': ['sleep.js', 'text/javascript'],
+  '/rpc.js': ['rpc.js', 'text/javascript'],
   '/jolly.js': ['jolly.js', 'text/javascript'],
   '/tldr.js.map': null,
 };
@@ -96,6 +101,7 @@ const gameinfoPath = () => {
 const GET = {
   '/api/app-info': () => ({ version: appinfo.display, repo: appinfo.repo }),
   '/api/game': () => game.status(),
+  '/api/rpc': () => rpc.get(),
   '/api/update-check': (q) => updater.check({ force: q.get('force') === '1' }),
   '/api/update-status': () => updater.status(),
   '/api/player-search': (q) => profile.search(q.get('q')),
@@ -194,6 +200,7 @@ const POST = {
   '/api/preset-install': (b) => presets.installPreset(String(b.id || '')),
   '/api/mod-update': (b) => install.updateMod(Number(b.id) || 0, typeof b.file === 'string' ? b.file : ''),
   '/api/game-start': () => game.start(),
+  '/api/rpc': (b) => rpc.set(b || {}),
   '/api/game-stop': () => game.stop(),
   '/api/doctor-fix': async (b) => ({ log: await doctor.apply(b.actions || [], Boolean(b.clean_dumps)) }),
   '/api/mod-install': async (b) => ({ job: await install.start(Number(b.id) || 0, Number(b.file) || 0) }),
@@ -265,7 +272,7 @@ function startServer(port = FIXED_PORT) {
       if (port && e.code === 'EADDRINUSE') startServer(0).then(resolve, reject);
       else reject(e);
     });
-    srv.listen(port, '127.0.0.1', () => resolve({ server: srv, url: `http://127.0.0.1:${srv.address().port}/` }));
+    srv.listen(port, '127.0.0.1', () => { if (!process.env.NODE_TEST_CONTEXT) rpc.start(); return resolve({ server: srv, url: `http://127.0.0.1:${srv.address().port}/` }); });
   });
 }
 

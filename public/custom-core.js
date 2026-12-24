@@ -10,6 +10,15 @@
   const SCALES = [90, 100, 110, 120];
   const SLOTS = ['page', 'top', 'side'];
   const SIDES = ['left', 'right', 'top', 'bottom'];
+  // подвкладки, которые можно вынести в боковое меню: id → раздел-родитель и кнопка внутри него
+  const SUBS = {
+    'mt:installed': { parent: 'mods', sel: '#mtabs [data-mt="installed"]' },
+    'mt:presets': { parent: 'mods', sel: '#mtabs [data-mt="presets"]' },
+    'mt:cross': { parent: 'mods', sel: '#mtabs [data-mt="crosshairs"]' },
+    'mt:complock': { parent: 'mods', sel: '#mtabs [data-mt="complock"]' },
+    'nt:guides': { parent: 'news', sel: '#n-tabs [data-nt="guides"]' },
+  };
+  const SUB_IDS = Object.keys(SUBS);
   const SIZES = ['s', 'm', 'l'];
   const MAX_WIDGETS = 24;
   const MAX_CODE = 20000;
@@ -20,19 +29,21 @@
   const arrange = (want, all) => { const w = Array.isArray(want) ? want.filter((x) => all.includes(x)) : []; return uniq(w).concat(all.filter((x) => !w.includes(x))); };
 
   function defaultLayout() {
-    return { v: 1, side: 'left', scale: 100, nav: NAV.slice(), rows: ROWS.slice(), hidden: [] };
+    return { v: 1, side: 'left', scale: 100, nav: NAV.slice(), rows: ROWS.slice(), hidden: [], pinned: [] };
   }
 
   function normalizeLayout(raw) {
     const r = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
-    const hidden = uniq(Array.isArray(r.hidden) ? r.hidden : []).filter((x) => NAV.concat(ROWS).includes(x) && !LOCKED.includes(x));
+    const pinned = uniq(Array.isArray(r.pinned) ? r.pinned : []).filter((x) => SUB_IDS.includes(x));
+    const hidden = uniq(Array.isArray(r.hidden) ? r.hidden : []).filter((x) => NAV.concat(ROWS, pinned).includes(x) && !LOCKED.includes(x));
     return {
       v: 1,
       side: SIDES.includes(r.side) ? r.side : 'left',
       scale: SCALES.includes(r.scale) ? r.scale : 100,
-      nav: arrange(r.nav, NAV),
+      nav: arrange(r.nav, NAV.concat(pinned)),
       rows: arrange(r.rows, ROWS),
       hidden,
+      pinned,
     };
   }
 
@@ -49,8 +60,36 @@
 
   function toggle(layout, id) {
     const l = normalizeLayout(layout);
-    if (LOCKED.includes(id) || !NAV.concat(ROWS).includes(id)) return l;
+    if (LOCKED.includes(id) || !NAV.concat(ROWS, l.pinned).includes(id)) return l;
     l.hidden = l.hidden.includes(id) ? l.hidden.filter((x) => x !== id) : l.hidden.concat(id);
+    return l;
+  }
+
+  // Вынести подвкладку в боковое меню (на позицию at; по умолчанию в конец, но выше «Настроек» и «Конструктора»)
+  function pin(layout, id, at) {
+    const l = normalizeLayout(layout);
+    if (!SUB_IDS.includes(id) || l.pinned.includes(id)) return l;
+    const base = l.nav.slice();
+    const pos = Number.isInteger(at) ? Math.max(0, Math.min(base.length, at)) : Math.min(base.indexOf('settings') < 0 ? base.length : base.indexOf('settings'), base.length);
+    base.splice(pos, 0, id);
+    return normalizeLayout({ ...l, pinned: l.pinned.concat(id), nav: base });
+  }
+
+  // Вернуть подвкладку в её раздел
+  function unpin(layout, id) {
+    const l = normalizeLayout(layout);
+    if (!l.pinned.includes(id)) return l;
+    return normalizeLayout({ ...l, pinned: l.pinned.filter((x) => x !== id), nav: l.nav.filter((x) => x !== id), hidden: l.hidden.filter((x) => x !== id) });
+  }
+
+  // Перетащить элемент меню (или нижнюю кнопку) на позицию to внутри своей группы
+  function moveTo(layout, id, to) {
+    const l = normalizeLayout(layout);
+    const key = l.nav.includes(id) ? 'nav' : l.rows.includes(id) ? 'rows' : null;
+    if (!key || !Number.isInteger(to)) return l;
+    const a = l[key], from = a.indexOf(id);
+    a.splice(from, 1);
+    a.splice(Math.max(0, Math.min(a.length, to)), 0, id);
     return l;
   }
 
@@ -156,5 +195,5 @@ poll();
 ctx.every(15000, poll);` },
   ];
 
-  return { NAV, ROWS, LOCKED, SCALES, SLOTS, SIZES, MAX_WIDGETS, MAX_CODE, MAX_CSS, TEMPLATES, defaultLayout, normalizeLayout, move, toggle, orderMap, boostCss, makeId, normalizeWidgets, check, compile, disarm, slug };
+  return { NAV, ROWS, LOCKED, SUBS, SUB_IDS, pin, unpin, moveTo, SCALES, SLOTS, SIZES, MAX_WIDGETS, MAX_CODE, MAX_CSS, TEMPLATES, defaultLayout, normalizeLayout, move, toggle, orderMap, boostCss, makeId, normalizeWidgets, check, compile, disarm, slug };
 });

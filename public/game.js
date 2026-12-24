@@ -31,7 +31,8 @@ const Game = (() => {
     if (document.hidden || busy === 'stopping') return;
     try {
       const s = await api('/api/game');
-      running = s.running;
+      const was = running; running = s.running;
+      if (was !== running) { window.WTLGameRunning = Boolean(running); dispatchEvent(new CustomEvent('wtl-game')); }
       if (busy === 'starting' && (running || Date.now() > deadline)) busy = '';
     } catch (e) {}
     render();

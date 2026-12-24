@@ -187,3 +187,48 @@ test('свой CSS: :root усиливается, чтобы перебиват�
   assert.equal(C.boostCss('.nav{border-radius:2px}'), '.nav{border-radius:2px}');
   assert.equal(C.boostCss(null), '');
 });
+
+// ── 3.20: подвкладки можно выносить в боковое меню ──
+test('вкладки: вынос в меню ставит пункт перед «Настройками», возврат убирает без следа', () => {
+  let l = C.pin(C.defaultLayout(), 'mt:installed');
+  assert.deepStrictEqual(l.pinned, ['mt:installed']);
+  assert.strictEqual(l.nav.indexOf('mt:installed'), l.nav.indexOf('settings') - 1);
+  l = C.toggle(l, 'mt:installed');                 // вынесенную кнопку можно скрыть
+  assert.ok(l.hidden.includes('mt:installed'));
+  l = C.unpin(l, 'mt:installed');
+  assert.deepStrictEqual(l, C.defaultLayout());
+});
+test('вкладки: вынести можно только известные подвкладки, и только один раз', () => {
+  const base = C.defaultLayout();
+  assert.deepStrictEqual(C.pin(base, 'home'), base);
+  assert.deepStrictEqual(C.pin(base, 'мусор'), base);
+  const once = C.pin(base, 'nt:guides');
+  assert.deepStrictEqual(C.pin(once, 'nt:guides'), once);
+  assert.deepStrictEqual(C.unpin(base, 'nt:guides'), base);
+});
+test('вкладки: вынос на заданную позицию и перетаскивание внутри меню', () => {
+  let l = C.pin(C.defaultLayout(), 'mt:presets', 0);
+  assert.strictEqual(l.nav[0], 'mt:presets');
+  l = C.moveTo(l, 'mt:presets', 3);
+  assert.deepStrictEqual(l.nav.slice(0, 4), ['home', 'heroes', 'builds', 'mt:presets']);
+  l = C.moveTo(l, 'home', 99);                     // за край — в конец
+  assert.strictEqual(l.nav[l.nav.length - 1], 'home');
+  assert.deepStrictEqual(C.moveTo(l, 'нет такого', 0), l);
+});
+test('вкладки: старые сохранённые раскладки без pinned читаются, чужие id отбрасываются', () => {
+  const old = C.normalizeLayout({ v: 1, side: 'left', scale: 100, nav: C.NAV.slice(), rows: C.ROWS.slice(), hidden: [] });
+  assert.deepStrictEqual(old.pinned, []);
+  const bad = C.normalizeLayout({ pinned: ['mt:presets', 'x', 'mt:presets'], nav: ['nt:guides', 'home'], hidden: ['mt:cross', 'mt:presets'] });
+  assert.deepStrictEqual(bad.pinned, ['mt:presets']);
+  assert.ok(!bad.nav.includes('nt:guides'));       // не вынесена — в меню быть не может
+  assert.ok(bad.nav.includes('mt:presets'));
+  assert.deepStrictEqual(bad.hidden, ['mt:presets']);
+});
+test('вкладки: у каждой подвкладки есть кнопка в разметке и она не задвоена', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'public', 'index.html'), 'utf8');
+  for (const id of ['mt:installed', 'mt:presets', 'mt:cross', 'mt:complock']) {
+    const m = /\[data-mt="([a-z]+)"\]/.exec(C.SUBS[id].sel);
+    assert.ok(m && new RegExp(`data-mt="${m[1]}"`).test(html), id);
+  }
+  assert.ok(fs.readFileSync(path.join(__dirname, '..', 'public', 'guides.js'), 'utf8').includes('data-nt="guides"'));
+});

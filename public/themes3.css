@@ -265,3 +265,27 @@ html[data-glass="1"][data-theme=space] .win{background:transparent}
 /* секрет зимней темы */
 .jolly{display:flex;justify-content:center;padding:6px}
 .jolly video{max-width:100%;border-radius:12px;display:block}
+
+/* «DOS лес»: не синий, а серый и слегка прозрачный, чтобы фон-видео просвечивал */
+:root[data-theme=dos][data-bg=forest]{
+  --bg:#16181b;--line:#6b7078;--mut:#a9aeb6;
+  --violet:#d8d8d8;--violet2:#ffffff;--panel:#2a2d31b3;--panel2:#23262a99;--code:#1b1d20;--acc1:#d8d8d8;--acc2:#8b9097;
+  --flat:#9aa0a8;--field:#1b1d20dd;--segbg:#1b1d2099;
+  --txt2:#e2e2e2;--txt3:#c4c7cc;--track:#2a2d31;--line2:#80858c;--dothov:#3a3e43;--dotbg:#2f3338;--navc:#b5b9bf;--hole:#2a2d31;
+}
+[data-bg=forest] .card,[data-bg=forest] .panel,[data-bg=forest] .mc,[data-bg=forest] .mdl,[data-bg=forest] .gbox,[data-bg=forest] #t-card{background:#2a2d31b3;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+[data-bg=forest] .c2{background:#3a3e43a6}
+[data-bg=forest] .pill{background:#3a3e43;color:#f0f0f0}
+[data-bg=forest] .pill:hover{background:#c8c8c8;color:#16181b}
+[data-bg=forest] .pill.pri,[data-bg=forest] .cat.on{background:#d8d8d8;color:#111}
+[data-bg=forest] .seg,[data-bg=forest] .search,[data-bg=forest] .sel,[data-bg=forest] .prarea,[data-bg=forest] .sw{background:#1b1d20cc}
+[data-bg=forest] .seg button.on,[data-bg=forest] .subtabs button.on,[data-bg=forest] .nav.on{background:#c8c8c8;color:#16181b}
+[data-bg=forest] .nav.on svg .acc{fill:#16181b;stroke:#16181b}
+[data-bg=forest] .logo{background:#c8c8c8}
+[data-bg=forest] .logo svg{stroke:#16181b}
+[data-bg=forest] #toast,[data-bg=forest] #ach-toast{background:#1b1d20}
+[data-bg=forest] .main{scrollbar-color:#a8a8a8 #1b1d20}
+[data-bg=forest] .ach.got{background:#3a3e43}
+[data-bg=forest] .note,[data-bg=forest] .note.warn{background:#1b1d20cc;border:0;color:#e8d9a8}
+/* Linux: убираем то, что работает только на Windows */
+[data-os=linux] #doc-panel,[data-os=linux] #gi-ext{display:none!important}
